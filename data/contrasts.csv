@@ -1,0 +1,454 @@
+family,metric,weights,denominator
+all,R/raw_N,"{""raw_N"": 1.0}",
+all,last/raw_N,"{""raw_N"": -1.0, ""last"": 1.0}",last
+all,cal/raw_N,"{""raw_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/raw_N,"{""raw_N"": -1.0, ""climate"": 1.0}",climate
+all,S/raw/G,"{""raw_N"": 1.0, ""raw_G"": -1.0}",raw_N
+all,S/raw/C,"{""raw_N"": 1.0, ""raw_C"": -1.0}",raw_N
+all,direct/raw,"{""raw_G"": -1.0, ""raw_C"": 1.0}",raw_C
+all,R/ols_N,"{""ols_N"": 1.0}",
+all,last/ols_N,"{""ols_N"": -1.0, ""last"": 1.0}",last
+all,cal/ols_N,"{""ols_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/ols_N,"{""ols_N"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/ols_N,"{""raw_N"": 1.0, ""ols_N"": -1.0}",raw_N
+all,S/ols/G,"{""ols_N"": 1.0, ""ols_G"": -1.0}",ols_N
+all,S/ols/C,"{""ols_N"": 1.0, ""ols_C"": -1.0}",ols_N
+all,direct/ols,"{""ols_G"": -1.0, ""ols_C"": 1.0}",ols_C
+all,R/pin_N,"{""pin_N"": 1.0}",
+all,last/pin_N,"{""pin_N"": -1.0, ""last"": 1.0}",last
+all,cal/pin_N,"{""pin_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/pin_N,"{""pin_N"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/pin_N,"{""raw_N"": 1.0, ""pin_N"": -1.0}",raw_N
+all,S/pin/G,"{""pin_N"": 1.0, ""pin_G"": -1.0}",pin_N
+all,S/pin/C,"{""pin_N"": 1.0, ""pin_C"": -1.0}",pin_N
+all,direct/pin,"{""pin_G"": -1.0, ""pin_C"": 1.0}",pin_C
+all,R/olsMean_N,"{""olsMean_N"": 1.0}",
+all,last/olsMean_N,"{""olsMean_N"": -1.0, ""last"": 1.0}",last
+all,cal/olsMean_N,"{""olsMean_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/olsMean_N,"{""olsMean_N"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/olsMean_N,"{""raw_N"": 1.0, ""olsMean_N"": -1.0}",raw_N
+all,S/olsMean/G,"{""olsMean_N"": 1.0, ""olsMean_G"": -1.0}",olsMean_N
+all,S/olsMean/C,"{""olsMean_N"": 1.0, ""olsMean_C"": -1.0}",olsMean_N
+all,direct/olsMean,"{""olsMean_G"": -1.0, ""olsMean_C"": 1.0}",olsMean_C
+all,R/pinMean_N,"{""pinMean_N"": 1.0}",
+all,last/pinMean_N,"{""pinMean_N"": -1.0, ""last"": 1.0}",last
+all,cal/pinMean_N,"{""pinMean_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/pinMean_N,"{""pinMean_N"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/pinMean_N,"{""raw_N"": 1.0, ""pinMean_N"": -1.0}",raw_N
+all,S/pinMean/G,"{""pinMean_N"": 1.0, ""pinMean_G"": -1.0}",pinMean_N
+all,S/pinMean/C,"{""pinMean_N"": 1.0, ""pinMean_C"": -1.0}",pinMean_N
+all,direct/pinMean,"{""pinMean_G"": -1.0, ""pinMean_C"": 1.0}",pinMean_C
+all,R/olsDay_N,"{""olsDay_N"": 1.0}",
+all,last/olsDay_N,"{""olsDay_N"": -1.0, ""last"": 1.0}",last
+all,cal/olsDay_N,"{""olsDay_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/olsDay_N,"{""olsDay_N"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/olsDay_N,"{""raw_N"": 1.0, ""olsDay_N"": -1.0}",raw_N
+all,S/olsDay/G,"{""olsDay_N"": 1.0, ""olsDay_G"": -1.0}",olsDay_N
+all,S/olsDay/C,"{""olsDay_N"": 1.0, ""olsDay_C"": -1.0}",olsDay_N
+all,direct/olsDay,"{""olsDay_G"": -1.0, ""olsDay_C"": 1.0}",olsDay_C
+all,R/pinDay_N,"{""pinDay_N"": 1.0}",
+all,last/pinDay_N,"{""pinDay_N"": -1.0, ""last"": 1.0}",last
+all,cal/pinDay_N,"{""pinDay_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/pinDay_N,"{""pinDay_N"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/pinDay_N,"{""raw_N"": 1.0, ""pinDay_N"": -1.0}",raw_N
+all,S/pinDay/G,"{""pinDay_N"": 1.0, ""pinDay_G"": -1.0}",pinDay_N
+all,S/pinDay/C,"{""pinDay_N"": 1.0, ""pinDay_C"": -1.0}",pinDay_N
+all,direct/pinDay,"{""pinDay_G"": -1.0, ""pinDay_C"": 1.0}",pinDay_C
+all,R/joint_N,"{""joint_N"": 1.0}",
+all,last/joint_N,"{""joint_N"": -1.0, ""last"": 1.0}",last
+all,cal/joint_N,"{""joint_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/joint_N,"{""joint_N"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/joint_N,"{""raw_N"": 1.0, ""joint_N"": -1.0}",raw_N
+all,S/joint/G,"{""joint_N"": 1.0, ""joint_G"": -1.0}",joint_N
+all,S/joint/C,"{""joint_N"": 1.0, ""joint_C"": -1.0}",joint_N
+all,direct/joint,"{""joint_G"": -1.0, ""joint_C"": 1.0}",joint_C
+all,R/US_N,"{""US_N"": 1.0}",
+all,last/US_N,"{""US_N"": -1.0, ""last"": 1.0}",last
+all,cal/US_N,"{""US_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/US_N,"{""US_N"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/US_N,"{""raw_N"": 1.0, ""US_N"": -1.0}",raw_N
+all,S/US/G,"{""US_N"": 1.0, ""US_G"": -1.0}",US_N
+all,S/US/C,"{""US_N"": 1.0, ""US_C"": -1.0}",US_N
+all,direct/US,"{""US_G"": -1.0, ""US_C"": 1.0}",US_C
+all,R/R_N,"{""R_N"": 1.0}",
+all,last/R_N,"{""R_N"": -1.0, ""last"": 1.0}",last
+all,cal/R_N,"{""R_N"": -1.0, ""cal"": 1.0}",cal
+all,climate/R_N,"{""R_N"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/R_N,"{""raw_N"": 1.0, ""R_N"": -1.0}",raw_N
+all,S/R/G,"{""R_N"": 1.0, ""R_G"": -1.0}",R_N
+all,S/R/C,"{""R_N"": 1.0, ""R_C"": -1.0}",R_N
+all,direct/R,"{""R_G"": -1.0, ""R_C"": 1.0}",R_C
+all,R/raw_G,"{""raw_G"": 1.0}",
+all,last/raw_G,"{""raw_G"": -1.0, ""last"": 1.0}",last
+all,cal/raw_G,"{""raw_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/raw_G,"{""raw_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/raw_G,"{""raw_N"": 1.0, ""raw_G"": -1.0}",raw_N
+all,R/ols_G,"{""ols_G"": 1.0}",
+all,last/ols_G,"{""ols_G"": -1.0, ""last"": 1.0}",last
+all,cal/ols_G,"{""ols_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/ols_G,"{""ols_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/ols_G,"{""raw_N"": 1.0, ""ols_G"": -1.0}",raw_N
+all,R/pin_G,"{""pin_G"": 1.0}",
+all,last/pin_G,"{""pin_G"": -1.0, ""last"": 1.0}",last
+all,cal/pin_G,"{""pin_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/pin_G,"{""pin_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/pin_G,"{""raw_N"": 1.0, ""pin_G"": -1.0}",raw_N
+all,R/olsMean_G,"{""olsMean_G"": 1.0}",
+all,last/olsMean_G,"{""olsMean_G"": -1.0, ""last"": 1.0}",last
+all,cal/olsMean_G,"{""olsMean_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/olsMean_G,"{""olsMean_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/olsMean_G,"{""raw_N"": 1.0, ""olsMean_G"": -1.0}",raw_N
+all,R/pinMean_G,"{""pinMean_G"": 1.0}",
+all,last/pinMean_G,"{""pinMean_G"": -1.0, ""last"": 1.0}",last
+all,cal/pinMean_G,"{""pinMean_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/pinMean_G,"{""pinMean_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/pinMean_G,"{""raw_N"": 1.0, ""pinMean_G"": -1.0}",raw_N
+all,R/olsDay_G,"{""olsDay_G"": 1.0}",
+all,last/olsDay_G,"{""olsDay_G"": -1.0, ""last"": 1.0}",last
+all,cal/olsDay_G,"{""olsDay_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/olsDay_G,"{""olsDay_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/olsDay_G,"{""raw_N"": 1.0, ""olsDay_G"": -1.0}",raw_N
+all,R/pinDay_G,"{""pinDay_G"": 1.0}",
+all,last/pinDay_G,"{""pinDay_G"": -1.0, ""last"": 1.0}",last
+all,cal/pinDay_G,"{""pinDay_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/pinDay_G,"{""pinDay_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/pinDay_G,"{""raw_N"": 1.0, ""pinDay_G"": -1.0}",raw_N
+all,R/joint_G,"{""joint_G"": 1.0}",
+all,last/joint_G,"{""joint_G"": -1.0, ""last"": 1.0}",last
+all,cal/joint_G,"{""joint_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/joint_G,"{""joint_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/joint_G,"{""raw_N"": 1.0, ""joint_G"": -1.0}",raw_N
+all,R/US_G,"{""US_G"": 1.0}",
+all,last/US_G,"{""US_G"": -1.0, ""last"": 1.0}",last
+all,cal/US_G,"{""US_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/US_G,"{""US_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/US_G,"{""raw_N"": 1.0, ""US_G"": -1.0}",raw_N
+all,R/R_G,"{""R_G"": 1.0}",
+all,last/R_G,"{""R_G"": -1.0, ""last"": 1.0}",last
+all,cal/R_G,"{""R_G"": -1.0, ""cal"": 1.0}",cal
+all,climate/R_G,"{""R_G"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/R_G,"{""raw_N"": 1.0, ""R_G"": -1.0}",raw_N
+all,R/raw_C,"{""raw_C"": 1.0}",
+all,last/raw_C,"{""raw_C"": -1.0, ""last"": 1.0}",last
+all,cal/raw_C,"{""raw_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/raw_C,"{""raw_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/raw_C,"{""raw_N"": 1.0, ""raw_C"": -1.0}",raw_N
+all,R/ols_C,"{""ols_C"": 1.0}",
+all,last/ols_C,"{""ols_C"": -1.0, ""last"": 1.0}",last
+all,cal/ols_C,"{""ols_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/ols_C,"{""ols_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/ols_C,"{""raw_N"": 1.0, ""ols_C"": -1.0}",raw_N
+all,R/pin_C,"{""pin_C"": 1.0}",
+all,last/pin_C,"{""pin_C"": -1.0, ""last"": 1.0}",last
+all,cal/pin_C,"{""pin_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/pin_C,"{""pin_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/pin_C,"{""raw_N"": 1.0, ""pin_C"": -1.0}",raw_N
+all,R/olsMean_C,"{""olsMean_C"": 1.0}",
+all,last/olsMean_C,"{""olsMean_C"": -1.0, ""last"": 1.0}",last
+all,cal/olsMean_C,"{""olsMean_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/olsMean_C,"{""olsMean_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/olsMean_C,"{""raw_N"": 1.0, ""olsMean_C"": -1.0}",raw_N
+all,R/pinMean_C,"{""pinMean_C"": 1.0}",
+all,last/pinMean_C,"{""pinMean_C"": -1.0, ""last"": 1.0}",last
+all,cal/pinMean_C,"{""pinMean_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/pinMean_C,"{""pinMean_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/pinMean_C,"{""raw_N"": 1.0, ""pinMean_C"": -1.0}",raw_N
+all,R/olsDay_C,"{""olsDay_C"": 1.0}",
+all,last/olsDay_C,"{""olsDay_C"": -1.0, ""last"": 1.0}",last
+all,cal/olsDay_C,"{""olsDay_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/olsDay_C,"{""olsDay_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/olsDay_C,"{""raw_N"": 1.0, ""olsDay_C"": -1.0}",raw_N
+all,R/pinDay_C,"{""pinDay_C"": 1.0}",
+all,last/pinDay_C,"{""pinDay_C"": -1.0, ""last"": 1.0}",last
+all,cal/pinDay_C,"{""pinDay_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/pinDay_C,"{""pinDay_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/pinDay_C,"{""raw_N"": 1.0, ""pinDay_C"": -1.0}",raw_N
+all,R/joint_C,"{""joint_C"": 1.0}",
+all,last/joint_C,"{""joint_C"": -1.0, ""last"": 1.0}",last
+all,cal/joint_C,"{""joint_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/joint_C,"{""joint_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/joint_C,"{""raw_N"": 1.0, ""joint_C"": -1.0}",raw_N
+all,R/US_C,"{""US_C"": 1.0}",
+all,last/US_C,"{""US_C"": -1.0, ""last"": 1.0}",last
+all,cal/US_C,"{""US_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/US_C,"{""US_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/US_C,"{""raw_N"": 1.0, ""US_C"": -1.0}",raw_N
+all,R/R_C,"{""R_C"": 1.0}",
+all,last/R_C,"{""R_C"": -1.0, ""last"": 1.0}",last
+all,cal/R_C,"{""R_C"": -1.0, ""cal"": 1.0}",cal
+all,climate/R_C,"{""R_C"": -1.0, ""climate"": 1.0}",climate
+all,issuedN/R_C,"{""raw_N"": 1.0, ""R_C"": -1.0}",raw_N
+all,R/last,"{""last"": 1.0}",
+all,R/climate,"{""climate"": 1.0}",
+all,R/cal,"{""cal"": 1.0}",
+all,raw2/G,"{""raw_N"": -1.02, ""raw_G"": 1.0}",
+all,raw2/C,"{""raw_N"": -1.02, ""raw_C"": 1.0}",
+all,B/ols/N,"{""ols_N"": 1.0, ""olsMean_N"": -1.0}",ols_N
+all,B/ols/G,"{""ols_G"": 1.0, ""olsMean_G"": -1.0}",ols_G
+all,H/ols/G,"{""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_G"": 1.0, ""olsMean_G"": -1.0}",raw_N
+all,H2/ols/G,"{""raw_N"": -0.02, ""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_G"": 1.0, ""olsMean_G"": -1.0}",
+all,B2/ols/G,"{""ols_G"": 0.98, ""olsMean_G"": -1.0}",
+all,S2/ols/G,"{""olsMean_N"": 0.98, ""olsMean_G"": -1.0}",
+all,day/ols/G,"{""olsMean_N"": 1.0, ""olsDay_N"": -1.0, ""olsMean_G"": -1.0, ""olsDay_G"": 1.0}",
+all,B/ols/C,"{""ols_C"": 1.0, ""olsMean_C"": -1.0}",ols_C
+all,H/ols/C,"{""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_C"": 1.0, ""olsMean_C"": -1.0}",raw_N
+all,H2/ols/C,"{""raw_N"": -0.02, ""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_C"": 1.0, ""olsMean_C"": -1.0}",
+all,B2/ols/C,"{""ols_C"": 0.98, ""olsMean_C"": -1.0}",
+all,S2/ols/C,"{""olsMean_N"": 0.98, ""olsMean_C"": -1.0}",
+all,day/ols/C,"{""olsMean_N"": 1.0, ""olsDay_N"": -1.0, ""olsMean_C"": -1.0, ""olsDay_C"": 1.0}",
+all,specific/ols,"{""ols_G"": 1.0, ""olsMean_G"": -1.0, ""ols_C"": -1.0, ""olsMean_C"": 1.0}",raw_N
+all,specific2/ols,"{""raw_N"": -0.02, ""ols_G"": 1.0, ""olsMean_G"": -1.0, ""ols_C"": -1.0, ""olsMean_C"": 1.0}",
+all,direct2/ols,"{""olsMean_G"": -1.0, ""olsMean_C"": 0.98}",
+all,B/pin/N,"{""pin_N"": 1.0, ""pinMean_N"": -1.0}",pin_N
+all,B/pin/G,"{""pin_G"": 1.0, ""pinMean_G"": -1.0}",pin_G
+all,H/pin/G,"{""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_G"": 1.0, ""pinMean_G"": -1.0}",raw_N
+all,H2/pin/G,"{""raw_N"": -0.02, ""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_G"": 1.0, ""pinMean_G"": -1.0}",
+all,B2/pin/G,"{""pin_G"": 0.98, ""pinMean_G"": -1.0}",
+all,S2/pin/G,"{""pinMean_N"": 0.98, ""pinMean_G"": -1.0}",
+all,day/pin/G,"{""pinMean_N"": 1.0, ""pinDay_N"": -1.0, ""pinMean_G"": -1.0, ""pinDay_G"": 1.0}",
+all,B/pin/C,"{""pin_C"": 1.0, ""pinMean_C"": -1.0}",pin_C
+all,H/pin/C,"{""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_C"": 1.0, ""pinMean_C"": -1.0}",raw_N
+all,H2/pin/C,"{""raw_N"": -0.02, ""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_C"": 1.0, ""pinMean_C"": -1.0}",
+all,B2/pin/C,"{""pin_C"": 0.98, ""pinMean_C"": -1.0}",
+all,S2/pin/C,"{""pinMean_N"": 0.98, ""pinMean_C"": -1.0}",
+all,day/pin/C,"{""pinMean_N"": 1.0, ""pinDay_N"": -1.0, ""pinMean_C"": -1.0, ""pinDay_C"": 1.0}",
+all,specific/pin,"{""pin_G"": 1.0, ""pinMean_G"": -1.0, ""pin_C"": -1.0, ""pinMean_C"": 1.0}",raw_N
+all,specific2/pin,"{""raw_N"": -0.02, ""pin_G"": 1.0, ""pinMean_G"": -1.0, ""pin_C"": -1.0, ""pinMean_C"": 1.0}",
+all,direct2/pin,"{""pinMean_G"": -1.0, ""pinMean_C"": 0.98}",
+original,rawN,"{""raw_N"": 1.0}",raw_N
+original,R/raw/N,"{""raw_N"": 1.0}",raw_N
+original,R/raw/G,"{""raw_G"": 1.0}",raw_N
+original,R/raw/C,"{""raw_C"": 1.0}",raw_N
+original,S/raw/G,"{""raw_N"": 1.0, ""raw_G"": -1.0}",raw_N
+original,S/raw/C,"{""raw_N"": 1.0, ""raw_C"": -1.0}",raw_N
+original,direct/raw,"{""raw_G"": -1.0, ""raw_C"": 1.0}",raw_C
+original,R/ols/N,"{""ols_N"": 1.0}",raw_N
+original,R/ols/G,"{""ols_G"": 1.0}",raw_N
+original,R/ols/C,"{""ols_C"": 1.0}",raw_N
+original,S/ols/G,"{""ols_N"": 1.0, ""ols_G"": -1.0}",ols_N
+original,S/ols/C,"{""ols_N"": 1.0, ""ols_C"": -1.0}",ols_N
+original,direct/ols,"{""ols_G"": -1.0, ""ols_C"": 1.0}",ols_C
+original,R/pin/N,"{""pin_N"": 1.0}",raw_N
+original,R/pin/G,"{""pin_G"": 1.0}",raw_N
+original,R/pin/C,"{""pin_C"": 1.0}",raw_N
+original,S/pin/G,"{""pin_N"": 1.0, ""pin_G"": -1.0}",pin_N
+original,S/pin/C,"{""pin_N"": 1.0, ""pin_C"": -1.0}",pin_N
+original,direct/pin,"{""pin_G"": -1.0, ""pin_C"": 1.0}",pin_C
+original,R/olsMean/N,"{""olsMean_N"": 1.0}",raw_N
+original,R/olsMean/G,"{""olsMean_G"": 1.0}",raw_N
+original,R/olsMean/C,"{""olsMean_C"": 1.0}",raw_N
+original,S/olsMean/G,"{""olsMean_N"": 1.0, ""olsMean_G"": -1.0}",olsMean_N
+original,S/olsMean/C,"{""olsMean_N"": 1.0, ""olsMean_C"": -1.0}",olsMean_N
+original,direct/olsMean,"{""olsMean_G"": -1.0, ""olsMean_C"": 1.0}",olsMean_C
+original,R/pinMean/N,"{""pinMean_N"": 1.0}",raw_N
+original,R/pinMean/G,"{""pinMean_G"": 1.0}",raw_N
+original,R/pinMean/C,"{""pinMean_C"": 1.0}",raw_N
+original,S/pinMean/G,"{""pinMean_N"": 1.0, ""pinMean_G"": -1.0}",pinMean_N
+original,S/pinMean/C,"{""pinMean_N"": 1.0, ""pinMean_C"": -1.0}",pinMean_N
+original,direct/pinMean,"{""pinMean_G"": -1.0, ""pinMean_C"": 1.0}",pinMean_C
+original,R/olsDay/N,"{""olsDay_N"": 1.0}",raw_N
+original,R/olsDay/G,"{""olsDay_G"": 1.0}",raw_N
+original,R/olsDay/C,"{""olsDay_C"": 1.0}",raw_N
+original,S/olsDay/G,"{""olsDay_N"": 1.0, ""olsDay_G"": -1.0}",olsDay_N
+original,S/olsDay/C,"{""olsDay_N"": 1.0, ""olsDay_C"": -1.0}",olsDay_N
+original,direct/olsDay,"{""olsDay_G"": -1.0, ""olsDay_C"": 1.0}",olsDay_C
+original,R/pinDay/N,"{""pinDay_N"": 1.0}",raw_N
+original,R/pinDay/G,"{""pinDay_G"": 1.0}",raw_N
+original,R/pinDay/C,"{""pinDay_C"": 1.0}",raw_N
+original,S/pinDay/G,"{""pinDay_N"": 1.0, ""pinDay_G"": -1.0}",pinDay_N
+original,S/pinDay/C,"{""pinDay_N"": 1.0, ""pinDay_C"": -1.0}",pinDay_N
+original,direct/pinDay,"{""pinDay_G"": -1.0, ""pinDay_C"": 1.0}",pinDay_C
+original,R/joint/N,"{""joint_N"": 1.0}",raw_N
+original,R/joint/G,"{""joint_G"": 1.0}",raw_N
+original,R/joint/C,"{""joint_C"": 1.0}",raw_N
+original,S/joint/G,"{""joint_N"": 1.0, ""joint_G"": -1.0}",joint_N
+original,S/joint/C,"{""joint_N"": 1.0, ""joint_C"": -1.0}",joint_N
+original,direct/joint,"{""joint_G"": -1.0, ""joint_C"": 1.0}",joint_C
+original,R/US/N,"{""US_N"": 1.0}",raw_N
+original,R/US/G,"{""US_G"": 1.0}",raw_N
+original,R/US/C,"{""US_C"": 1.0}",raw_N
+original,S/US/G,"{""US_N"": 1.0, ""US_G"": -1.0}",US_N
+original,S/US/C,"{""US_N"": 1.0, ""US_C"": -1.0}",US_N
+original,direct/US,"{""US_G"": -1.0, ""US_C"": 1.0}",US_C
+original,R/R/N,"{""R_N"": 1.0}",raw_N
+original,R/R/G,"{""R_G"": 1.0}",raw_N
+original,R/R/C,"{""R_C"": 1.0}",raw_N
+original,S/R/G,"{""R_N"": 1.0, ""R_G"": -1.0}",R_N
+original,S/R/C,"{""R_N"": 1.0, ""R_C"": -1.0}",R_N
+original,direct/R,"{""R_G"": -1.0, ""R_C"": 1.0}",R_C
+original,raw2/G,"{""raw_N"": -1.02, ""raw_G"": 1.0}",raw_N
+original,raw2/C,"{""raw_N"": -1.02, ""raw_C"": 1.0}",raw_N
+original,B/ols/N,"{""ols_N"": 1.0, ""olsMean_N"": -1.0}",raw_N
+original,B/ols/G,"{""ols_G"": 1.0, ""olsMean_G"": -1.0}",raw_N
+original,B/ols/C,"{""ols_C"": 1.0, ""olsMean_C"": -1.0}",raw_N
+original,H/ols/G,"{""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_G"": 1.0, ""olsMean_G"": -1.0}",raw_N
+original,H2/ols/G,"{""raw_N"": -0.02, ""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_G"": 1.0, ""olsMean_G"": -1.0}",raw_N
+original,B2/ols/G,"{""ols_G"": 0.98, ""olsMean_G"": -1.0}",raw_N
+original,S2/ols/G,"{""olsMean_N"": 0.98, ""olsMean_G"": -1.0}",raw_N
+original,day/ols/G,"{""olsMean_N"": 1.0, ""olsDay_N"": -1.0, ""olsMean_G"": -1.0, ""olsDay_G"": 1.0}",raw_N
+original,H/ols/C,"{""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_C"": 1.0, ""olsMean_C"": -1.0}",raw_N
+original,H2/ols/C,"{""raw_N"": -0.02, ""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_C"": 1.0, ""olsMean_C"": -1.0}",raw_N
+original,B2/ols/C,"{""ols_C"": 0.98, ""olsMean_C"": -1.0}",raw_N
+original,S2/ols/C,"{""olsMean_N"": 0.98, ""olsMean_C"": -1.0}",raw_N
+original,day/ols/C,"{""olsMean_N"": 1.0, ""olsDay_N"": -1.0, ""olsMean_C"": -1.0, ""olsDay_C"": 1.0}",raw_N
+original,specific/ols,"{""ols_G"": 1.0, ""olsMean_G"": -1.0, ""ols_C"": -1.0, ""olsMean_C"": 1.0}",raw_N
+original,specific2/ols,"{""raw_N"": -0.02, ""ols_G"": 1.0, ""olsMean_G"": -1.0, ""ols_C"": -1.0, ""olsMean_C"": 1.0}",raw_N
+original,direct2/ols,"{""olsMean_G"": -1.0, ""olsMean_C"": 0.98}",raw_N
+original,B/pin/N,"{""pin_N"": 1.0, ""pinMean_N"": -1.0}",raw_N
+original,B/pin/G,"{""pin_G"": 1.0, ""pinMean_G"": -1.0}",raw_N
+original,B/pin/C,"{""pin_C"": 1.0, ""pinMean_C"": -1.0}",raw_N
+original,H/pin/G,"{""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_G"": 1.0, ""pinMean_G"": -1.0}",raw_N
+original,H2/pin/G,"{""raw_N"": -0.02, ""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_G"": 1.0, ""pinMean_G"": -1.0}",raw_N
+original,B2/pin/G,"{""pin_G"": 0.98, ""pinMean_G"": -1.0}",raw_N
+original,S2/pin/G,"{""pinMean_N"": 0.98, ""pinMean_G"": -1.0}",raw_N
+original,day/pin/G,"{""pinMean_N"": 1.0, ""pinDay_N"": -1.0, ""pinMean_G"": -1.0, ""pinDay_G"": 1.0}",raw_N
+original,H/pin/C,"{""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_C"": 1.0, ""pinMean_C"": -1.0}",raw_N
+original,H2/pin/C,"{""raw_N"": -0.02, ""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_C"": 1.0, ""pinMean_C"": -1.0}",raw_N
+original,B2/pin/C,"{""pin_C"": 0.98, ""pinMean_C"": -1.0}",raw_N
+original,S2/pin/C,"{""pinMean_N"": 0.98, ""pinMean_C"": -1.0}",raw_N
+original,day/pin/C,"{""pinMean_N"": 1.0, ""pinDay_N"": -1.0, ""pinMean_C"": -1.0, ""pinDay_C"": 1.0}",raw_N
+original,specific/pin,"{""pin_G"": 1.0, ""pinMean_G"": -1.0, ""pin_C"": -1.0, ""pinMean_C"": 1.0}",raw_N
+original,specific2/pin,"{""raw_N"": -0.02, ""pin_G"": 1.0, ""pinMean_G"": -1.0, ""pin_C"": -1.0, ""pinMean_C"": 1.0}",raw_N
+original,direct2/pin,"{""pinMean_G"": -1.0, ""pinMean_C"": 0.98}",raw_N
+original,objective/G/0,"{""ols_N"": -1.0, ""pin_N"": 1.0, ""ols_G"": 1.0, ""pin_G"": -1.0}",raw_N
+original,objective/G/1,"{""olsMean_N"": -1.0, ""pinMean_N"": 1.0, ""olsMean_G"": 1.0, ""pinMean_G"": -1.0}",raw_N
+original,dominates/G/ols/0/-1,"{""pin_N"": -1.0, ""olsMean_N"": 1.0, ""pin_G"": 1.0, ""olsMean_G"": -1.0}",raw_N
+original,dominates/G/ols/0/1,"{""ols_N"": -2.0, ""pin_N"": 1.0, ""olsMean_N"": 1.0, ""ols_G"": 2.0, ""pin_G"": -1.0, ""olsMean_G"": -1.0}",raw_N
+original,dominates/G/ols/1/-1,"{""ols_N"": -1.0, ""olsMean_N"": 2.0, ""pinMean_N"": -1.0, ""ols_G"": 1.0, ""olsMean_G"": -2.0, ""pinMean_G"": 1.0}",raw_N
+original,dominates/G/ols/1/1,"{""ols_N"": -1.0, ""pinMean_N"": 1.0, ""ols_G"": 1.0, ""pinMean_G"": -1.0}",raw_N
+original,dominates/G/pin/0/-1,"{""ols_N"": 1.0, ""pin_N"": -2.0, ""pinMean_N"": 1.0, ""ols_G"": -1.0, ""pin_G"": 2.0, ""pinMean_G"": -1.0}",raw_N
+original,dominates/G/pin/0/1,"{""ols_N"": -1.0, ""pinMean_N"": 1.0, ""ols_G"": 1.0, ""pinMean_G"": -1.0}",raw_N
+original,dominates/G/pin/1/-1,"{""pin_N"": -1.0, ""olsMean_N"": 1.0, ""pin_G"": 1.0, ""olsMean_G"": -1.0}",raw_N
+original,dominates/G/pin/1/1,"{""pin_N"": -1.0, ""olsMean_N"": -1.0, ""pinMean_N"": 2.0, ""pin_G"": 1.0, ""olsMean_G"": 1.0, ""pinMean_G"": -2.0}",raw_N
+original,objective/C/0,"{""ols_N"": -1.0, ""pin_N"": 1.0, ""ols_C"": 1.0, ""pin_C"": -1.0}",raw_N
+original,objective/C/1,"{""olsMean_N"": -1.0, ""pinMean_N"": 1.0, ""olsMean_C"": 1.0, ""pinMean_C"": -1.0}",raw_N
+original,dominates/C/ols/0/-1,"{""pin_N"": -1.0, ""olsMean_N"": 1.0, ""pin_C"": 1.0, ""olsMean_C"": -1.0}",raw_N
+original,dominates/C/ols/0/1,"{""ols_N"": -2.0, ""pin_N"": 1.0, ""olsMean_N"": 1.0, ""ols_C"": 2.0, ""pin_C"": -1.0, ""olsMean_C"": -1.0}",raw_N
+original,dominates/C/ols/1/-1,"{""ols_N"": -1.0, ""olsMean_N"": 2.0, ""pinMean_N"": -1.0, ""ols_C"": 1.0, ""olsMean_C"": -2.0, ""pinMean_C"": 1.0}",raw_N
+original,dominates/C/ols/1/1,"{""ols_N"": -1.0, ""pinMean_N"": 1.0, ""ols_C"": 1.0, ""pinMean_C"": -1.0}",raw_N
+original,dominates/C/pin/0/-1,"{""ols_N"": 1.0, ""pin_N"": -2.0, ""pinMean_N"": 1.0, ""ols_C"": -1.0, ""pin_C"": 2.0, ""pinMean_C"": -1.0}",raw_N
+original,dominates/C/pin/0/1,"{""ols_N"": -1.0, ""pinMean_N"": 1.0, ""ols_C"": 1.0, ""pinMean_C"": -1.0}",raw_N
+original,dominates/C/pin/1/-1,"{""pin_N"": -1.0, ""olsMean_N"": 1.0, ""pin_C"": 1.0, ""olsMean_C"": -1.0}",raw_N
+original,dominates/C/pin/1/1,"{""pin_N"": -1.0, ""olsMean_N"": -1.0, ""pinMean_N"": 2.0, ""pin_C"": 1.0, ""olsMean_C"": 1.0, ""pinMean_C"": -2.0}",raw_N
+refit,R/raw_N,"{""raw_N"": 1.0}",
+refit,last/raw_N,"{""raw_N"": -1.0, ""last"": 1.0}",last
+refit,cal/raw_N,"{""raw_N"": -1.0, ""cal"": 1.0}",cal
+refit,climate/raw_N,"{""raw_N"": -1.0, ""climate"": 1.0}",climate
+refit,S/raw/G,"{""raw_N"": 1.0, ""raw_G"": -1.0}",raw_N
+refit,S/raw/C,"{""raw_N"": 1.0, ""raw_C"": -1.0}",raw_N
+refit,direct/raw,"{""raw_G"": -1.0, ""raw_C"": 1.0}",raw_C
+refit,R/ols_N,"{""ols_N"": 1.0}",
+refit,last/ols_N,"{""ols_N"": -1.0, ""last"": 1.0}",last
+refit,cal/ols_N,"{""ols_N"": -1.0, ""cal"": 1.0}",cal
+refit,climate/ols_N,"{""ols_N"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/ols_N,"{""raw_N"": 1.0, ""ols_N"": -1.0}",raw_N
+refit,S/ols/G,"{""ols_N"": 1.0, ""ols_G"": -1.0}",ols_N
+refit,S/ols/C,"{""ols_N"": 1.0, ""ols_C"": -1.0}",ols_N
+refit,direct/ols,"{""ols_G"": -1.0, ""ols_C"": 1.0}",ols_C
+refit,R/pin_N,"{""pin_N"": 1.0}",
+refit,last/pin_N,"{""pin_N"": -1.0, ""last"": 1.0}",last
+refit,cal/pin_N,"{""pin_N"": -1.0, ""cal"": 1.0}",cal
+refit,climate/pin_N,"{""pin_N"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/pin_N,"{""raw_N"": 1.0, ""pin_N"": -1.0}",raw_N
+refit,S/pin/G,"{""pin_N"": 1.0, ""pin_G"": -1.0}",pin_N
+refit,S/pin/C,"{""pin_N"": 1.0, ""pin_C"": -1.0}",pin_N
+refit,direct/pin,"{""pin_G"": -1.0, ""pin_C"": 1.0}",pin_C
+refit,R/olsMean_N,"{""olsMean_N"": 1.0}",
+refit,last/olsMean_N,"{""olsMean_N"": -1.0, ""last"": 1.0}",last
+refit,cal/olsMean_N,"{""olsMean_N"": -1.0, ""cal"": 1.0}",cal
+refit,climate/olsMean_N,"{""olsMean_N"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/olsMean_N,"{""raw_N"": 1.0, ""olsMean_N"": -1.0}",raw_N
+refit,S/olsMean/G,"{""olsMean_N"": 1.0, ""olsMean_G"": -1.0}",olsMean_N
+refit,S/olsMean/C,"{""olsMean_N"": 1.0, ""olsMean_C"": -1.0}",olsMean_N
+refit,direct/olsMean,"{""olsMean_G"": -1.0, ""olsMean_C"": 1.0}",olsMean_C
+refit,R/pinMean_N,"{""pinMean_N"": 1.0}",
+refit,last/pinMean_N,"{""pinMean_N"": -1.0, ""last"": 1.0}",last
+refit,cal/pinMean_N,"{""pinMean_N"": -1.0, ""cal"": 1.0}",cal
+refit,climate/pinMean_N,"{""pinMean_N"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/pinMean_N,"{""raw_N"": 1.0, ""pinMean_N"": -1.0}",raw_N
+refit,S/pinMean/G,"{""pinMean_N"": 1.0, ""pinMean_G"": -1.0}",pinMean_N
+refit,S/pinMean/C,"{""pinMean_N"": 1.0, ""pinMean_C"": -1.0}",pinMean_N
+refit,direct/pinMean,"{""pinMean_G"": -1.0, ""pinMean_C"": 1.0}",pinMean_C
+refit,R/raw_G,"{""raw_G"": 1.0}",
+refit,last/raw_G,"{""raw_G"": -1.0, ""last"": 1.0}",last
+refit,cal/raw_G,"{""raw_G"": -1.0, ""cal"": 1.0}",cal
+refit,climate/raw_G,"{""raw_G"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/raw_G,"{""raw_N"": 1.0, ""raw_G"": -1.0}",raw_N
+refit,R/ols_G,"{""ols_G"": 1.0}",
+refit,last/ols_G,"{""ols_G"": -1.0, ""last"": 1.0}",last
+refit,cal/ols_G,"{""ols_G"": -1.0, ""cal"": 1.0}",cal
+refit,climate/ols_G,"{""ols_G"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/ols_G,"{""raw_N"": 1.0, ""ols_G"": -1.0}",raw_N
+refit,R/pin_G,"{""pin_G"": 1.0}",
+refit,last/pin_G,"{""pin_G"": -1.0, ""last"": 1.0}",last
+refit,cal/pin_G,"{""pin_G"": -1.0, ""cal"": 1.0}",cal
+refit,climate/pin_G,"{""pin_G"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/pin_G,"{""raw_N"": 1.0, ""pin_G"": -1.0}",raw_N
+refit,R/olsMean_G,"{""olsMean_G"": 1.0}",
+refit,last/olsMean_G,"{""olsMean_G"": -1.0, ""last"": 1.0}",last
+refit,cal/olsMean_G,"{""olsMean_G"": -1.0, ""cal"": 1.0}",cal
+refit,climate/olsMean_G,"{""olsMean_G"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/olsMean_G,"{""raw_N"": 1.0, ""olsMean_G"": -1.0}",raw_N
+refit,R/pinMean_G,"{""pinMean_G"": 1.0}",
+refit,last/pinMean_G,"{""pinMean_G"": -1.0, ""last"": 1.0}",last
+refit,cal/pinMean_G,"{""pinMean_G"": -1.0, ""cal"": 1.0}",cal
+refit,climate/pinMean_G,"{""pinMean_G"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/pinMean_G,"{""raw_N"": 1.0, ""pinMean_G"": -1.0}",raw_N
+refit,R/raw_C,"{""raw_C"": 1.0}",
+refit,last/raw_C,"{""raw_C"": -1.0, ""last"": 1.0}",last
+refit,cal/raw_C,"{""raw_C"": -1.0, ""cal"": 1.0}",cal
+refit,climate/raw_C,"{""raw_C"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/raw_C,"{""raw_N"": 1.0, ""raw_C"": -1.0}",raw_N
+refit,R/ols_C,"{""ols_C"": 1.0}",
+refit,last/ols_C,"{""ols_C"": -1.0, ""last"": 1.0}",last
+refit,cal/ols_C,"{""ols_C"": -1.0, ""cal"": 1.0}",cal
+refit,climate/ols_C,"{""ols_C"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/ols_C,"{""raw_N"": 1.0, ""ols_C"": -1.0}",raw_N
+refit,R/pin_C,"{""pin_C"": 1.0}",
+refit,last/pin_C,"{""pin_C"": -1.0, ""last"": 1.0}",last
+refit,cal/pin_C,"{""pin_C"": -1.0, ""cal"": 1.0}",cal
+refit,climate/pin_C,"{""pin_C"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/pin_C,"{""raw_N"": 1.0, ""pin_C"": -1.0}",raw_N
+refit,R/olsMean_C,"{""olsMean_C"": 1.0}",
+refit,last/olsMean_C,"{""olsMean_C"": -1.0, ""last"": 1.0}",last
+refit,cal/olsMean_C,"{""olsMean_C"": -1.0, ""cal"": 1.0}",cal
+refit,climate/olsMean_C,"{""olsMean_C"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/olsMean_C,"{""raw_N"": 1.0, ""olsMean_C"": -1.0}",raw_N
+refit,R/pinMean_C,"{""pinMean_C"": 1.0}",
+refit,last/pinMean_C,"{""pinMean_C"": -1.0, ""last"": 1.0}",last
+refit,cal/pinMean_C,"{""pinMean_C"": -1.0, ""cal"": 1.0}",cal
+refit,climate/pinMean_C,"{""pinMean_C"": -1.0, ""climate"": 1.0}",climate
+refit,issuedN/pinMean_C,"{""raw_N"": 1.0, ""pinMean_C"": -1.0}",raw_N
+refit,R/last,"{""last"": 1.0}",
+refit,R/climate,"{""climate"": 1.0}",
+refit,R/cal,"{""cal"": 1.0}",
+refit,raw2/G,"{""raw_N"": -1.02, ""raw_G"": 1.0}",
+refit,raw2/C,"{""raw_N"": -1.02, ""raw_C"": 1.0}",
+refit,B/ols/N,"{""ols_N"": 1.0, ""olsMean_N"": -1.0}",ols_N
+refit,B/ols/G,"{""ols_G"": 1.0, ""olsMean_G"": -1.0}",ols_G
+refit,H/ols/G,"{""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_G"": 1.0, ""olsMean_G"": -1.0}",raw_N
+refit,H2/ols/G,"{""raw_N"": -0.02, ""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_G"": 1.0, ""olsMean_G"": -1.0}",
+refit,B2/ols/G,"{""ols_G"": 0.98, ""olsMean_G"": -1.0}",
+refit,S2/ols/G,"{""olsMean_N"": 0.98, ""olsMean_G"": -1.0}",
+refit,B/ols/C,"{""ols_C"": 1.0, ""olsMean_C"": -1.0}",ols_C
+refit,H/ols/C,"{""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_C"": 1.0, ""olsMean_C"": -1.0}",raw_N
+refit,H2/ols/C,"{""raw_N"": -0.02, ""ols_N"": -1.0, ""olsMean_N"": 1.0, ""ols_C"": 1.0, ""olsMean_C"": -1.0}",
+refit,B2/ols/C,"{""ols_C"": 0.98, ""olsMean_C"": -1.0}",
+refit,S2/ols/C,"{""olsMean_N"": 0.98, ""olsMean_C"": -1.0}",
+refit,specific/ols,"{""ols_G"": 1.0, ""olsMean_G"": -1.0, ""ols_C"": -1.0, ""olsMean_C"": 1.0}",raw_N
+refit,specific2/ols,"{""raw_N"": -0.02, ""ols_G"": 1.0, ""olsMean_G"": -1.0, ""ols_C"": -1.0, ""olsMean_C"": 1.0}",
+refit,direct2/ols,"{""olsMean_G"": -1.0, ""olsMean_C"": 0.98}",
+refit,B/pin/N,"{""pin_N"": 1.0, ""pinMean_N"": -1.0}",pin_N
+refit,B/pin/G,"{""pin_G"": 1.0, ""pinMean_G"": -1.0}",pin_G
+refit,H/pin/G,"{""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_G"": 1.0, ""pinMean_G"": -1.0}",raw_N
+refit,H2/pin/G,"{""raw_N"": -0.02, ""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_G"": 1.0, ""pinMean_G"": -1.0}",
+refit,B2/pin/G,"{""pin_G"": 0.98, ""pinMean_G"": -1.0}",
+refit,S2/pin/G,"{""pinMean_N"": 0.98, ""pinMean_G"": -1.0}",
+refit,B/pin/C,"{""pin_C"": 1.0, ""pinMean_C"": -1.0}",pin_C
+refit,H/pin/C,"{""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_C"": 1.0, ""pinMean_C"": -1.0}",raw_N
+refit,H2/pin/C,"{""raw_N"": -0.02, ""pin_N"": -1.0, ""pinMean_N"": 1.0, ""pin_C"": 1.0, ""pinMean_C"": -1.0}",
+refit,B2/pin/C,"{""pin_C"": 0.98, ""pinMean_C"": -1.0}",
+refit,S2/pin/C,"{""pinMean_N"": 0.98, ""pinMean_C"": -1.0}",
+refit,specific/pin,"{""pin_G"": 1.0, ""pinMean_G"": -1.0, ""pin_C"": -1.0, ""pinMean_C"": 1.0}",raw_N
+refit,specific2/pin,"{""raw_N"": -0.02, ""pin_G"": 1.0, ""pinMean_G"": -1.0, ""pin_C"": -1.0, ""pinMean_C"": 1.0}",
+refit,direct2/pin,"{""pinMean_G"": -1.0, ""pinMean_C"": 0.98}",

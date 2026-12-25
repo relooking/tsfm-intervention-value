@@ -1,0 +1,12 @@
+path,kind,family,license,source_note
+claims.csv,index,,CC-BY-4.0,Study descriptions and grouped output keys. Page references to the frozen manuscript
+data/inputs.csv,index,,CC-BY-4.0,Original descriptions and inventory only
+data/contrasts.csv,weather,,CC-BY-4.0,Definitions of DWD score contrasts. No synthetic unit records
+data/germany.json,weather,,CC-BY-4.0,Original evaluation summaries. DWD CDC credit under CC BY 4.0 in THIRD_PARTY.md
+data/us.json,weather,,CC-BY-4.0,Original evaluation summaries. NOAA NCEI USCRN credit and exceptions in THIRD_PARTY.md
+data/matched.json,synthetic-summary,,CC-BY-4.0,Original summary compilation only. See provider notes
+data/timing.json,synthetic-summary,,CC-BY-4.0,Original timing analysis only. See provider notes
+data/probes.json,synthetic-summary,,CC-BY-4.0,Toto presentation and Chronos-2 prefix and sign summaries only. Mixed-model fields removed
+data/history.json,synthetic-summary,,CC-BY-4.0,Original analysis of historical context and selection only. See provider notes
+reference/checks.csv,reference,,CC-BY-4.0,Independent check values for eligible synthetic and weather summaries. Retain DWD and NOAA credits
+reference/reported.csv,reference,,CC-BY-4.0,Selected historical diagnostics and weather results. Retain DWD and NOAA credits

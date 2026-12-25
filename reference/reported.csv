@@ -1,0 +1,28 @@
+id,page,unit,estimate,low,high,population_or_contrast,uncertainty
+dose/local,6,single per multiplier,0.0037,0.0008,0.0068,96 examined draws step 1/64,marginal 95%
+dose/double_cost,6,single,0.0018,0.0003,0.0032,same 96 draws,marginal 95%
+context/512,16,single,0.02626,0.02332,0.02919,other nonrecurrent law 1536 draws,normal family of 26
+context/2048,16,single,-0.00179,-0.00303,-0.00054,same draws signed saving,normal family of 26
+native/longer_drop,17,log_size,0.184,0.053,0.313,32 independent blocks with two queries each (64 queries) Chronos 512 minus 4096,historical
+bias/512_cost,17,single,0.00857,,,96 examined draws versus G,point
+bias/2048_cost,17,single,0.01045,,,same draws versus G,point
+prefix/error_reduction,19,squared,0.044,0.021,0.067,128 paired histories,98.33%
+prefix/shift_reduction,19,squared,0.109,0.091,0.127,2048-step selected shift versus random direction,98.33%
+sign/qualified_1,19,%,56.1,,,2048 histories,observability
+sign/qualified_2,19,%,70.4,,,same histories,observability
+sign/sham_accuracy,19,%,66.36,,,disrupted histories,point
+rescore/weighted_interaction,21,single,-0.008063,-0.012016,-0.004110,last 256 at 512,approximate simultaneous
+timing/forward,24,single,0.004462,,,original 512 draws,point
+timing/reverse_cost,24,single,0.008217,,,same original draws,point
+timing/movement_L,24,%,56.02,,,relative squared error L,15% ceiling
+timing/movement_O,24,%,4.10,,,relative squared error O,15% ceiling
+timing/matched_rms16,24,single,0.001656,,,256 pairs opposite halves,point
+timing/matched_rms24,24,single,0.001192,,,other 256 pairs opposite halves,point
+path/G_LS,26,millionths_scaled_twice,342.8,,,620 later origins vs native path,point
+path/G_smooth,26,millionths_scaled_twice,403.6,,,same origins vs native path,point
+path/C3_LS,26,millionths_scaled_twice,283.9,,,same origins vs native path,point
+path/C3_smooth,26,millionths_scaled_twice,321.8,,,same origins vs native path,point
+path/paired_LS,26,millionths_scaled_twice,347.6,,,two-call replacement vs native path,point
+path/paired_smooth,26,millionths_scaled_twice,408.9,,,two-call replacement vs native path,point
+change/refitting_LS,11,scaled_twice,-0.024887,-0.027330,-0.022444,refit minus fixed H on 19 sites,reported five SE
+change/refitting_smooth,11,scaled_twice,0.000057,-0.000340,0.000454,refit minus fixed H on 19 sites,reported five SE

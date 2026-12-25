@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the study and identify the software commit used. The software license is Apache-2.0. See LICENSING.md for other material."
+type: software
+title: "From Predictive Information to Intervention Value in Time Series Foundation Models"
+authors:
+  - family-names: Xu
+    given-names: Lilian
+  - family-names: Hassani
+    given-names: Bertrand
+repository-code: "https://github.com/relooking/tsfm-intervention-value"
+license: Apache-2.0
