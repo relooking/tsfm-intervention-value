@@ -96,6 +96,35 @@ For example, `19/S/pinMean/G` uses the fixed fits and the reduced population. Lo
 
 ## German analyses
 
+
+The German study used hourly soil temperature at 10 cm with shallow soil temperature and solar radiation. The 21 sites contributed 672 forecast occasions for fitting in March–June 2026 and 3,353 for evaluation in August–November.
+
+**The adjusted advantage survived station exclusion. The unadjusted ranking was sensitive to the two excluded stations.** On 21 sites, amplification lost 2.74% as issued and saved 4.13% after both forecasts received a smooth adjustment with the 512-hour target mean. Excluding two stations left the issued comparison inconclusive. The adjusted advantage remained with both fixed and refitted rules.
+
+<picture>
+  <source media="(max-width: 700px)" srcset="figures/german-sensitivity-mobile.png">
+  <img src="figures/german-sensitivity.png" width="100%" alt="Paired absolute savings with the original fits. The issued G interval crosses zero on 19 stations. Both adjustments with the history mean favor the edit on both panels.">
+</picture>
+
+Both panels use the original fits. Open points omit the mean and filled points include it. Circles show G and squares show C3. Each interval spans five design standard errors on either side of the estimate. For issued G at 19 sites the point estimate is positive, but the interval spans zero. The plot uses **absolute** differences in scaled twice-pinball loss multiplied by 1,000. The table gives **percentages** relative to the risk of the unmodified model under each rule and panel. Positive values favor the edit. Stations and months have equal weight within their respective levels.
+
+| Fit / evaluation sites | Output rule | Original risk | G saving | C3 saving |
+|:--|:--|--:|--:|--:|
+| 21 / 21 | Issued | 0.211547 | −2.74% | −3.46% |
+| 21 / 21 | LS + mean | 0.218002 | +6.03% | +4.67% |
+| 21 / 21 | Smooth + mean | 0.211736 | +4.13% | +3.31% |
+| 21 / 19 | Issued | 0.098990 | +0.26% | −0.84% |
+| 21 / 19 | Smooth + mean | 0.100074 | +5.70% | +4.29% |
+| 19 / 19 | Smooth + mean | 0.100027 | +6.17% | +4.67% |
+
+For issued G on 19 sites the paired saving is +0.000262 with limits [−0.002856, +0.003380]. Keeping the original fits, smooth G with the 512-hour history mean saves **5.70125%** [3.23%, 8.02%]. Removing two sites from fitting as well changes the comparison again. The two stations with winter temperature ranges of 0.2 and 0.5 °C account for 46.45% of the change in G’s relative performance after smooth adjustment. Reweighting the remaining stations reduces this change by 40.81%. On the full panel, access to the mean improves C3’s relative performance more than G’s, even though G finishes with lower loss. The reversal is sensitive to the station population. The data do not establish that both the initial disadvantage and the adjusted advantage exceed 2% each.
+
+**The unmodified model already delivers most of the gain over calibrated persistence.** On 21 sites it saves 74.13% as issued, compared with 75.18% for smooth G with the mean. Switching from the unmodified forecast to that fitted G saves 4.05% of the former’s loss. This last comparison changes both the edit and the output rule. On the unscaled twice-pinball score it reduces loss from 0.4245 to 0.4080 °C. The original forecast supplies 98.86% of the gain over simple persistence. Three basic benchmarks cannot establish superiority over strong local forecasting systems.
+
+In a retrospective check, joint adjustments fitted in the US gave G a 4.06% advantage over the original model with its own US adjustment on German observations. Overlapping dates limit interpretation as a test of future performance. These weather experiments use Chronos-2. The four-checkpoint comparisons use synthetic tasks.
+
+### Reading the output keys
+
 Chronos-2 predicts 10 cm soil temperature over eight hours. Each origin contributes nine deciles per lead. The main score divides twice pinball by the station’s winter interdecile range. [Joint means and covariance](../data/germany.json) and [contrast weights](../data/contrasts.csv) supply the inputs for `german.csv`. [Sampling weights](records.md#joint-sampling-calculation) determine the target population.
 
 | Prefix | Population, fit and uncertainty |

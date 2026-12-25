@@ -6,6 +6,13 @@ C3 scales the entire cross-series attention output at the same coefficient total
 
 [Run the experiment](fresh.md) · [Study design](studies.md) · [Historical evidence](controls.md)
 
+<picture>
+  <source media="(max-width: 760px)" srcset="figures/matched-effects-mobile.png">
+  <img src="figures/matched-effects.png" width="100%" alt="In both samples G and C3 help in L and hurt in O. W hurts in both. G beats C3 in L. In O the new paired average favors C3, with opposite rankings at the two lengths.">
+</picture>
+
+Open points show 512 initial pairs and filled points show the 18,432 new pairs. Panels A and B give marginal paired 95% intervals, some narrower than the markers. In B, positive values within a task favor G. O − L compares the two advantages. The lines in C connect only the two observed lengths. All three panels use thousandths of single-pinball loss. [Historical and new estimates](#what-carried-over-from-the-historical-experiment) · [Phone layout](figures/matched-effects-mobile.png)
+
 ## Four risks on the same histories
 
 Each of 18,432 independent pairs includes both tasks, both context lengths and all four forecasts. Loss is conditional expected single pinball, averaged over leads 1–8 and nine deciles. Average lengths within a pair before averaging pairs. L has recurrence 0 and O has recurrence 0.6. Lower risk is better.
@@ -32,12 +39,7 @@ Relative to the original forecast, C3 reduced loss by 2.43% in L and increased l
 
 In L the switch from N to W hurt while the switch from C3 to G helped. In O both switches hurt on average. A positive I in O means that the second penalty was smaller. As a percentage of the original forecast’s loss, G’s advantage over C3 was 0.316% in L and −0.062% in O.
 
-<picture>
-  <source media="(max-width: 700px)" srcset="figures/fresh-mobile.svg">
-  <img src="figures/fresh.svg" width="100%" alt="On 18,432 fresh paired roots, A is negative and I positive in both laws. B is positive in L and slightly negative in O. Marginal 95% limits exclude zero for all six comparisons. Exact units and estimates are in the table above.">
-</picture>
-
-The figure multiplies single pinball by 1,000. The tables use unscaled units. [Open the vector figure](figures/fresh.svg) · [Phone layout](figures/fresh-mobile.svg)
+[Additional paired chart of A, B and I in thousandths](figures/fresh.svg) · [Phone layout](figures/fresh-mobile.svg)
 
 ## Why the context length matters
 
@@ -69,6 +71,13 @@ For each pair, B = C3 − G compares losses. S = N − G and C = N − C3 measur
 | C · D in L | −0.00154840 | [−0.00179267, −0.00130066] | [−0.00179063, −0.00130614] |
 | C · D in O | −0.00307997 | [−0.00327374, −0.00288863] | [−0.00327379, −0.00288683] |
 | C · J | −0.00153157 | [−0.00183621, −0.00122439] | [−0.00183799, −0.00122565] |
+
+<picture>
+  <source media="(max-width: 760px)" srcset="figures/paired-changes-mobile.png">
+  <img src="figures/paired-changes.png" width="100%" alt="In thousandths, the paired interactions are −0.07553 for G, −1.53157 for C3 and +1.45604 for G relative to C3. Only the G interval crosses zero.">
+</picture>
+
+The plot uses **thousandths** and the 10,000-draw limits in the table. The interval for J_B comes from paired draws of J_S − J_C. Subtracting separate interval endpoints would discard their covariance.
 
 C3 lost more ground against the original forecast in O than in L. Its signed contribution to J for B is −J_C = +0.00153157. The estimate for G, J_S = −0.00007553, offsets that slightly. Its interval spans zero, leaving both signs possible. These contributions add to J_B = +0.00145604 (SD across pairs 0.00830295, SE 0.00006116). They describe a loss difference, without attributing causal shares. G still lost to the unmodified model at both lengths in O.
 

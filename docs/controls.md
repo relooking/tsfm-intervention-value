@@ -15,6 +15,8 @@ N keeps the original forecast. G doubles the companion contributions, C3 scales 
 
 At this state G − C3 = (2 − α)(W − N). The lower row changes the starting output and the size of the step. Equal totals need not give equal vector norms. Once the network continues, each operation supplies its own later states. The algebra cannot identify a unique pathway or imply an identity between forecasts.
 
+At an illustrative α = 0.60, the target and combined companion weights are (0.60, 0.40) for N, (3/7, 4/7) for W, (0.84, 0.56) for C3 and (0.60, 0.80) for G. These weights describe a hypothetical input. The [diagram](figures/intervention-design.png) uses exact bar lengths and rounds the printed W values. The recurrence coefficient in the forecasting law controls a different quantity.
+
 ## Paired risks
 
 The historical sample contains 512 independent pairs. Each pair supplies both laws and lengths. Lower absolute risk is better. The historical summaries give N, C3 and G directly. Recover W as N minus `key_saving` in [matched.json](../data/matched.json). The W risks below are calculations from those aggregates.
@@ -42,6 +44,8 @@ In single pinball units, A = N − W and B = C3 − G denote risk savings, I = B
 In `matched.json`, use `key_saving` and W limits for A, C minus G and direct limits for B. Negate and reverse `order_limits` for I. Only L supports opposite component signs. The positive interaction in O is compatible with a small loss or saving in the second row.
 
 The main test uses S = N − G and Δ = O minus L. ΔS = −0.01364307. The eight protected tests keep their original nulls. The change in B is −0.00061376, equal to ΔS minus Δ(N − C3). The ratio Δ(N − C3)/ΔS = 0.95501 uses absolute loss differences. It does not measure mediation or test equivalence.
+
+Restoring the original timing narrowed the gap by 36.3% and 34.8% in two further samples, partly by hurting performance without recurrence. [Timing controls and qualifications](studies.md)
 
 ## Retrospective weather checks
 

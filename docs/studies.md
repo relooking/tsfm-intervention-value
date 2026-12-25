@@ -86,9 +86,31 @@ Use [history summaries](../data/history.json) with `build/studies.csv`. For Chro
 
 Three exploratory comparisons distinguish a change in how a fixed forecast is scored, a forced change in earlier history and a conditional redraw of earlier observations. A switch in ranking can cost almost nothing. The final calculation bounds how much an ideal chooser could save.
 
-`rescore` keeps the last 256 matched forecasts fixed and varies only future recurrence p from 0 to 0.6. Interaction is the change on O histories minus the change on L. At length 512 it is −0.015705 (reported paired SE 0.001560). Weighting O by the L/O density ratio of displayed predictive parents gives −0.008063. The effective sample size was 135.83. The histories had already been examined.
+In `rescore`, the interaction is the change on O histories minus the change on L. At length 512 it is −0.015705 (reported paired SE 0.001560). Weighting O by the L/O density ratio of displayed predictive parents gives −0.008063. The effective sample size was 135.83. The histories had already been examined.
+
+**Can the winner change without changing the model output?** We kept the last 256 matched forecasts per task fixed and changed only future recurrence *p* in the scoring law. The entries are exploratory G savings in single-pinball units multiplied by 1,000 at length 512.
+
+| History | *p* = 0 | *p* = 0.6 | Change |
+|:--|--:|--:|--:|
+| No recurrence (L) | +8.865 | +4.193 | −4.672 |
+| Recurrence (O) | +16.168 | −4.209 | −20.377 |
+
+On recurrent histories the ranking reversed even though the network issued the same forecasts. A change in the outcome distribution alone can reverse the ranking.
 
 `planning` uses 4,096 separate draws. In the output key LO, the first letter selects the law of the older 1,536 rows U and the second the recent 512 rows C. Share predictive parents D and hold C fixed at given recent law. The joint construction is fL(D) fs(C | D) fr(U | C). Some joins can be atypical. At p = 0.6 G loses in both LO and OO. OO − LO is **positive**, contrary to the planned decrease below −0.001. Only the predicted OO harm held. The interaction OO − LO − OL + LL was discovered afterwards and is larger for C3. At p = 0 all four G savings are positive. These results are exploratory.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="figures/earlier-history-mobile.png">
+  <img src="figures/earlier-history.png" width="100%" alt="With recent L fixed, replacing older L by O decreases saving in all three rows. With recent O fixed, it increases saving. The three interactions are positive.">
+</picture>
+
+Arrows run from older L to older O. The vertical line marks zero. Entries below are savings × 1,000 in single-pinball units. Each interaction uses the unrounded risks. Rounding the four displayed cells first can change the final digit.
+
+| Edit and future p | LL | OL | LO | OO | Interaction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| G, 0.6 | +4.713 | −8.033 | −6.805 | −4.112 | +15.439 |
+| C3, 0.6 | +3.263 | −10.829 | −11.073 | −5.489 | +19.676 |
+| G, 0 | +7.887 | +3.973 | +0.990 | +12.923 | +15.848 |
 
 In `history.json` the risk order is N, G, C3. I denotes issuance, * a shared last-512 normalization, and @ the donor of normalization statistics. The two orders in `paths` replace baseline then displacement, or displacement then baseline. They use unsorted hybrids that need not be attainable forecasts. A short center x+b+c(m−x) and free center j+km+lx use 96 disjoint calibration pairs and shared widths within arm. Freeing the last-value coefficient reverses the small change in saving while both forecasts still lose.
 
