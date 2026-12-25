@@ -6,14 +6,18 @@ Use the section topics and result IDs across reflows. Preserve the archived page
 
 | Article topic | Result IDs and location |
 | --- | --- |
-| Redundant views and response | `reader`, `prefix`, `sensor` and reported controls in the study guide |
-| Matched intervention and loading | `oracle/gain`, `matched/test1` through `matched/test8` in studies.csv |
-| Matched control table | `matched.L.A` through `matched.O.I` and `matched.delta.B` in diagnostics-v1.csv |
-| Choice by history and decision memory | `planning` and `memory/lower` in studies.csv |
-| Seasonal US alignment | `seasonal` in studies.csv and `us.diff` in diagnostics-v1.csv |
-| Station sensitivity and refits | `original`, `19` and `refit` in german.csv, `de.21` and `de.19` in diagnostics-v1.csv |
-| Checkpoint screen | Reported only, reader-supplied comparison in diagnostics.selection |
-| Larger matched reproduction | [Implementation and coverage](fresh.md), with no verified fresh estimates |
+| Framework and response · §§3–5, Table 1, Appendix B | `reader`, `prefix`, `sensor` and reported controls in the study guide |
+| Matched intervention · §6, Table 11 | `oracle/gain`, `matched/test1` through `matched/test8` in studies.csv |
+| Control comparisons · §§6.2–6.3, Table 2, Figure 2 | `matched.L.A` through `matched.O.I` and `matched.delta.B` in diagnostics-v1.csv |
+| Timing · §6.5, Tables 4 and 15 | `timing/16` and `timing/24` in studies.csv |
+| Choice by history · §7, Tables 5–6, Appendix C | `rescore`, `planning` and `memory/lower` in studies.csv |
+| US alignment and later fits · §8.1, Tables 16–17 | `seasonal` and `later` in studies.csv and `us.diff` in diagnostics-v1.csv |
+| Station sensitivity and refits · §§8.2–8.7, Tables 7–10 and 18 | `original`, `21`, `19` and `refit` in german.csv. The original and retrospective comparisons have different interval multipliers. |
+| Hindsight menu · Appendix F.3, Table 19 | `de.21` and `de.19` in diagnostics-v1.csv, original fits only |
+| Checkpoint screen · §6.4 and Appendix G.1, Tables 3 and 20 | Reported only, reader-supplied comparison in diagnostics.selection |
+| Larger matched reproduction · Appendix A.2 | [Implementation and coverage](fresh.md), with no verified fresh estimates |
+
+The web plots split the historical comparison across two views. The first pairs the three savings against native with a response regression. The second isolates Figure 2's within-row contrasts A and B and their interaction. The response slope measures a change in predictions, not a saving in loss. The figure's S is `matched.L.S` or `matched.O.S` in diagnostics-v1.csv. Its limits are marginal. Use `matched/test1` for the protected change across laws.
 
 ## Archived index
 
