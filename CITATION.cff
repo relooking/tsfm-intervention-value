@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the study and identify the software commit used. The software license is Apache-2.0. See LICENSING.md for other material."
+message: "Please cite the study and identify the software commit, procedure and checkpoint revision where applicable. The software license is Apache-2.0. See LICENSING.md for other material."
 type: software
 title: "From Predictive Information to Intervention Value in Time Series Foundation Models"
 authors:

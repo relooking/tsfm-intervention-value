@@ -2,6 +2,8 @@
 
 The question is whether changing a frozen forecast procedure helps on the same histories. It differs from asking how much information is available or how strongly a fitted output moves. The sections below use [output ID prefixes](../claims.csv). Reported-only comparisons are indexed [separately](../reference/reported.csv).
 
+The [control comparison](controls.md) gives both orientations and the post hoc weather checks. The [optional matched runner](fresh.md) uses new synthetic histories, separate from the archived summaries.
+
 ## Matched tasks and the counterexample
 
 X and Z are independent standard Gaussian white noises, independent of ε with variance 0.68. In stationary chains let
@@ -15,7 +17,7 @@ At issue T the own-history oracle observes Y through T. At leads 1–8 it knows 
 
 For z = (q−μ)/σ, integrating the normal tail gives expected single pinball σφ(z) + (q−μ)(Φ(z)−τ). The derivative Φ(z)−τ vanishes at the true quantile. The optimum over nine equally weighted deciles is kσ with k the average of φ(Φ⁻¹(τ)). The common gain is k(1−√0.68). This holds for continuous histories and the specified reference scales. The displayed completion plugs rounded parents into the mean. Adjacent-tick rounding at 2⁻¹⁶ gives a Lipschitz bound (|a|+0.8)2⁻¹⁶ on the per-score change under coupled noise. A posterior mixture over latent parents or longer horizons would require a new derivation.
 
-`illustration` gives an invented reader with exact recurrence, center loading b′ on the true companion signal and fixed ideal offsets. Its residual variance is 0.68 + 0.32(1−b′)². Doubling a loading of 0.5 helps and doubling 1 hurts. The input opportunity is identical. `reader` solves the paper's separate six-state example. With f uniform on {−1,0,1}, d an independent fair sign, history (f,−f,4d,0) and outcome f, medians f+|f|/4 and f+d/2 both encode f given d. Affine least squares reverses the absolute-loss ordering from 1/6 versus 1/2 to 16/147 versus zero. Neither calculation purports to model a neural forward pass.
+`illustration` gives an invented reader with exact recurrence, center loading b′ on the true companion signal and fixed ideal offsets. Its residual variance is 0.68 + 0.32(1−b′)². Doubling a loading of 0.5 helps and doubling 1 hurts. The input opportunity is identical. `reader` solves the paper's separate six-state example. With f uniform on {−1,0,1}, d an independent fair sign, history (f,−f,4d,0) and outcome f, medians f+|f|/4 and f+d/2 both encode f given d. The edited median 0.5 alone collides at (0, 1) and (1, −1). Affine least squares reverses the absolute-loss ordering from 1/6 versus 1/2 to 16/147 versus zero. Neither calculation purports to model a neural forward pass.
 
 ## Chronos-2 and the controls
 

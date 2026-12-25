@@ -4,6 +4,8 @@
 [lilian.xu@quant.global](mailto:lilian.xu@quant.global) · [bertrand.hassani@quant.global](mailto:bertrand.hassani@quant.global)<br>
 \* Corresponding author: Lilian Xu
 
+**Reproduce the historical analysis offline.** The figures below use archived evidence. The [optional Chronos-2 implementation](docs/fresh.md) has CPU fixture checks only. The real-model smoke and 18,432-root reproduction remain pending. Exact historical replay requires unavailable inputs.
+
 **If an input already helps a forecast, should the model give it more weight?** We doubled the contribution of two companion series inside Chronos-2. The same edit **reduced loss by 2.90%** in one task and **increased it by 1.72%** in another, even though the series were equally useful to an ideal forecaster.
 
 [Run offline](#run-offline) · [Matched experiment](#the-matched-experiment) · [History](#when-the-preferred-action-changes) · [US weather](#us-weather) · [German stations](#german-stations) · [Reproduction scope](#reproduction-scope)
@@ -24,12 +26,13 @@ The aggregate analysis runs with **Python 3.10+** and the standard library. From
 ```sh
 python reproduce.py --all
 python reproduce.py --verify
+python diagnostics.py
 python -m unittest discover -s tests
 ```
 
 Run `python weather_summary.py` for the weather results and their denominators. No model download or GPU is required. The first command writes four CSV files and one SVG to `build/`. The second checks those files and 514 numerical references. A warning identifies rounded inputs.
 
-The tests can also run before the first build. Optional bootstrap tests need NumPy. The historical release was tested with CPython 3.12.10 on Windows 11 x64. Remove `build/` to start over.
+The tests can also run before the first build. The diagnostics command adds a [control comparison](docs/controls.md), its CSV and two plots. Optional bootstrap and synthetic fixture tests need NumPy. The historical release was tested with CPython 3.12.10 on Windows 11 x64. Remove `build/` to start over.
 
 ## The matched experiment
 
@@ -41,6 +44,15 @@ Across **512 paired draws**, access to the companion series reduces optimal expe
 </picture>
 
 In A, positive bars favor the edit. The scale is single-pinball loss multiplied by 1,000. In B, doubling the companion terms moves the fitted loading toward one in task L and away from one in task O. This regression differs from the earlier context probe.
+
+**Why the control changes the answer.** At fixed total weight, doubling companion odds raises loss in both tasks (N to W). At the larger total, the same change lowers loss in L (C3 to G). In O the gain is small and uncertain. Both edits at the larger total still lose to native in O.
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/figures/odds-mobile.svg">
+  <img src="docs/figures/odds.svg" width="100%" alt="Historical paired contrasts. A is negative in L and O. B is positive in L and uncertain in O. Both interactions are positive. Only L supports opposite component signs.">
+</picture>
+
+[Read the six estimates, limits and four head operations](docs/controls.md). The interval plot shows marginal comparisons. The primary change in G savings from L to O is −0.01364307 in single pinball, with the original eight protected tests.
 
 **What can we attribute to targeting?** Scaling the whole read reproduces **95.5%** of the change in unnormalized savings across tasks. This ratio describes two effects. It cannot establish mediation or equivalence. Restoring native timing narrows the gap by 36.3% and 34.8% in two further samples, partly by hurting the easier task.
 
@@ -60,6 +72,8 @@ On recurrent histories the ranking reversed even though the network issued the s
 ## US weather
 
 **Useful companions do not guarantee useful amplification.** In 3,984 forecasts across 83 US Climate Reference Network stations, current surface temperature and solar radiation reduced native loss by 8.36% against target-only forecasts and 8.42% against companions shifted back 28 days. Amplification increased loss by an estimated 1.83% relative to native, with paired limits of −0.30% to +4.08%. Its sign remains uncertain. Restoring temporal allocation on top of amplification increased loss by 3.94% of native risk.
+
+A post hoc check finds a smaller amplification cost with aligned companions than with the 28-day shift. The paired difference is +0.000703 [0.000524, 0.000882] in scaled twice pinball at ±3 design SE. The [weather checks](docs/controls.md) also compare nine adjustment procedures per arm in Germany.
 
 A separate exploratory US comparison at 85 sites used 647 earlier origins, a seven-origin gap and 620 later origins. G lost 7.78% as issued and saved 4.35% with smooth adjustment and the history mean. Smooth adjustment without the mean already saved 0.41%. Its shifted subset used 364 days. These fits do not establish an adjusted result for the seasonal panel.
 
@@ -111,7 +125,7 @@ The package recomputes 2,397 German rows, including 1,811 ratios, from **supplie
 | RQ-025 · 512 paired draws | Compute the headroom-scaled interaction from four reported savings and fixed oracle gains. |
 | RQ-028 · 256 test draws | Read the historical findings in the study guide. The cross-model cells and pooled selector tables are withheld. |
 
-The [optional NumPy bootstrap](docs/bootstrap.md) works with separately supplied contrasts. None of the three historical samples ships here. The numerical references exclude the cross-model native response, checkpoint and Timestral gate checks. The gate, pilot and selector tables are also outside this distribution. The optional method needs all 23 checkpoint and selector contrasts together for RQ-028. All paper locators refer to the archived manuscript identified in [attribution](ATTRIBUTION.md).
+The [optional NumPy bootstrap](docs/bootstrap.md) works with separately supplied contrasts. None of the three historical samples ships here. The numerical references exclude the cross-model native response, checkpoint and Timestral gate checks. The gate, pilot and selector tables are also outside this distribution. The optional method needs all 23 checkpoint and selector contrasts together for RQ-028. The [current guide](docs/evidence.md) distinguishes new semantic locators from those in the archived manuscript identified in [attribution](ATTRIBUTION.md).
 
 - [Project repository](https://github.com/relooking/tsfm-intervention-value) · [Evidence guide and output keys](docs/evidence.md) · [machine-readable claim index](claims.csv) · [input inventory](data/inputs.csv)
 - [Study designs, controls and adverse findings](docs/studies.md) · [checks on user-supplied records](docs/records.md)

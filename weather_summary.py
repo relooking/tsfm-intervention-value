@@ -30,17 +30,17 @@ def display(name, triple, key):
 
 def report(path):
     us, de = (index(path/f"{name}.csv") for name in ("studies","german"))
-    print("US seasonal study, Table 15. Percent of the indicated reference, paired limits at 3 SE.")
+    print("US seasonal study, companion alignment (archive Table 15). Percent of the indicated reference, paired limits at 3 SE.")
     for label,key in [
         ("Saving vs target alone","seasonal/alone_pct"),
         ("Saving vs shifted native","seasonal/shift_pct"),
         ("Cost of G vs native","seasonal/cost_pct"),
         ("Extra cost of restoration vs G / native","seasonal/restore_G_pct")]:
         display(label,comparison(us,key,"estimate","low","high"),key)
-    print("\nUS exploratory study, Table 16. G savings vs matched native, descriptive only.")
+    print("\nUS exploratory study, later fits (archive Table 16). G savings vs matched native, descriptive only.")
     for rule in ("raw","ols","olsMean","pin","pinMean"):
         print(f"{rule:41} {later_saving(us,rule):+7.2f}%   later/{rule}/risk/N and G")
-    print("\nGermany, Section 6 and Appendix H. G savings vs matched native.")
+    print("\nGermany, station sensitivity (archive Section 6 and Appendix H). G savings vs matched native.")
     print("Paired ratio limits conditional on the fitted rules. Original 4 SE, reduced panels 5 SE.")
     for panel in ("original","19","refit"):
         for rule in ("raw","olsMean","pinMean"):

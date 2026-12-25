@@ -1,6 +1,23 @@
 # Reading the evidence
 
-Start with the exact ID in `build/studies.csv` or `build/german.csv`. Join its first slash-delimited component to `prefix` in [claims.csv](../claims.csv), within the matching table. For German panels strip the score suffix after the first underscore before joining. All page, section and table numbers in this project refer to the archived manuscript *When Amplifying a Useful Signal Hurts the Forecast*. The index supplies those pages, population, unit of analysis, inputs, formula or function, precision and uncertainty. The row supplies the full output key, units, signed estimate and applicable endpoints. The other files are views or decisions derived from these rows.
+## Current article crosswalk
+
+Use the section topics and result IDs across reflows. Preserve the archived page index below. All new arithmetic in [the control note](controls.md) uses historical data.
+
+| Article topic | Result IDs and location |
+| --- | --- |
+| Redundant views and response | `reader`, `prefix`, `sensor` and reported controls in the study guide |
+| Matched intervention and loading | `oracle/gain`, `matched/test1` through `matched/test8` in studies.csv |
+| Matched control table | `matched.L.A` through `matched.O.I` and `matched.delta.B` in diagnostics-v1.csv |
+| Choice by history and decision memory | `planning` and `memory/lower` in studies.csv |
+| Seasonal US alignment | `seasonal` in studies.csv and `us.diff` in diagnostics-v1.csv |
+| Station sensitivity and refits | `original`, `19` and `refit` in german.csv, `de.21` and `de.19` in diagnostics-v1.csv |
+| Checkpoint screen | Reported only, reader-supplied comparison in diagnostics.selection |
+| Larger matched reproduction | [Implementation and coverage](fresh.md), with no verified fresh estimates |
+
+## Archived index
+
+Start with the exact ID in `build/studies.csv` or `build/german.csv`. Join its first slash-delimited component to `prefix` in [claims.csv](../claims.csv), within the matching table. For German panels strip the score suffix after the first underscore before joining. The original page, section and table numbers in claims.csv refer to the archived manuscript *When Amplifying a Useful Signal Hurts the Forecast*. The index supplies those pages, population, unit of analysis, inputs, formula or function, precision and uncertainty. The row supplies the full output key, units, signed estimate and applicable endpoints. The other files are views or decisions derived from these rows.
 
 For example, `19/S/pinMean/G` uses the fixed fits and the reduced population. Look up `S/pinMean/G` in family `all` of [contrasts.csv](../data/contrasts.csv). The numerator weights are +1 on `pinMean_N` and −1 on `pinMean_G`. The denominator is `pinMean_N`. In panel `19` the full risks are 0.1000736693788538 and 0.09436822362970872. Their difference divided by the first, times 100, is 5.701245676868005%. Rounding first would lose information.
 

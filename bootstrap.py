@@ -52,14 +52,14 @@ def design(header, x):
         [0, -.003785, .003785, 0, -.0049635, .0049635, 0, 0])
 
 
-def expand(z, draws, seed):
+def expand(z, draws, seed, chunk=256):
     n = len(z)
     rng = np.random.Generator(np.random.PCG64(seed))
     digest = hashlib.sha256(np.full(n, 1/n, dtype="<f8").tobytes())
     means = np.empty((draws, z.shape[1]))
-    for start in range(0, draws, 256):
-        count = min(draws-start, 256)
-        index = rng.integers(n, size=(count, n))
+    for start in range(0, draws, chunk):
+        count = min(draws-start, chunk)
+        index = rng.integers(n, size=(count, n), dtype=np.int64)
         weights = np.array([np.bincount(row, minlength=n) for row in index], dtype="<f8") / n
         digest.update(weights.astype("<f8", copy=False).tobytes())
         means[start:start+count] = weights @ z

@@ -1,4 +1,8 @@
 /build/
+/runs/
+*.safetensors
+*.pt
+*.pth
 __pycache__/
 *.py[cod]
 .venv/
