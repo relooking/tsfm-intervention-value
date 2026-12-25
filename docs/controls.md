@@ -1,27 +1,29 @@
 # Why the starting point matters
 
-These are historical results. Run `python diagnostics.py` from the checkout root to regenerate `build/diagnostics-v1.csv` and both versions of the interval chart. The estimates use the same 512 paired roots, including both context lengths in every root. Limits come from the historical analysis. See the [separate 18,432-root reproduction](fresh-results.md) for the change in the C3 versus G comparison in O.
+**What changes when only the total weight changes?** In the initial 512 pairs, doubling the odds assigned to the companions at a fixed weight total increased loss in both tasks. At the higher total, doubling those odds helped without recurrence (L). The difference with recurrence (O) was uncertain. The [larger study of 18,432 pairs](fresh-results.md) resolves a small difference in O in favor of scaling the entire output.
 
-## One incoming state, four reads
+Run `python diagnostics.py` from the project root to regenerate `build/diagnostics-v1.csv` and both versions of the interval chart. Each paired draw includes both lengths. The reported limits come from the historical analysis.
 
-For one target token and head, let α be the self probability, v the self value, c the sum of the two companions' **already weighted** values and z = αv + c.
+## Four ways to compute the same head’s output
 
-| Total coefficient | Native odds | Doubled companion odds |
+N keeps the original forecast. G doubles the companion contributions, C3 scales the entire attention output, and W doubles companion odds while normalizing the weights. For one target token and attention head, let α be the self probability, v the self value, c the sum of the two companions’ **already weighted** values and z = αv + c.
+
+| Total coefficient | Original odds | Doubled companion odds |
 | --- | --- | --- |
 | 1 | N = z | W = (z + c)/(2 − α) |
 | 2 − α | C3 = (2 − α)z | G = z + c |
 
-At this state G − C3 = (2 − α)(W − N). The lower row changes the starting read and the size of the step. Equal totals need not give equal vector norms. Once the network continues, each operation supplies its own later states. The algebra cannot identify a unique pathway or imply an identity between forecasts.
+At this state G − C3 = (2 − α)(W − N). The lower row changes the starting output and the size of the step. Equal totals need not give equal vector norms. Once the network continues, each operation supplies its own later states. The algebra cannot identify a unique pathway or imply an identity between forecasts.
 
 ## Paired risks
 
-The historical sample contains 512 independent roots. Each root supplies both laws and lengths. Lower absolute risk is better. The historical summaries give N, C3 and G directly. Recover W as N minus `key_saving` in [matched.json](../data/matched.json). The W risks below are calculations from those aggregates.
+The historical sample contains 512 independent pairs. Each pair supplies both laws and lengths. Lower absolute risk is better. The historical summaries give N, C3 and G directly. Recover W as N minus `key_saving` in [matched.json](../data/matched.json). The W risks below are calculations from those aggregates.
 
 | Historical risk | L · no recurrence | O · recurrence |
 | --- | ---: | ---: |
-| N · native | 0.2961935 | 0.2928407 |
+| N · unmodified | 0.2961935 | 0.2928407 |
 | W · doubled companion odds | 0.2991322 | 0.2957930 |
-| C3 · whole read | 0.2883078 | 0.2979843 |
+| C3 · whole output | 0.2883078 | 0.2979843 |
 | G · companion terms | 0.2875908 | 0.2978810 |
 
 W increased loss by 0.99% in L and 1.01% in O relative to N. The uncertainty below comes from paired differences. Absolute W limits cannot be recovered from these summaries.
@@ -43,7 +45,7 @@ The main test uses S = N − G and Δ = O minus L. ΔS = −0.01364307. The eigh
 
 ## Retrospective weather checks
 
-For 83 US stations and 3,984 origins, aligned N − G is −0.00018417047 and the 28-day shifted comparison is −0.00088708848. The post hoc difference is +0.00070291802, design SE 0.00005973003. The descriptive ±3 SE limits are [0.000523728, 0.000882108] in scaled twice pinball. The variance uses the entire joint covariance with coefficients +N − G − Ns + Gs, including both cross terms between legs. Each station-season receives equal weight. Timeliness reduces the estimated cost. Benefit over aligned native remains unresolved and there is no shifted C3. The 85-station comparison has a different design.
+For 83 US stations and 3,984 origins, aligned N − G is −0.00018417047 and the 28-day shifted comparison is −0.00088708848. The post hoc difference is +0.00070291802, design SE 0.00005973003. The descriptive ±3 SE limits are [0.000523728, 0.000882108] in scaled twice pinball. The variance uses the entire joint covariance with coefficients +N − G − Ns + Gs, including the covariance between the two paired differences. Each station-season receives equal weight. Timeliness reduces the estimated cost. Benefit over the unmodified model with aligned inputs remains unresolved and there is no shifted C3. The 85-station comparison has a different design.
 
 For Germany we compared each arm with the same nine procedures on the evaluation data. They are raw, ols, pin, olsMean, pinMean, olsDay, pinDay, joint and R. Each column uses the minimum risk of the named reference arm as denominator, with 100 × (1 − compared risk / reference risk). The observed minimum was R for every arm on both original-fit panels.
 
@@ -56,7 +58,7 @@ These evaluation-selected margins have no selected-winner intervals. They cannot
 
 ## Other checks
 
-**Selector.** In the manuscript's checkpoint screen, average the selected cell savings over all 20 cells. A native choice contributes zero. Subtract the corresponding average for each comparator. The data are rounded, the cells dependent and the pooled edge over the own-lag rule unresolved. The original paired inference remains reported only. `diagnostics.selection` accepts reader-supplied values and choices.
+**Selector.** In the manuscript's checkpoint screen, average the savings from the selected interventions over all 20 task and model combinations. Keeping the original forecast contributes zero. Subtract the corresponding average for each comparator. The data are rounded, the estimates dependent and the pooled edge over the own-lag rule unresolved. The original paired inference remains reported only. `diagnostics.selection` accepts user-supplied values and choices.
 
 **Memory.** For clipped saving D with |D| ≤ b, set M = E|D|. If M = 0 every regret and disagreement is zero. Otherwise weight observations by |D|/M. The Bayes sign error under this law given F is V(F)/M, since the smaller conditional positive or negative first moment is the regret. For Z refining F write those moments as a,d and set m = a+d, v = min(a,d).
 
@@ -64,7 +66,7 @@ For two conditionally independent draws given Z, K is half the smaller absolute 
 
 E K ≤ V(F)(1 − V(F)/M) ≤ V(F)(1 − V(F)/b).
 
-Constant magnitude M and constant positive probability r ≤ 1/2 given Z attain the first bound over unrestricted bounded gaps. Forced opposite signs at equal odds give M/2 instead of M/4 and violate the sampling assumption. A sample estimate of M needs a simultaneous upper confidence bound alongside a lower limit for K, with selection accounted for. The reported slots do not establish that bound. The summary-based lower limit beyond 1,024 remains 0.0002626. The increment from 512 to 1,024 can be zero. Conditional redraws with the suffix fixed and forced switches address different comparisons.
+Constant magnitude M and constant positive probability r ≤ 1/2 given Z attain the first bound over unrestricted bounded gaps. Forced opposite signs at equal odds give M/2 instead of M/4 and violate the sampling assumption. A sample estimate of M needs a simultaneous upper confidence bound alongside a lower limit for K, with selection accounted for. The reported moments do not establish that bound. The summary-based lower limit beyond 1,024 remains 0.0002626. The increment from 512 to 1,024 can be zero. Conditional redraws with the suffix fixed and forced switches address different comparisons.
 
 **Information.** The edited scalar median 0.5 occurs both for (f,d) = (0,1) and (1,−1). The permitted pair (median,d) recovers f. The six-state regression verifies representational sufficiency with that feature.
 

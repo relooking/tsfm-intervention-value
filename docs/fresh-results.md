@@ -1,22 +1,22 @@
 # What changed on 18,432 fresh paired histories?
 
-**G improved forecasts without recurrence and hurt them with recurrence.** Against the native forecast, G lowered expected loss by 2.75% in L and raised it by 1.83% in O. Both directions agree with the [512-root historical experiment](controls.md). The comparison with a second edit changed in O.
+**Doubling companion contributions helped without target recurrence and hurt with recurrence.** Compared with the unmodified Chronos-2 forecast (N), the intervention (G) lowered expected loss by 2.75% in the task without recurrence (L) and raised it by 1.83% with recurrence (O). Both directions agree with the [initial 512 pairs](controls.md). The ranking against a second intervention changed in O.
 
-G doubles the contribution of the two companions. C3 amplifies the entire attention read at the same coefficient total. **C3 beat G in O by 0.0001795 single-pinball units**, just 0.062% of the native risk. Both increased loss relative to native. The marginal interval excludes zero, but this small difference gives no reason to prefer either edit over the unmodified model in O.
+C3 scales the entire cross-series attention output at the same coefficient total as G. **C3 beat G in O by 0.0001795 single-pinball units**, just 0.062% of the original forecast’s loss. The marginal interval excludes zero. The unmodified forecast still beat both alternatives at each length. A fourth forecast (W) doubles the companion odds and keeps the total weight at one.
 
 [Run the experiment](fresh.md) · [Study design](studies.md) · [Historical evidence](controls.md)
 
 ## Four risks on the same histories
 
-Each of the 18,432 roots supplies both laws, both context lengths and all four arms. Loss is conditional expected single pinball, averaged over leads 1–8 and nine deciles. Average lengths within a root before averaging roots. L has recurrence 0 and O has recurrence 0.6. Lower risk is better.
+Each of 18,432 independent pairs includes both tasks, both context lengths and all four forecasts. Loss is conditional expected single pinball, averaged over leads 1–8 and nine deciles. Average lengths within a pair before averaging pairs. L has recurrence 0 and O has recurrence 0.6. Lower risk is better.
 
-The tables below give estimates and marginal paired 95% intervals from the primary 10,000 resamples unless marked otherwise. All 18,432 roots stay paired. A positive saving favors the second arm in each subtraction. Percentages divide the saving by the native risk for that law.
+The tables below give estimates and marginal paired 95% intervals from the primary 10,000 resamples unless marked otherwise. Each resample keeps all observations from a pair together. A positive saving favors the second arm in each subtraction. Percentages divide the saving by the risk of the original forecast for that law.
 
 | Absolute risk | L | O |
 | --- | ---: | ---: |
-| N · native | +0.2948049 [+0.2945156, +0.2951011] | +0.2915097 [+0.2912758, +0.2917451] |
+| N · unmodified | +0.2948049 [+0.2945156, +0.2951011] | +0.2915097 [+0.2912758, +0.2917451] |
 | W · doubled companion odds | +0.2979286 [+0.2976205, +0.2982435] | +0.2945439 [+0.2942956, +0.2947942] |
-| C3 · whole read | +0.2876420 [+0.2874206, +0.2878686] | +0.2966570 [+0.2963896, +0.2969333] |
+| C3 · whole output | +0.2876420 [+0.2874206, +0.2878686] | +0.2966570 [+0.2963896, +0.2969333] |
 | G · companions | +0.2867109 [+0.2864953, +0.2869304] | +0.2968366 [+0.2965615, +0.2971170] |
 
 | Saving or interaction | L | O |
@@ -28,9 +28,9 @@ The tables below give estimates and marginal paired 95% intervals from the prima
 | B = C3 − G | +0.0009311 [+0.0008837, +0.0009788] | −0.0001795 [−0.0002457, −0.0001133] |
 | I = B − A | +0.0040548 [+0.0039814, +0.0041285] | +0.0028547 [+0.0027944, +0.0029141] |
 
-C3 saved 2.43% of native risk in L and increased loss by 1.77% in O. W raised loss by 1.06% in L and 1.04% in O. These percentages are point estimates. The intervals in the table come from resampling the paired root differences directly. Subtracting separate risk limits would discard the pairing.
+Relative to the original forecast, C3 reduced loss by 2.43% in L and increased loss by 1.77% in O. W raised loss by 1.06% in L and 1.04% in O. These percentages are point estimates. The intervals in the table come from resampling the paired within-pair differences directly. Subtracting separate risk limits would discard the pairing.
 
-In L the switch from N to W hurt while the switch from C3 to G helped. In O both switches hurt on average. A positive I in O means that the second penalty was smaller. Relative to native risk, G’s advantage over C3 was 0.316% in L and −0.062% in O.
+In L the switch from N to W hurt while the switch from C3 to G helped. In O both switches hurt on average. A positive I in O means that the second penalty was smaller. As a percentage of the original forecast’s loss, G’s advantage over C3 was 0.316% in L and −0.062% in O.
 
 <picture>
   <source media="(max-width: 700px)" srcset="figures/fresh-mobile.svg">
@@ -41,7 +41,7 @@ The figure multiplies single pinball by 1,000. The tables use unscaled units. [O
 
 ## Why the context length matters
 
-The planned comparison was B in O, averaged equally across the nested lengths. The shorter context is the suffix of the longer one. The two length-specific estimates describe the components of this average. They are dependent and do not form additional protected tests.
+The planned comparison was B in O, averaged equally across the nested lengths. The shorter context is the suffix of the longer one. The two estimates come from the same histories. They describe the average without adding tests to the original eight.
 
 | Context and contrast | L | O |
 | --- | ---: | ---: |
@@ -50,13 +50,13 @@ The planned comparison was B in O, averaged equally across the nested lengths. T
 | 512 · C3 − G | +0.0001368 [+0.0000674, +0.0002070] | −0.0017018 [−0.0017988, −0.0016054] |
 | 2,048 · C3 − G | +0.0017254 [+0.0016730, +0.0017772] | +0.0013428 [+0.0012734, +0.0014128] |
 
-G lost to native at both lengths in O. Against C3 it lost at 512 and won at 2,048. Their average favors C3. This comparison does not establish a rule for choosing a context length.
+G lost to the unmodified model at both lengths in O. Against C3 it lost at 512 and won at 2,048. Their average favors C3. This comparison does not establish a rule for choosing a context length.
 
 ### How does recurrence change the context effect?
 
-**Longer context shifted the comparison toward G more under recurrence.** We chose this question after inspecting the four B estimates above. This exploratory analysis uses the same 18,432 roots and leaves the eight protected tests unchanged.
+**Longer context shifted the comparison toward G more under recurrence.** We chose this question after inspecting the four B estimates above. This exploratory analysis uses the same 18,432 pairs and leaves the eight planned tests unchanged.
 
-For each root, B = C3 − G compares losses. S = N − G and C = N − C3 measure savings against native. Within each law, D is the change from 512 to 2,048 observations. J is the change in O minus the change in L. All entries use single-pinball units with no factorial divisor. The intervals are marginal paired 95% limits, without adjustment for choosing this question.
+For each pair, B = C3 − G compares losses. S = N − G and C = N − C3 measure savings against the original forecast. Within each law, D is the change from 512 to 2,048 observations. J is the change in O minus the change in L. All entries use single-pinball units with no factorial divisor. The intervals are marginal paired 95% limits, without adjustment for choosing this question.
 
 | Quantity | Estimate | 10,000 draws | 100,000 draws |
 | --- | ---: | ---: | ---: |
@@ -70,9 +70,9 @@ For each root, B = C3 − G compares losses. S = N − G and C = N − C3 measur
 | C · D in O | −0.00307997 | [−0.00327374, −0.00288863] | [−0.00327379, −0.00288683] |
 | C · J | −0.00153157 | [−0.00183621, −0.00122439] | [−0.00183799, −0.00122565] |
 
-C3 lost more ground against native in O than in L. Its signed contribution to J for B is −J_C = +0.00153157. The estimate for G, J_S = −0.00007553, offsets that slightly. Its interval spans zero, leaving both signs possible. These contributions add to J_B = +0.00145604 (root SD 0.00830295, SE 0.00006116). They describe a loss difference, without attributing causal shares. G still lost to native at both lengths in O.
+C3 lost more ground against the original forecast in O than in L. Its signed contribution to J for B is −J_C = +0.00153157. The estimate for G, J_S = −0.00007553, offsets that slightly. Its interval spans zero, leaving both signs possible. These contributions add to J_B = +0.00145604 (SD across pairs 0.00830295, SE 0.00006116). They describe a loss difference, without attributing causal shares. G still lost to the unmodified model at both lengths in O.
 
-The O minus L gap in B narrowed from −0.00183869 to −0.00038265. Subtracting these gaps gives J_B. **Averaging** them gives the previously reported ΔB of −0.00111067. The within-law comparison I and the ratio ΔC/ΔS below address separate questions. The sign reversal in O comes from its two cells. J_B alone cannot establish a reversal, useful memory, extra predictive information or a mechanism.
+The O minus L gap in B narrowed from −0.00183869 to −0.00038265. Subtracting these gaps gives J_B. **Averaging** them gives the previously reported ΔB of −0.00111067. The within-law comparison I and the ratio ΔC/ΔS below address separate questions. The sign reversal in O comes from the separate estimates at the two lengths. J_B alone cannot establish a reversal, useful memory, extra predictive information or a mechanism.
 
 [Inspect all 23 estimates and the covariance matrices](threeway.json) · [Check the arithmetic or rerun on a sealed bank](fresh.md#paired-context-interaction-on-cpu)
 
@@ -108,11 +108,11 @@ The change in generic amplification savings, ΔC, divided by the change in G sav
 | C | −0.0123103 [−0.0125446, −0.0120874] | −0.0123103 [−0.0125396, −0.0120821] |
 | B in O alone | −0.0001795 [−0.0002457, −0.0001133] | −0.0001795 [−0.0002460, −0.0001124] |
 
-B in O is a planned secondary comparison with a two-sided marginal interval. The root-level standard deviation is 0.00463945 and the standard error is 0.00003417. Its sign is unchanged in the sensitivity stream. It is outside the protected family.
+B in O is a planned secondary comparison with a two-sided marginal interval. The root-level standard deviation is 0.00463945 and the standard error is 0.00003417. Its sign is unchanged in the sensitivity stream. It is outside the eight planned tests.
 
 ### Additional paired checks
 
-The following descriptive calculations complete the four-arm comparison on the same fresh roots. They were added during review. They use the original paired resamples and marginal 95% limits. They do not change the protected tests or the frozen inference file.
+These descriptive comparisons use the same paired resamples and marginal 95% limits. They complete the comparison of the four forecasts and remain separate from the eight planned tests.
 
 | Quantity | 10,000 draws | 100,000 draws |
 | --- | ---: | ---: |
@@ -122,9 +122,9 @@ The following descriptive calculations complete the four-arm comparison on the s
 | W − G in L | +0.0112177 [+0.0110353, +0.0114042] | +0.0112177 [+0.0110343, +0.0114010] |
 | W − G in O | −0.0022927 [−0.0024463, −0.0021429] | −0.0022927 [−0.0024466, −0.0021384] |
 
-W has lower absolute risk in O than in L, yet loses to native within both laws. In O, W also beats G. The relevant comparison depends on which forecast the edit would replace. The [execution guide](fresh.md) shows how to derive these extra rows on CPU.
+W has lower absolute risk in O than in L, yet loses to the unmodified model within both laws. In O, W also beats G. The relevant comparison depends on which forecast the edit would replace. The [execution guide](fresh.md) shows how to derive these extra rows on CPU.
 
-## Eight protected comparisons
+## Eight planned comparisons with multiplicity control
 
 P1–P3 test ΔS, P4–P6 test ΔM, P7 tests S in O and P8 tests M in O. The original thresholds and the two-sided family of eight are fixed. The displayed intervals use Bonferroni tails of 0.05/16. Each estimate is below its specified null in both streams. All eight inclusive two-sided probabilities reach the simulation floor, 2/10,001 or 2/100,001. Holm-adjusted values are 0.00159984 and 0.00016000, respectively.
 

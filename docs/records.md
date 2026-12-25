@@ -1,6 +1,6 @@
 # Working with your own aligned records
 
-Everything here works on Python objects. [The fixture](../tests/fixture.py) is invented. The historical weather observations, phase joins, sampling ledger and forecasts are absent. The checks below exercise scoring and fitting after alignment. They cannot validate how a caller selected origins or generated predictions.
+To compare forecasts fairly, give each procedure the same eligible forecast origins, labels and adjustment features. These routines score and adjust predictions that you supply as Python objects. [The fixture](../tests/fixture.py) is invented. The historical weather observations, phase joins, sampling ledger and forecasts are absent. The checks below exercise scoring and fitting after alignment. They cannot validate how a caller selected origins or generated predictions.
 
 ## Minimal replay
 
@@ -49,7 +49,7 @@ Write m for the sorted median, x for the last target, s for scale. Fit (y−m)/s
 
 The standalone solver uses reorthogonalized QR and inverse BFGS with backtracking, 200 iterations, gradient target 10⁻⁷ and acceptance below 10⁻⁵. Line search and floating point details can differ from the historical optimizer. It is tested on artificial cases only. The aggregate command requires no refit. The alternative 24-hour control replaces the history mean with the target at T−24. The reported pooled rule adds (b₀+b₂t)(mean−m)+(b₁+b₃t)(q−m) to q with t=(h−1)/31, then sorts. The joint alternative uses lead-specific location and width fitted together. Those bounded penalized fits and the transferred coefficients are represented only by their risk summaries.
 
-## Historical alignment contract
+## Reconstructing the weather inputs
 
 The German design uses 10 cm soil temperature as target, 5 cm temperature and solar radiation as companions. Sum six ten-minute global energies in J/cm² ending at the UTC hour and multiply by 10,000/3,600 to get W/m². Require complete solar coverage, observed soil endpoints, at least 502 of 512 soil hours, interior gaps at most three hours and all labels. Interpolate only inside the available history. Exclude missing, sentinel and invalid values. The recorded valid quality levels were 1 or 3 for soil and 3 for solar. The site scale is the unfloored January–February 2026 target P90 minus P10.
 

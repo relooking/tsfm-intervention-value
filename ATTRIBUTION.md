@@ -8,7 +8,6 @@ For attribution to the research, use the title and author order below.
 
 The archived manuscript underlying these aggregate checks was titled *When Amplifying a Useful Signal Hurts the Forecast*.
 
-
 No publication venue, persistent identifier or release date has been assigned here. See [licensing and exceptions](LICENSING.md) and [source credits](THIRD_PARTY.md).
 
 ## Material represented
@@ -21,4 +20,4 @@ The input tables are curated numerical summaries from the paper's aggregate comp
 
 The article discusses consistent quantile scores, conditional information and decision regret. For the two-action correction see M. B. Giles and T. Goda, [Decision-making under uncertainty](https://doi.org/10.1007/s11222-018-9835-1). The companion implements the bounded calculation described in the article. Its evidence inventory does not substitute for the article's bibliography.
 
-The paper reports AI assistance in research and writing. Codex prepared and tested this implementation. Scientific interpretation, credit and distribution decisions remain with the authors.
+The authors retain responsibility for scientific interpretation, credit and distribution decisions.

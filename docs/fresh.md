@@ -1,6 +1,10 @@
-# Fresh matched Chronos-2 experiment
+# Reproduce the matched Chronos-2 comparison
 
-**Completed on 18,432 new paired roots.** The run passed pretrained fixture checks and produced 294,912 grouped forecasts. [Results and uncertainty](fresh-results.md) cover the informative matched comparison at one checkpoint. The 512 historical roots and 4,096 remote-history planning draws are separate. Exact historical replay remains unavailable.
+**Does doubling the companion contributions help at both recurrence settings?** The [18,432 paired histories](fresh-results.md) compare the unmodified model with three changes to cross-series attention. Both lengths and both tasks use the same paired draws. The complete experiment produces 294,912 grouped forecasts. The initial 512 pairs and the exploratory study of earlier observations use other samples.
+
+- With only the supplied summaries, [check the interaction arithmetic](#paired-context-interaction-on-cpu) or [run the historical aggregate calculations](../README.md).
+- With a complete set of paired losses, [check the files and recompute the statistics on CPU](#recover-and-check-on-cpu). A bank here means the directory containing all scored draws, labels and source identities.
+- To generate the larger study from scratch, begin below. The [fixed design](#frozen-choices) specifies histories, model interventions, tolerances and uncertainty. Exact replay of the initial 512 histories requires additional records.
 
 Two full H100 SXM 80 GB devices each handled 9,216 roots. In three concurrent mixed windows the slower worker achieved at least 53.65, 188.06, 307.54 and 434.35 logical forecasts per second at batch sizes 1, 4, 8 and 16, respectively, rounded to two decimals. B4 beat B1, so the B2 fallback was unnecessary. B16 passed the numerical and grouping checks on both devices. The scientific phase took 337.15 seconds for 18,432 physical forwards across the pair, excluding setup, qualification and postchecks. These timings describe this run only.
 
@@ -45,7 +49,7 @@ $env:OMP_NUM_THREADS='1'
 $env:MKL_NUM_THREADS='1'
 ```
 
-Use Linux for the dual-device controller, which reads /proc/meminfo. The input generator and analysis run on CPU. The model reader accepts a CPU device for portability but has no CPU inference validation. Leave the historical data and references aside. The commands below use the package, bootstrap.py and diagnostics.py.
+Use Linux for the dual-device controller, which reads /proc/meminfo. The input generator and analysis run on CPU. The model interface accepts a CPU device for portability but has no CPU inference validation. Leave the historical data and references aside. The commands below use the package, bootstrap.py and diagnostics.py.
 
 ## Checkpoint and execution
 
@@ -97,7 +101,7 @@ python -m experiments.chronos2_matched full --limits runs/limits.json --model ru
 
 After both postchecks pass, copy `qualification.json`, `forward.json`, the 72 `progress-*.json` records and `bank/` from `runs/fresh/` to the same relative location on the analysis machine. Preserve bytes, names and the two numbered bank directories. Use authenticated lossless transfer and compare file digests at both ends. Benchmark folders are unnecessary. Each of the 576 chunks binds 32 ordered roots to their history hashes and 16 labeled scores.
 
-Check the copy before releasing the model host. From the analysis checkout run the following in a POSIX shell. The census rejects missing, duplicate or reordered units, rebuilds the input hashes and verifies the 294,912 slots.
+Check the copy before releasing the model host. From the analysis checkout run the following in a POSIX shell. The census rejects missing, duplicate or reordered units, rebuilds the input hashes and verifies all 294,912 scores.
 
 ```sh
 python - <<'PY'
@@ -157,7 +161,7 @@ PY
 
 ### Paired context interaction on CPU
 
-For the post hoc law × context × arm comparison, start with the [reported aggregates](threeway.json). With standard Python alone the following check reconstructs the three changes from cell means and checks standard errors and the covariance identity.
+For the post hoc law × context × arm comparison, start with the [reported aggregates](threeway.json). With standard Python alone the following check reconstructs the three interactions from the task and length means and checks standard errors and the covariance identity.
 
 ```sh
 python -m unittest discover -s tests -p test_threeway_summary.py
@@ -172,17 +176,17 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python threeway.py --bank runs/fresh/bank --digest "$seal" --out runs/threeway.json
 ```
 
-[The bank reader](../experiments/chronos2_matched/bank.py) verifies the seal, ordered chunks and matched input. The script checks labels before reshaping all 294,912 float64 losses into root × law (L, O) × context (512, 2,048) × arm (N, W, C3, G). W stays in the coverage checks. It computes C3 − G directly and checks the difference of native savings within each root and resample. The original inference file stays unchanged.
+[The bank reader](../experiments/chronos2_matched/bank.py) verifies the seal, ordered chunks and matched input. The script checks labels before reshaping all 294,912 float64 losses into root × law (L, O) × context (512, 2,048) × arm (N, W, C3, G). W stays in the coverage checks. It computes C3 − G directly and checks the difference of savings against the original forecast within each root and resample. The original inference file stays unchanged.
 
 Each stream restarts PCG64, with seed 2026112709 for the main 10,000 draws and 2026113640 for the 100,000-draw Monte Carlo check. Each draw uses 18,432 independent uniform root indices with replacement, shared by every statistic. In batches of 32, `bootstrap.expand` counts int64 indices before normalization. It hashes one uniform row followed by the normalized little-endian float64 rows in C order. The uniform row contributes only to the hash. The code checks both digests, expands resampled means around the observed mean using the archived finite-sample factor and takes linear 0.025 and 0.975 quantiles. Compare `weights`, `stats`, `cov_root`, `cov_mean` and `length_averaged_B_gap` with the aggregate file. Your bank and input hashes identify your own run.
 
-### Why the original seal check changed
+### Verifying a completed run
 
-The first CPU seal failed before analysis. The writer sorted integer batch keys as 1, 4, 8, 16. Decoding the JSON turned them into strings, so sorting again put 16 before 4. The original qualification bytes had SHA-256 `eedeb329c53cc01c6abda2c01a8a078973b39870a73ca0e86b523b0bb383eab3`, exactly the value committed to the plan before generation. Restoring numeric key order reproduced those bytes.
+Use the SHA-256 of the original qualification file. Re-encoding JSON can change the order of integer batch sizes when they become string keys. For example, numeric order puts 4 before 16, while lexical order does the reverse. The command checks the original bytes directly, along with the batch size, source identity and both postchecks. A regression test rejects a one-byte alteration.
 
-Only the CLI check changed. It now hashes the file directly and still verifies the batch, source identity and both postchecks. The corrected entry ran against the frozen library. All 576 ordered chunk digests matched the pre-teardown census. A regression test rejects a one-byte alteration. No model calls were repeated and no input, score or statistical procedure changed.
+The seal binds the two ordered ranges [0,9216) and [9216,18432), each with 147,456 logical forecasts stored as compact losses. The physical call count equals 294,912 divided by the common batch size. Technical checks use separate inputs. Sealing regenerates input digests. A matching digest verifies file identity but cannot establish how the predictions were obtained.
 
-The qualified run writes 294,912 grouped forecasts as compact losses. The two ranges [0,9216) and [9216,18432) contain 147,456 logical forecasts each. Physical scientific calls equal 294,912 divided by the common batch size. Technical calls are separate. Missing keys, stale source hashes, failed parity, unknown stock, a device mismatch or an inadequate protected budget preclude credit. Preserve partial directories for diagnosis. There is no automatic new scientific attempt. Sealing regenerates input digests. The SHA binds bytes, not the truth of a claim about their origin.
+Missing keys, changed source hashes, failed parity or a device mismatch invalidate the run. Preserve partial directories for diagnosis. The program does not retry an incomplete scientific run automatically.
 
 ## Frozen choices
 
@@ -191,5 +195,5 @@ The qualified run writes 294,912 grouped forecasts as compact losses. The two ra
 - Each group has target, X, Z in that order. Use FP32 eager evaluation with gradients, autocast and TF32 disabled. All past entries are observed. Preserve per-row normalization, asinh, time positions, the registration token and two future patches. In blocks 0–10 only, change the target row after group softmax and before projection at every head and token. See the [four operations](controls.md). The last group block is untouched. W adds log 2 to the two eligible logits. Check against the algebraic formula. Later blocks evolve separately.
 - Restore all 32 leads through the upstream inverse. Select trained deciles 0.1 through 0.9 and sort within each lead. Use only leads 1–8. Plug the last eight displayed target and X values and Z at positions −16 through −9 into the corresponding law. With u = (q − μ)/σ evaluate σφ(u) + (q − μ)(Φ(u) − τ). Average equally over the 72 coordinates and both lengths within root.
 - Compare unmodified and identity calls exactly on the same input. Require identical masks and unchanged companion rows locally. Allow absolute and relative 2×10⁻⁵ for W arithmetic. Compare all raw and restored values and ordered deciles across grouping, permutation and changed neighbors at absolute 5×10⁻⁵ plus relative 2×10⁻⁵. Allow 2×10⁻⁶ each for mean losses. These fixed FP32 reduction allowances are small compared with the historical differences. They do not promise bitwise agreement on different systems. B1 is mandatory. Compare B4 and try B2 if B4 fails or is slower. When B4 improves on B1, test B8, then B16 if B8 improves on B4. Skip a wider trial if its estimated cost would put a feasible full run at risk. Extend the B1 fixture to cover every neighbor before comparing. Require exact agreement between the compact production score and the corresponding full diagnostic score. Select the highest minimum worker rate over three synchronized mixed windows, then add a 20% forward-time cushion. No scientific prefix is analyzed.
-- In `bank/matched.csv`, S = N − G, M = W − C3 and dC = Δ(N − C3), where Δ always means O minus L. The ordered manifest binds the five columns S_L,S_O,M_L,M_O,dC to the complete bank. The historical 512-row reader stays separate. `bank/inference.json` reports absolute risks by length and law, signed effects, marginal paired intervals, and the original eight tests. Use PCG64 seeds 2026112709 for 10,000 primary draws and 2026113640 for 100,000 sensitivity draws. Count occurrences from row-major int64 indices, then divide once by 18,432 in float64. Use the existing finite-sample expansion, inclusive tails, linear quantiles, Holm and Bonferroni .05/16 per tail. The descriptive dC/ΔS interval is withheld if the denominator becomes unstable.
-- B in O is the planned secondary comparison with a marginal two-sided 95% interval. A positive lower limit favors G over C3, a negative upper limit favors C3 and touching zero is inconclusive. Compare both risks with native and use the native risk as percentage denominator. ΔB = ΔS − dC is distinct from I within law. Compute changes in A, B and I from paired root differences before finding their marginal limits. These secondary contrasts do not change the eight protected tests. `bank/fresh.svg` displays A, B and I only. No historical and fresh draws are combined. This larger same-team comparison tests new histories at a single frozen checkpoint. It cannot establish transfer, training effects or unique mediation.
+- In `bank/matched.csv`, S = N − G, M = W − C3 and dC = Δ(N − C3), where Δ always means O minus L. The ordered manifest binds the five columns S_L,S_O,M_L,M_O,dC to the complete bank. The initial 512-pair study uses a different input file. `bank/inference.json` reports absolute risks by length and law, signed effects, marginal paired intervals, and the original eight tests. Use PCG64 seeds 2026112709 for 10,000 primary draws and 2026113640 for 100,000 sensitivity draws. Count occurrences from row-major int64 indices, then divide once by 18,432 in float64. Use the existing finite-sample expansion, inclusive tails, linear quantiles, Holm and Bonferroni .05/16 per tail. The descriptive dC/ΔS interval is withheld if the denominator becomes unstable.
+- B in O is the planned secondary comparison with a marginal two-sided 95% interval. A positive lower limit favors G over C3, a negative upper limit favors C3 and touching zero is inconclusive. Compare both risks with the unmodified forecast and use its risk as the percentage denominator. ΔB = ΔS − dC is distinct from I within law. Compute changes in A, B and I from paired root differences before finding their marginal limits. These secondary contrasts do not change the eight planned tests. `bank/fresh.svg` displays A, B and I only. No historical and fresh draws are combined. This larger same-team comparison tests new histories at a single frozen checkpoint. It cannot establish transfer, training effects or unique mediation.
