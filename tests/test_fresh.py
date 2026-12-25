@@ -12,6 +12,39 @@ from experiments.chronos2_matched import protocol as p, bank, controller, worker
 
 
 class Fresh(unittest.TestCase):
+    def test_seal_uses_exact_qualification_bytes(self):
+        from experiments.chronos2_matched import __main__ as cli
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)
+            report=p.encode(dict(batch=16,source=p.sources(),checks={1:{},4:{},8:{},16:{}}))
+            p.atomic(path/'qualification.json',report)
+            p.atomic(path/'bank'/'plan.json',p.encode(bank.plan(p.SCOPE,16,dict(qualification=p.digest(report)))))
+            p.atomic(path/'forward.json',p.encode([dict(postcheck=True,forwards=9216)]*2))
+            with patch('sys.argv',['run','seal','--run',tmp]),patch.object(bank,'seal') as finish,patch('builtins.print'):
+                cli.main()
+                finish.assert_called_once_with(path/'bank',p.SCOPE)
+                (path/'qualification.json').write_bytes(report+b' ')
+                with self.assertRaises(ValueError):
+                    cli.main()
+                finish.assert_called_once()
+
+    def test_batch_neighbors(self):
+        class Fixture:
+            def predict(self,inputs,law,arm,audit):
+                return [dict(loss=float(i[0,-1])) for i in inputs]
+        model=Fixture()
+        baseline={}
+        for size in (1,4,2,8,16):
+            candidate,errors=worker.qualify(model,size,baseline)
+            self.assertEqual(len(candidate),max(4,size))
+            self.assertEqual(errors,[{'loss':0.}]*3)
+            self.assertEqual(bank.plan(bank.FIXTURE,size,{})['batch'],size)
+        class Leaky(Fixture):
+            def predict(self,inputs,law,arm,audit):
+                return [dict(loss=float(inputs[-1][0,-1])) for i in inputs]
+        with self.assertRaises(ValueError):
+            worker.qualify(Leaky(),16,baseline)
+
     def test_rounding(self):
         for x in (-1.25,1.25):
             rounded=p.display(np.full(4,x/65536),np.arange(4)/4)
@@ -103,6 +136,9 @@ class Fresh(unittest.TestCase):
         np.testing.assert_array_equal(null,[0,-.003785,.003785,0,-.0049635,.0049635,0,0])
         secondary=analysis.secondary(loss)
         np.testing.assert_allclose(secondary['delta.B'],z[:,0]-z[:,8],atol=1e-14)
+        for k in ('A','I','N','S','M'):
+            np.testing.assert_array_equal(secondary['delta.'+k],secondary['O.'+k]-secondary['L.'+k])
+        np.testing.assert_allclose(secondary['delta.I'],secondary['delta.B']-secondary['delta.A'],atol=2e-14)
         a,b=[bootstrap.expand(z,65,2026112709,chunk=k) for k in (32,64)]
         self.assertEqual(a[2],b[2])
         np.testing.assert_allclose(a[1],b[1],atol=1e-14)

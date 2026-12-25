@@ -1,6 +1,6 @@
 # Why the starting point matters
 
-These are historical results. Run `python diagnostics.py` from the checkout root to regenerate `build/diagnostics-v1.csv` and both versions of the interval chart. The estimates use the same 512 paired roots, including both context lengths in every root. Limits come from the historical analysis.
+These are historical results. Run `python diagnostics.py` from the checkout root to regenerate `build/diagnostics-v1.csv` and both versions of the interval chart. The estimates use the same 512 paired roots, including both context lengths in every root. Limits come from the historical analysis. See the [separate 18,432-root reproduction](fresh-results.md) for the change in the C3 versus G comparison in O.
 
 ## One incoming state, four reads
 

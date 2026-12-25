@@ -76,8 +76,11 @@ class Reader:
                     return z,w
                 if arm=='N' and not audit:
                     return z,w
+                if arm=='W' and not audit:
+                    return fn(q,k,v,mask+bias)
                 alpha=w[...,target,target].unsqueeze(-1)
-                c=sum(w[...,target,target+j].unsqueeze(-1)*v[...,target+j,:] for j in (1,2))
+                if audit or arm=='G':
+                    c=sum(w[...,target,target+j].unsqueeze(-1)*v[...,target+j,:] for j in (1,2))
                 native=z[...,::3,:]
                 if audit or arm=='W':
                     weighted,probs=fn(q,k,v,mask+bias)
@@ -135,15 +138,18 @@ class Reader:
             finally:
                 if handle: handle.remove()
             require(out.shape==(3*batch,21,32),'queries')
-            restored=out[::3].transpose(1,2).cpu().numpy()
+            restored=out[::3].transpose(1,2)
             raw=None
             if audit:
+                compact=restored[:,:8,self.pick].cpu().numpy()
+                restored=restored.cpu().numpy()
+                require(np.array_equal(compact,restored[:,:8,self.pick]),'target selection')
                 raw=capture[0][::3].reshape(batch,2,21,16).transpose(2,3).reshape(batch,32,21)
                 _,scale=self.net.instance_norm(x)
                 rec=self.net.instance_norm.inverse(raw.reshape(batch,-1),tuple(v[::3] for v in scale))
                 t.testing.assert_close(rec.reshape(batch,32,21),out[::3].transpose(1,2),atol=1e-6,rtol=1e-6)
                 raw=raw.cpu().numpy()
-        selected=restored[:,:,self.pick]
+        selected=restored[:,:,self.pick] if audit else restored[:,:8,self.pick].cpu().numpy()
         ordered=np.sort(selected,axis=-1)
         result=[]
         for i,ctx in enumerate(contexts):

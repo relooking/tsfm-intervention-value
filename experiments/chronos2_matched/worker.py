@@ -44,12 +44,18 @@ def compare(first,second):
 
 
 def qualify(model,batch,baseline):
-    ids=list(range(4))
+    ids=list(range(max(4,batch)))
+    if len(baseline)<len(ids):
+        _,extra=records(model,ids[len(baseline):],SMOKE,1,True)
+        baseline.update(extra)
     _,candidate=records(model,ids,SMOKE,batch,True)
+    _,production=records(model,ids,SMOKE,batch)
+    p.require(all(production[i][k]['loss']==candidate[i][k]['loss']
+                  for i in ids for k in p.LABELS),'production score mismatch')
     _,order=records(model,ids[::-1],SMOKE,batch,True,True)
-    _,isolated=records(model,[0,1,2,4],SMOKE,batch,True)
-    return candidate,[compare(baseline,candidate),compare(candidate,order),
-                      compare({i:candidate[i] for i in range(3)},isolated)]
+    _,isolated=records(model,ids[:-1]+[len(ids)],SMOKE,batch,True)
+    return candidate,[compare({i:baseline[i] for i in ids},candidate),compare(candidate,order),
+                      compare({i:candidate[i] for i in ids[:-1]},isolated)]
 
 
 def identity(model):
@@ -99,9 +105,10 @@ def memory(model):
 
 def worker(rank,model_path,path,conn,barrier):
     device=hardware(rank)
-    model=Reader(model_path,'cuda:'+str(rank))
-    t=model.t
+    os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
+    import torch as t
     t.cuda.set_device(rank)
+    model=Reader(model_path,'cuda:'+str(rank))
     device.update(cuda=t.version.cuda,python=platform.python_version(),
                   versions={n:version(n) for n in ('torch','transformers','numpy','chronos-forecasting',
                             'safetensors','accelerate','scikit-learn','einops')})
@@ -119,6 +126,9 @@ def worker(rank,model_path,path,conn,barrier):
             identity(model)
             conn.send(dict(fixture=candidate,errors=errors,counts=model.counts,
                            max_w=model.max_w,min_update=model.min_update))
+        except t.cuda.OutOfMemoryError:
+            t.cuda.empty_cache()
+            conn.send({'failed':'insufficient device memory'})
         except (ValueError,AssertionError) as e:
             conn.send({'failed':str(e)})
         if not conn.recv():
@@ -152,7 +162,8 @@ def worker(rank,model_path,path,conn,barrier):
         work(model,folder,k,batch,p.DOMAIN,pid)
         completed=k+p.CHUNK-p.SHARDS[rank][0]
         if completed%128==0 or k==end-p.CHUNK:
-            conn.send(dict(done=completed,chunk_seconds=time.monotonic()-tic,**memory(model)))
+            conn.send(dict(done=completed,chunk_seconds=time.monotonic()-tic,
+                           forwards=model.calls-initial,**memory(model)))
             p.require(conn.recv()=='go','halted')
     p.require(model.calls-initial==(end-start)*16//batch,'forward count')
     physical=model.calls-initial

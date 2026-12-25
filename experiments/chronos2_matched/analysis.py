@@ -7,6 +7,7 @@ from .bank import verified
 from .protocol import atomic,encode,N,require,SCOPE
 
 PRIMARY='eb6259bba8dd37742aada07cb07f1bb7012e029c310252017e0c0f9ea2bcacf6'
+SENSITIVITY='987729ab53b5b36566d47e7c5ad03a54e7bd245d04cc361739a0d6ab1b9e0cc5'
 
 
 def secondary(loss):
@@ -18,7 +19,9 @@ def secondary(loss):
             n,w,c,g=a.T
             for name,col in dict(N=n,W=w,C3=c,G=g,S=n-g,C=n-c,M=w-c,A=n-w,B=c-g,I=c-g-n+w).items():
                 out[law+suffix+'.'+name]=col
-    out['delta.B']=out['O.B']-out['L.B']
+    for metric in ('B','A','I','N','S','M'):
+        out['delta.'+metric]=out['O.'+metric]-out['L.'+metric]
+    require(np.allclose(out['delta.I'],out['delta.B']-out['delta.A'],rtol=0,atol=2e-14),'interaction')
     out['dC']=out['O.C']-out['L.C']
     require(np.allclose(out['delta.B'],out['O.S']-out['L.S']-out['dC'],rtol=0,atol=2e-14),'B identity')
     return out
@@ -32,8 +35,7 @@ def analyze(path,seal,scope=SCOPE):
     records={}
     for label,(draws,seed) in bootstrap.STREAMS.items():
         pt,samples,h=bootstrap.expand(matrix,draws,seed,chunk=32)
-        if draws==10000:
-            require(h==PRIMARY,'weights')
+        require(h=={10000:PRIMARY,100000:SENSITIVITY}[draws],'weights')
         record=bootstrap.infer(names,pt[:9],samples[:,:9],null)
         rows={}
         for i,(name,col) in enumerate(extra.items(),9):

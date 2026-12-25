@@ -2,7 +2,7 @@
 
 The question is whether changing a frozen forecast procedure helps on the same histories. It differs from asking how much information is available or how strongly a fitted output moves. The sections below use [output ID prefixes](../claims.csv). Reported-only comparisons are indexed [separately](../reference/reported.csv).
 
-The [control comparison](controls.md) gives both orientations and the post hoc weather checks. The [optional matched runner](fresh.md) uses new synthetic histories, separate from the archived summaries.
+The [historical control comparison](controls.md) gives both orientations and the post hoc weather checks. The [matched runner](fresh.md) used 18,432 new paired synthetic histories at one frozen checkpoint. The [fresh estimates](fresh-results.md) preserve the sign reversal against native and show a small advantage for C3 over G in O after averaging the two lengths. The original 512 histories and the separate remote-history planning study stay separate.
 
 ## Matched tasks and the counterexample
 

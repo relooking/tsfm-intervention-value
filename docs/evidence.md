@@ -15,7 +15,9 @@ Use the section topics and result IDs across reflows. Preserve the archived page
 | Station sensitivity and refits · §§8.2–8.7, Tables 7–10 and 18 | `original`, `21`, `19` and `refit` in german.csv. The original and retrospective comparisons have different interval multipliers. |
 | Hindsight menu · Appendix F.3, Table 19 | `de.21` and `de.19` in diagnostics-v1.csv, original fits only |
 | Checkpoint screen · §6.4 and Appendix G.1, Tables 3 and 20 | Reported only, reader-supplied comparison in diagnostics.selection |
-| Larger matched reproduction · Appendix A.2 | [Implementation and coverage](fresh.md), with no verified fresh estimates |
+| Larger matched reproduction · 18,432 new roots | [Fresh estimates and intervals](fresh-results.md) and [execution details](fresh.md) under `fresh18432.rq024` |
+
+For the fresh run, open `runs/fresh/bank/inference.json`. Its `scope` is `fresh18432.rq024`. Each stream (`10000` primary and `100000` sensitivity) has three groups of claims. The `tests` entries P1–P8 contain the protected family, `ratio` gives ΔC/ΔS, and `secondary` contains absolute risks, savings and paired changes. Keys such as `O.B`, `O.512.B` and `delta.B` refer to the length average, short context and O minus L change respectively. In these keys `C3` denotes a risk and `C` denotes the saving against N. This mapping extends the archived index without changing its populations.
 
 The web plots split the historical comparison across two views. The first pairs the three savings against native with a response regression. The second isolates Figure 2's within-row contrasts A and B and their interaction. The response slope measures a change in predictions, not a saving in loss. The figure's S is `matched.L.S` or `matched.O.S` in diagnostics-v1.csv. Its limits are marginal. Use `matched/test1` for the protected change across laws.
 

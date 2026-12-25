@@ -31,7 +31,8 @@ def main():
     if action=='seal':
         report=json.loads((args.run/'qualification.json').read_bytes())
         meta=json.loads((path/'plan.json').read_bytes())
-        p.require(meta['environment']['qualification']==p.digest(p.encode(report)) and
+        # Batch keys are integers when written and strings when decoded. Bind the exact bytes.
+        p.require(meta['environment']['qualification']==p.filehash(args.run/'qualification.json') and
                   meta['batch']==report['batch'] and report['source']==p.sources(),'qualification')
         final=json.loads((args.run/'forward.json').read_bytes())
         p.require(len(final)==2 and all(x['postcheck'] and x['forwards']==147456//meta['batch']

@@ -54,9 +54,22 @@ def run(model,path,limits=None):
                   devices[0]['versions']==devices[1]['versions'],'duplicate or unequal devices')
         rates={}
         diagnostics={}
-        for size in (1,4,2):
+        for size in (1,4,2,8,16):
             if size==2 and 4 in rates and min(rates[4])>min(rates[1]):
-                break
+                continue
+            if size>=8:
+                prev=size//2
+                if prev not in rates or min(rates[prev])<=max(min(v) for b,v in rates.items() if b<prev):
+                    break
+                if limits is not None:
+                    left=min(limits['seconds'],(limits['dollars']-limits['cleanup'])*3600/limits['hourly'])
+                    left-=time.monotonic()-start+limits['overhead']
+                    need=1.2*147456/min(rates[prev])
+                    # Preserve a feasible run if another qualification could consume its remaining margin.
+                    trial=2*diagnostics[prev]['elapsed']+16*(size-prev)/min(rates[1])
+                    if left<trial or need<left<=need+trial:
+                        break
+            trial_start=time.monotonic()
             broadcast(size)
             results=receive()
             diagnostics[size]=dict(results=results)
@@ -69,8 +82,16 @@ def run(model,path,limits=None):
                 if size==1:
                     raise
                 continue
+            finally:
+                for result in results:
+                    if 'fixture' in result:
+                        result['fixture']={i:v for i,v in result['fixture'].items() if i<2}
             broadcast(True)
             windows=receive()
+            diagnostics[size]['elapsed']=time.monotonic()-trial_start
+            p.require(len(windows)==2 and all(len(w)==3 for w in windows),'missing timing windows')
+            p.require(all(math.isfinite(x['seconds']) and x['seconds']>0 and
+                          x['rate']==p.CHUNK*16/x['seconds'] for w in windows for x in w),'timing')
             rates[size]=[min(w['rate'] for w in worker_windows) for worker_windows in windows]
             diagnostics[size].update(windows=windows,rates=rates[size],
                 pair_rate=[2*p.CHUNK*16/max(w[j]['seconds'] for w in windows) for j in range(3)])

@@ -4,9 +4,9 @@
 [lilian.xu@quant.global](mailto:lilian.xu@quant.global) · [bertrand.hassani@quant.global](mailto:bertrand.hassani@quant.global)<br>
 \* Corresponding author: Lilian Xu
 
-**Reproduce the historical analysis offline.** The figures below use archived evidence. The [optional Chronos-2 implementation](docs/fresh.md) has CPU fixture checks only. The real-model smoke and 18,432-root reproduction remain pending. Exact historical replay requires unavailable inputs.
+**[Reproduce the historical analysis offline](#run-offline)** using the supplied aggregates. Exact historical replay requires unavailable inputs. A separate [Chronos-2 reproduction](docs/fresh-results.md) used 18,432 new paired histories on two H100 SXM GPUs.
 
-**If an input already helps a forecast, should the model give it more weight?** We doubled the contribution of two companion series inside Chronos-2. The same edit **reduced loss by 2.90%** in one task and **increased it by 1.72%** in another, even though the series were equally useful to an ideal forecaster.
+**If an input already helps a forecast, should the model give it more weight?** We doubled the contribution of two companion series inside Chronos-2. Historically, the same edit **reduced loss by 2.90%** in one task and **increased it by 1.72%** in another, even though the series were equally useful to an ideal forecaster.
 
 [Run offline](#run-offline) · [Matched experiment](#the-matched-experiment) · [History](#when-the-preferred-action-changes) · [US weather](#us-weather) · [German stations](#german-stations) · [Reproduction scope](#reproduction-scope)
 
@@ -45,7 +45,7 @@ Across **512 paired draws**, access to the companion series reduces optimal expe
 
 In A, positive bars favor the edit. The scale is single-pinball loss multiplied by 1,000. In B, doubling the companion terms moves the fitted loading toward one in task L and away from one in task O. This regression differs from the earlier context probe.
 
-**Why the control changes the answer.** At fixed total weight, doubling companion odds raises loss in both tasks (N to W). At the larger total, the same change lowers loss in L (C3 to G). In O the gain is small and uncertain. Both edits at the larger total still lose to native in O.
+**Why the control changes the answer.** In the historical sample, doubling companion odds at fixed total weight raises loss in both tasks (N to W). At the larger total, the same change lowers loss in L (C3 to G). In O the gain is small and uncertain. Both edits at the larger total still lose to native in O.
 
 <picture>
   <source media="(max-width: 700px)" srcset="docs/figures/odds-mobile.svg">
@@ -55,6 +55,12 @@ In A, positive bars favor the edit. The scale is single-pinball loss multiplied 
 [Read the six estimates, limits and four head operations](docs/controls.md). The interval plot shows marginal comparisons. The primary change in G savings from L to O is −0.01364307 in single pinball, with the original eight protected tests.
 
 **What can we attribute to targeting?** Scaling the whole read reproduces **95.5%** of the change in unnormalized savings across tasks. This ratio describes two effects. It cannot establish mediation or equivalence. Restoring native timing narrows the gap by 36.3% and 34.8% in two further samples, partly by hurting the easier task.
+
+### Fresh matched reproduction
+
+On **18,432 new paired histories**, G again reduced loss in L (2.75%) and increased it in O (1.83%) relative to native. The planned comparison with C3 changed direction in O. C3 now had lower loss, by 0.000180 in single pinball (marginal paired 95% interval for C3 minus G, −0.000246 to −0.000113). The difference was only 0.062% of native risk. C3 won at 512 observations and G at 2,048. Neither beat native in O on average.
+
+[Fresh results and uncertainty](docs/fresh-results.md) · [Run the frozen model](docs/fresh.md) · [Compare historical controls](docs/controls.md)
 
 ## When the preferred action changes
 
@@ -115,7 +121,7 @@ In a retrospective check, joint adjustments fitted in the US gave G a 4.06% adva
 | `decisions.csv` | Which issued-to-adjusted reversals satisfy both interval requirements? |
 | `german.svg` | What changes on removing two evaluation sites at fixed fits? |
 
-The package recomputes 2,397 German rows, including 1,811 ratios, from **supplied joint means and covariances**. A reported risk remains an input. Conditional paired intervals can be reconstructed. This aggregate package excludes individual neural forecasts, individual weather records, original fitted coefficients and resampling draws. The private statistical check used paired score contrasts recovered from stored test forecasts. No model was run.
+The package recomputes 2,397 German rows, including 1,811 ratios, from **supplied joint means and covariances**. A reported risk remains an input. Conditional paired intervals can be reconstructed. This aggregate package excludes individual neural forecasts, individual weather records, original fitted coefficients and resampling draws. The historical statistical check used paired score contrasts recovered from stored test forecasts without rerunning the models.
 
 ### Paired synthetic inference
 

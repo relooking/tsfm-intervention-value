@@ -10,7 +10,7 @@ HEADER='S_L,S_O,M_L,M_O,dC'
 
 
 def plan(scope,batch,environment):
-    require(scope in (FIXTURE,SCOPE) and batch in (1,2,4),'scope or batch')
+    require(scope in (FIXTURE,SCOPE) and type(batch) is int and batch in (1,2,4,8,16),'scope or batch')
     return dict(scope=scope,n=N,batch=batch,slots=LABELS,shards=list(map(list,SHARDS)),
                 step=CHUNK,revision=REV,weights=HASHES,code=sources(),environment=environment,
                 seed=seed(DOMAIN if scope==SCOPE else FIXTURE))

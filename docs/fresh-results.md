@@ -1,0 +1,100 @@
+# What changed on 18,432 fresh paired histories?
+
+**G improved forecasts without recurrence and hurt them with recurrence.** Against the native forecast, G lowered expected loss by 2.75% in L and raised it by 1.83% in O. Both directions agree with the [512-root historical experiment](controls.md). The comparison with a second edit changed in O.
+
+G doubles the contribution of the two companions. C3 amplifies the entire attention read at the same coefficient total. **C3 beat G in O by 0.0001795 single-pinball units**, just 0.062% of the native risk. Both increased loss relative to native. The marginal interval excludes zero, but this small difference gives no reason to prefer either edit over the unmodified model in O.
+
+[Run the experiment](fresh.md) · [Study design](studies.md) · [Historical evidence](controls.md)
+
+## Four risks on the same histories
+
+Each of the 18,432 roots supplies both laws, both context lengths and all four arms. Loss is conditional expected single pinball, averaged over leads 1–8 and nine deciles. Average lengths within a root before averaging roots. L has recurrence 0 and O has recurrence 0.6. Lower risk is better.
+
+The tables below give estimates and marginal paired 95% intervals from the primary 10,000 resamples unless marked otherwise. All 18,432 roots stay paired. A positive saving favors the second arm in each subtraction. Percentages divide the saving by the native risk for that law.
+
+| Absolute risk | L | O |
+| --- | ---: | ---: |
+| N · native | +0.2948049 [+0.2945156, +0.2951011] | +0.2915097 [+0.2912758, +0.2917451] |
+| W · doubled companion odds | +0.2979286 [+0.2976205, +0.2982435] | +0.2945439 [+0.2942956, +0.2947942] |
+| C3 · whole read | +0.2876420 [+0.2874206, +0.2878686] | +0.2966570 [+0.2963896, +0.2969333] |
+| G · companions | +0.2867109 [+0.2864953, +0.2869304] | +0.2968366 [+0.2965615, +0.2971170] |
+
+| Saving or interaction | L | O |
+| --- | ---: | ---: |
+| S = N − G | +0.0080940 [+0.0079307, +0.0082619] | −0.0053269 [−0.0054806, −0.0051765] |
+| C = N − C3 | +0.0071629 [+0.0070063, +0.0073235] | −0.0051474 [−0.0053092, −0.0049905] |
+| M = W − C3 | +0.0102866 [+0.0101116, +0.0104669] | −0.0021132 [−0.0022916, −0.0019403] |
+| A = N − W | −0.0031237 [−0.0031810, −0.0030669] | −0.0030342 [−0.0031043, −0.0029654] |
+| B = C3 − G | +0.0009311 [+0.0008837, +0.0009788] | −0.0001795 [−0.0002457, −0.0001133] |
+| I = B − A | +0.0040548 [+0.0039814, +0.0041285] | +0.0028547 [+0.0027944, +0.0029141] |
+
+C3 saved 2.43% of native risk in L and increased loss by 1.77% in O. W hurt both tasks. In L the switch from N to W hurt while the switch from C3 to G helped. In O both switches hurt on average. A positive I in O means that the second penalty was smaller.
+
+<picture>
+  <source media="(max-width: 700px)" srcset="figures/fresh-mobile.svg">
+  <img src="figures/fresh.svg" width="100%" alt="On 18,432 fresh paired roots, A is negative and I positive in both laws. B is positive in L and slightly negative in O. Marginal 95% limits exclude zero for all six comparisons. Exact units and estimates are in the table above.">
+</picture>
+
+The figure multiplies single pinball by 1,000. The tables use unscaled units. [Open the vector figure](figures/fresh.svg) · [Phone layout](figures/fresh-mobile.svg)
+
+## Why the context length matters
+
+The planned comparison was B in O, averaged equally across the nested lengths. The shorter context is the suffix of the longer one. The two length-specific estimates describe the components of this average. They are dependent and do not form additional protected tests.
+
+| Context and contrast | L | O |
+| --- | ---: | ---: |
+| 512 · N − G | +0.0080739 [+0.0078502, +0.0083090] | −0.0053092 [−0.0055213, −0.0051029] |
+| 2,048 · N − G | +0.0081141 [+0.0079339, +0.0082938] | −0.0053446 [−0.0055007, −0.0051866] |
+| 512 · C3 − G | +0.0001368 [+0.0000674, +0.0002070] | −0.0017018 [−0.0017988, −0.0016054] |
+| 2,048 · C3 − G | +0.0017254 [+0.0016730, +0.0017772] | +0.0013428 [+0.0012734, +0.0014128] |
+
+G lost to native at both lengths in O. Against C3 it lost at 512 and won at 2,048. Their average favors C3. This comparison does not establish a rule for choosing a context length.
+
+## What carried over from the historical experiment?
+
+The historical O estimate for B was positive and uncertain. On the fresh histories its sign reversed. The fresh estimate lies within the earlier interval. The table compares separate estimates, with no pooling or test of the difference between samples.
+
+| Law and contrast | Historical · 512 roots | Fresh · 18,432 roots |
+| --- | ---: | ---: |
+| L.S | +0.0086028 [+0.0076647, +0.0095917] | +0.0080940 [+0.0079307, +0.0082619] |
+| O.S | −0.0050403 [−0.0059897, −0.0040845] | −0.0053269 [−0.0054806, −0.0051765] |
+| L.B | +0.0007170 [+0.0004135, +0.0010096] | +0.0009311 [+0.0008837, +0.0009788] |
+| O.B | +0.0001033 [−0.0003031, +0.0005071] | −0.0001795 [−0.0002457, −0.0001133] |
+| L.I | +0.0036557 [+0.0032189, +0.0040857] | +0.0040548 [+0.0039814, +0.0041285] |
+| O.I | +0.0030555 [+0.0026869, +0.0034288] | +0.0028547 [+0.0027944, +0.0029141] |
+
+The change in generic amplification savings, ΔC, divided by the change in G savings, ΔS, is **91.72%** on the fresh draws (marginal interval 91.17% to 92.27%). Historically it was 95.50%. Both contrasts are negative. Their ratio describes co-movement across tasks. It cannot identify a causal pathway or establish equivalence.
+
+## Changes between laws
+
+Δ means O minus L, computed within root. ΔB = ΔS − ΔC measures the change in G’s advantage over C3. I compares two effects within a law. Intervals use the paired change in each draw. The 100,000-draw stream measures sensitivity to resampling noise on the same roots.
+
+| Difference | 10,000 draws | 100,000 draws |
+| --- | ---: | ---: |
+| A | +0.0000894 [−0.0000019, +0.0001811] | +0.0000894 [−0.0000005, +0.0001805] |
+| B | −0.0011107 [−0.0011849, −0.0010374] | −0.0011107 [−0.0011839, −0.0010367] |
+| I | −0.0012001 [−0.0012909, −0.0011098] | −0.0012001 [−0.0012911, −0.0011092] |
+| S | −0.0134210 [−0.0136516, −0.0131990] | −0.0134210 [−0.0136450, −0.0131951] |
+| M | −0.0123997 [−0.0126637, −0.0121439] | −0.0123997 [−0.0126594, −0.0121401] |
+| N | −0.0032953 [−0.0036207, −0.0029837] | −0.0032953 [−0.0036147, −0.0029763] |
+| C | −0.0123103 [−0.0125446, −0.0120874] | −0.0123103 [−0.0125396, −0.0120821] |
+| B in O alone | −0.0001795 [−0.0002457, −0.0001133] | −0.0001795 [−0.0002460, −0.0001124] |
+
+B in O is a planned secondary comparison with a two-sided marginal interval. The root-level standard deviation is 0.00463945 and the standard error is 0.00003417. Its sign is unchanged in the sensitivity stream. It is outside the protected family.
+
+## Eight protected comparisons
+
+P1–P3 test ΔS, P4–P6 test ΔM, P7 tests S in O and P8 tests M in O. The original thresholds and the two-sided family of eight are fixed. The displayed intervals use Bonferroni tails of 0.05/16. Each estimate is below its specified null in both streams. All eight inclusive two-sided probabilities reach the simulation floor, 2/10,001 or 2/100,001. Holm-adjusted values are 0.00159984 and 0.00016000, respectively.
+
+| Test | Null | Estimate | Protected · 10,000 | Protected · 100,000 |
+| --- | ---: | ---: | ---: | ---: |
+| P1 | 0 | −0.0134210 | [−0.0137382, −0.0131056] | [−0.0137352, −0.0131063] |
+| P2 | −0.003785 | −0.0134210 | [−0.0137382, −0.0131056] | [−0.0137352, −0.0131063] |
+| P3 | +0.003785 | −0.0134210 | [−0.0137382, −0.0131056] | [−0.0137352, −0.0131063] |
+| P4 | 0 | −0.0123997 | [−0.0127580, −0.0120430] | [−0.0127608, −0.0120392] |
+| P5 | −0.0049635 | −0.0123997 | [−0.0127580, −0.0120430] | [−0.0127608, −0.0120392] |
+| P6 | +0.0049635 | −0.0123997 | [−0.0127580, −0.0120430] | [−0.0127608, −0.0120392] |
+| P7 | 0 | −0.0053269 | [−0.0055445, −0.0051149] | [−0.0055423, −0.0051097] |
+| P8 | 0 | −0.0021132 | [−0.0023595, −0.0018627] | [−0.0023586, −0.0018651] |
+
+This same-team reproduction tests stability to new synthetic histories at one frozen Chronos-2 checkpoint. It provides no evidence of transfer to another checkpoint or to weather, and no independent laboratory replication. The [execution guide](fresh.md) gives the checkpoint, generation, numerical controls, output keys and scope.
