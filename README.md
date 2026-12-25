@@ -1,52 +1,80 @@
 # From Predictive Information to Intervention Value in Time Series Foundation Models
 
-**Lilian Xu and Bertrand Hassani**
+**Lilian Xu<sup>*</sup> and Bertrand Hassani** · Quant AI Lab<br>
+[lilian.xu@quant.global](mailto:lilian.xu@quant.global) · [bertrand.hassani@quant.global](mailto:bertrand.hassani@quant.global)<br>
+\* Corresponding author: Lilian Xu
 
-Should a model give more weight to an input that already improves its forecasts? In two tasks with identical gains for an ideal forecaster, doubling the contribution of the companion series in Chronos-2 **reduces loss by 2.90%** in one task and **increases it by 1.72%** in the other.
+**If an input already helps a forecast, should the model give it more weight?** We doubled the contribution of two companion series inside Chronos-2. The same edit **reduced loss by 2.90%** in one task and **increased it by 1.72%** in another, even though the series were equally useful to an ideal forecaster.
+
+[Run offline](#run-offline) · [Matched experiment](#the-matched-experiment) · [History](#when-the-preferred-action-changes) · [US weather](#us-weather) · [German stations](#german-stations) · [Reproduction scope](#reproduction-scope)
 
 <picture>
-  <source media="(max-width: 640px)" srcset="docs/figures/five-questions-mobile.png">
-  <img src="docs/figures/five-questions.png" alt="Five questions connect TSFM-A on representation with TSFM-B on response. Amplification helps one matched task and hurts the other. Older history and output adjustment can change which forecast wins.">
+  <source media="(max-width: 700px)" srcset="docs/figures/five-questions-mobile.png">
+  <img src="docs/figures/five-questions.png" width="100%" alt="A redundant input can help. Context changes the response to the same signal. These observations motivate a direct test of amplification. Its sign changes across two matched tasks, raising two further questions about choosing by history and adjusting both forecasts.">
 </picture>
 
-[Text version and study details](docs/five-questions.md) · [Large image](docs/figures/five-questions.png) · [Mobile layout](docs/figures/five-questions-mobile.png) · [Vector figure](docs/figures/five-questions.svg)
+TSFM-A tests whether a model can gain from a different view of the same observations. TSFM-B tests whether changing its response improves the forecast. **Does the edit still help when the original forecast gets the same chance to improve?**
 
-The traces illustrate the designs. The numbers summarize separate experiments. In the German study, adjustment includes the 512-hour target mean. On excluding two stations, the adjusted advantage remains and the issued ranking becomes uncertain.
+Arrows show why one result motivates another test. The input strips are schematic. [Five questions in text](docs/five-questions.md) · [Vector figure](docs/figures/five-questions.svg) · [Phone layout](docs/figures/five-questions-mobile.png)
 
 ## Run offline
 
-Use **Python 3.10 or newer** with the standard library. There is nothing to install. From the extracted project directory, run
+The aggregate analysis runs with **Python 3.10+** and the standard library. From the project root, run
 
 ```sh
 python reproduce.py --all
-```
-
-The command prints the main comparisons, checks the input inventory and writes four CSVs and a vector figure to `build/`. A warning identifies calculations that start from rounded summaries. To check the files against a fresh computation and 514 numerical references, then run the independent tests, use
-
-```sh
 python reproduce.py --verify
 python -m unittest discover -s tests
 ```
 
-The tests run without a previous build. Delete `build/` to start over. This version was tested with CPython 3.12.10 on Windows 11 x64. The optional paired tests skip when NumPy is absent.
+Run `python weather_summary.py` for the weather results and their denominators. No model download or GPU is required. The first command writes four CSV files and one SVG to `build/`. The second checks those files and 514 numerical references. A warning identifies rounded inputs.
 
-## What changes inside the model?
+The tests can also run before the first build. Optional bootstrap tests need NumPy. The historical release was tested with CPython 3.12.10 on Windows 11 x64. Remove `build/` to start over.
 
-In the recurrent task the fitted response of the median to the signal falls from 0.714 to 0.654 after amplification. Scaling the whole attention read (C3) reproduces 95.5% of the difference in loss savings across tasks. This descriptive ratio cannot establish mediation or equivalence. Restoring native timing narrows the gap by 36.3% and 34.8% in two further samples, partly by hurting the easier task.
+## The matched experiment
 
-## What did the weather experiments establish?
+Across **512 paired draws**, access to the companion series reduces optimal expected pinball loss by **0.05413** in both tasks. We compare three edits against the same native forecast. G doubles companion contributions. C3 scales the whole attention read. W doubles the relative odds of attending to companions while keeping the weights normalized.
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/figures/matched-effects-mobile.png">
+  <img src="docs/figures/matched-effects.png" width="100%" alt="Without target recurrence G and C3 reduce loss, while with recurrence both raise loss. W raises loss in both tasks. The fitted median loading rises from 0.193 to 0.399 without recurrence and falls from 0.714 to 0.654 with recurrence.">
+</picture>
+
+In A, positive bars favor the edit. The scale is single-pinball loss multiplied by 1,000. In B, doubling the companion terms moves the fitted loading toward one in task L and away from one in task O. This regression differs from the earlier context probe.
+
+**What can we attribute to targeting?** Scaling the whole read reproduces **95.5%** of the change in unnormalized savings across tasks. This ratio describes two effects. It cannot establish mediation or equivalence. Restoring native timing narrows the gap by 36.3% and 34.8% in two further samples, partly by hurting the easier task.
+
+## When the preferred action changes
+
+**Can the winner change without changing the model output?** We kept 256 previously examined forecasts per history law fixed and changed only the future recurrence coefficient *p* in the scoring law. The entries are exploratory G savings in single-pinball units multiplied by 1,000 at length 512.
+
+| History | *p* = 0 | *p* = 0.6 | Change |
+|:--|--:|--:|--:|
+| No recurrence (L) | +8.865 | +4.193 | −4.672 |
+| Recurrence (O) | +16.168 | −4.209 | −20.377 |
+
+On recurrent histories the ranking reversed even though the network issued the same forecasts. The change in ranking alone tells us little about where the network used information.
+
+**What if we hold the future law fixed instead?** In a separate exploratory analysis, the preferred forecast changed in **998 of 4,096** conditional redraw pairs with identical last 1,024 observations. Switch counts measure frequency. The value of choosing correctly also depends on the loss gaps. [Decision bounds and limitations](docs/five-questions.md)
+
+## US weather
 
 **Useful companions do not guarantee useful amplification.** In 3,984 forecasts across 83 US Climate Reference Network stations, current surface temperature and solar radiation reduced native loss by 8.36% against target-only forecasts and 8.42% against companions shifted back 28 days. Amplification increased loss by an estimated 1.83% relative to native, with paired limits of −0.30% to +4.08%. Its sign remains uncertain. Restoring temporal allocation on top of amplification increased loss by 3.94% of native risk.
 
 A separate exploratory US comparison at 85 sites used 647 earlier origins, a seven-origin gap and 620 later origins. G lost 7.78% as issued and saved 4.35% with smooth adjustment and the history mean. Smooth adjustment without the mean already saved 0.41%. Its shifted subset used 364 days. These fits do not establish an adjusted result for the seasonal panel.
 
-**What would change on a different network?** The German study used hourly soil temperature at 10 cm with shallow soil temperature and solar radiation. The 21 sites contributed 672 fitting origins in March–June 2026 and 3,353 later origins in August–November. In a retrospective check, joint adjustments fitted in the US gave G a 4.06% advantage over native with its own US adjustment on German observations. Overlapping dates limit interpretation as a test of future performance.
+## German stations
 
-After building, run `python weather_summary.py` for the comparisons below, their denominators and source keys. These historical weather experiments use Chronos-2. The comparisons across four checkpoints use synthetic tasks.
+The German study used hourly soil temperature at 10 cm with shallow soil temperature and solar radiation. The 21 sites contributed 672 fitting origins in March–June 2026 and 3,353 later origins in August–November.
 
-## Which forecast wins in Germany?
+**Amplification won after matched adjustment. The issued ranking depended on which stations we scored.** On 21 sites, amplification lost 2.74% as issued and saved 4.13% after both forecasts received a smooth adjustment with the 512-hour target mean. Excluding two stations left the issued comparison inconclusive. The adjusted advantage remained with both fixed and refitted rules.
 
-**The adjusted advantage survives the omissions. The issued comparison on 19 stations is inconclusive.** The full-panel reversal cannot be generalized to the reduced panel. Scores below are scaled twice pinball, averaging stations and months equally. Positive savings favor the edit. Every percentage here divides by native risk **under the same rule and on the same panel**.
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/figures/german-sensitivity-mobile.png">
+  <img src="docs/figures/german-sensitivity.png" width="100%" alt="Paired absolute savings with the original fits. The issued G interval crosses zero on 19 stations. Both adjustments with the history mean favor the edit on both panels.">
+</picture>
+
+Both panels use the original fits. Circles show G and squares show C3. Each interval spans five design standard errors on either side of the estimate. For issued G at 19 sites the point estimate is positive, but the interval spans zero. The plot uses **absolute** differences in scaled twice-pinball loss multiplied by 1,000. The table gives **percentages** relative to the native risk under each rule and panel. Positive values favor the edit. Stations and months have equal weight within their respective levels.
 
 | Fit / evaluation sites | Output rule | Native risk | G saving | C3 saving |
 |:--|:--|--:|--:|--:|
@@ -61,7 +89,9 @@ For issued G on 19 sites the paired saving is +0.000262 with limits [−0.002856
 
 **Most of the gain over calibrated persistence already comes from native forecasts.** On 21 sites issued native saves 74.13% and smooth G with the mean saves 75.18%, both relative to calibrated persistence. Switching from issued native to that fitted G saves 4.05% of issued native risk. This last comparison changes both the edit and the output rule. On the unscaled twice-pinball score it reduces loss from 0.4245 to 0.4080 °C. Issued native supplies 98.86% of the gain over simple persistence. Three basic benchmarks cannot establish superiority over strong local forecasting systems.
 
-## What can I verify?
+In a retrospective check, joint adjustments fitted in the US gave G a 4.06% advantage over native with its own US adjustment on German observations. Overlapping dates limit interpretation as a test of future performance. These weather experiments use Chronos-2. The four-checkpoint comparisons use synthetic tasks.
+
+## Reproduction scope
 
 | File in `build/` | Question |
 |:--|:--|

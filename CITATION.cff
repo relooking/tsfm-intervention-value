@@ -5,7 +5,11 @@ title: "From Predictive Information to Intervention Value in Time Series Foundat
 authors:
   - family-names: Xu
     given-names: Lilian
+    affiliation: "Quant AI Lab"
+    email: "lilian.xu@quant.global"
   - family-names: Hassani
     given-names: Bertrand
+    affiliation: "Quant AI Lab"
+    email: "bertrand.hassani@quant.global"
 repository-code: "https://github.com/relooking/tsfm-intervention-value"
 license: Apache-2.0
