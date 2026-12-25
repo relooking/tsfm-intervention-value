@@ -28,7 +28,9 @@ The tables below give estimates and marginal paired 95% intervals from the prima
 | B = C3 − G | +0.0009311 [+0.0008837, +0.0009788] | −0.0001795 [−0.0002457, −0.0001133] |
 | I = B − A | +0.0040548 [+0.0039814, +0.0041285] | +0.0028547 [+0.0027944, +0.0029141] |
 
-C3 saved 2.43% of native risk in L and increased loss by 1.77% in O. W hurt both tasks. In L the switch from N to W hurt while the switch from C3 to G helped. In O both switches hurt on average. A positive I in O means that the second penalty was smaller.
+C3 saved 2.43% of native risk in L and increased loss by 1.77% in O. W raised loss by 1.06% in L and 1.04% in O. These percentages are point estimates. The intervals in the table come from resampling the paired root differences directly. Subtracting separate risk limits would discard the pairing.
+
+In L the switch from N to W hurt while the switch from C3 to G helped. In O both switches hurt on average. A positive I in O means that the second penalty was smaller. Relative to native risk, G’s advantage over C3 was 0.316% in L and −0.062% in O.
 
 <picture>
   <source media="(max-width: 700px)" srcset="figures/fresh-mobile.svg">
@@ -58,6 +60,8 @@ The historical O estimate for B was positive and uncertain. On the fresh histori
 | --- | ---: | ---: |
 | L.S | +0.0086028 [+0.0076647, +0.0095917] | +0.0080940 [+0.0079307, +0.0082619] |
 | O.S | −0.0050403 [−0.0059897, −0.0040845] | −0.0053269 [−0.0054806, −0.0051765] |
+| L.A | −0.0029387 [−0.0032666, −0.0026136] | −0.0031237 [−0.0031810, −0.0030669] |
+| O.A | −0.0029523 [−0.0033646, −0.0025284] | −0.0030342 [−0.0031043, −0.0029654] |
 | L.B | +0.0007170 [+0.0004135, +0.0010096] | +0.0009311 [+0.0008837, +0.0009788] |
 | O.B | +0.0001033 [−0.0003031, +0.0005071] | −0.0001795 [−0.0002457, −0.0001133] |
 | L.I | +0.0036557 [+0.0032189, +0.0040857] | +0.0040548 [+0.0039814, +0.0041285] |
@@ -81,6 +85,20 @@ The change in generic amplification savings, ΔC, divided by the change in G sav
 | B in O alone | −0.0001795 [−0.0002457, −0.0001133] | −0.0001795 [−0.0002460, −0.0001124] |
 
 B in O is a planned secondary comparison with a two-sided marginal interval. The root-level standard deviation is 0.00463945 and the standard error is 0.00003417. Its sign is unchanged in the sensitivity stream. It is outside the protected family.
+
+### Additional paired checks
+
+The following descriptive calculations complete the four-arm comparison on the same fresh roots. They were added during review. They use the original paired resamples and marginal 95% limits. They do not change the protected tests or the frozen inference file.
+
+| Quantity | 10,000 draws | 100,000 draws |
+| --- | ---: | ---: |
+| W risk · O − L | −0.0033847 [−0.0037452, −0.0030365] | −0.0033847 [−0.0037405, −0.0030321] |
+| C3 risk · O − L | +0.0090150 [+0.0087405, +0.0092854] | +0.0090150 [+0.0087426, +0.0092849] |
+| G risk · O − L | +0.0101257 [+0.0098388, +0.0104057] | +0.0101257 [+0.0098472, +0.0104018] |
+| W − G in L | +0.0112177 [+0.0110353, +0.0114042] | +0.0112177 [+0.0110343, +0.0114010] |
+| W − G in O | −0.0022927 [−0.0024463, −0.0021429] | −0.0022927 [−0.0024466, −0.0021384] |
+
+W has lower absolute risk in O than in L, yet loses to native within both laws. In O, W also beats G. The relevant comparison depends on which forecast the edit would replace. The [execution guide](fresh.md) shows how to derive these extra rows on CPU.
 
 ## Eight protected comparisons
 

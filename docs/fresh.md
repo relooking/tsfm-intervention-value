@@ -4,7 +4,18 @@
 
 Two full H100 SXM 80 GB devices each handled 9,216 roots. In three concurrent mixed windows the slower worker achieved at least 53.65, 188.06, 307.54 and 434.35 logical forecasts per second at batch sizes 1, 4, 8 and 16, respectively, rounded to two decimals. B4 beat B1, so the B2 fallback was unnecessary. B16 passed the numerical and grouping checks on both devices. The scientific phase took 337.15 seconds for 18,432 physical forwards across the pair, excluding setup, qualification and postchecks. These timings describe this run only.
 
-The original CPU seal command reserialized numeric batch keys in a different order after reading JSON. The corrected command hashes the exact qualification file bytes. Those bytes matched the original pre-generation plan. We ran the corrected seal against the frozen library and verified the complete bank. The model, generator, scoring, bootstrap and scientific records were unchanged. A regression test checks that even a one-byte alteration is rejected.
+## Start from a clean checkout
+
+The [historical quick start](../README.md) runs offline on CPU. The steps here rebuild the larger experiment from generated histories and public weights. Use a fresh directory. If you already have the source archive, extract it and start at the environment step. Otherwise, with repository access, record the exact revision you checked out.
+
+```sh
+git clone -c core.autocrlf=false https://github.com/relooking/tsfm-intervention-value.git
+cd tsfm-intervention-value
+git rev-parse HEAD
+git status --porcelain
+```
+
+The last command should print nothing. Use identical source bytes for generation and verification. Keep the weights, run directory and environment outside version control. The model host needs only the scientific package and its dependencies. Install the same pinned environment on the analysis machine before transferring outputs.
 
 ## Environment
 
@@ -15,7 +26,10 @@ python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126
 python -m pip install -r experiments/chronos2_matched/requirements.txt
+python -m pip check
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m unittest discover -s tests
+python -m experiments.chronos2_matched --help
 ```
 
 On Windows PowerShell use
@@ -25,6 +39,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126
 python -m pip install -r experiments/chronos2_matched/requirements.txt
+python -m pip check
 $env:OPENBLAS_NUM_THREADS='1'
 $env:OMP_NUM_THREADS='1'
 $env:MKL_NUM_THREADS='1'
@@ -39,25 +54,112 @@ Only fetch needs network access after installation. Review the [upstream terms](
 ```sh
 python -m experiments.chronos2_matched fetch --model runs/model
 python -m experiments.chronos2_matched check --model runs/model
-python -m experiments.chronos2_matched smoke --model runs/model --run runs/technical
 ```
 
 Alternatively place only config.json and model.safetensors from amazon/chronos-2 revision `29ec3766d36d6f73f0696f85560a422f50e8498c` in runs/model, then run check. The required SHA-256 values are `ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031` and `ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42` respectively.
 
-The full command includes smoke and timing on the same pair. Skip the separate smoke command when doing the full run. Use exactly two full H100 SXM 80 GB devices on one host. The program does not provision hardware, set a provider deadline, monitor external charges or terminate a rental. Establish independent cleanup and accounting before running it. Supply a local JSON file with positive numeric fields `seconds` and `dollars` remaining at entry after previous liabilities, `hourly` for the whole host including proportional fees, `overhead` in seconds for remaining audit, readback and shutdown, and `cleanup` in dollars for an additional reserve of at least two. Allow for setup and pending charges exactly once. Use a new run directory. Never use example or advertised speeds as measurements.
+For a standalone hardware check only, use `python -m experiments.chronos2_matched smoke --model runs/model --run runs/technical`. Skip this when running the full experiment, which includes the same checks and timing.
+
+### Full run on the model host
+
+Use exactly two full H100 SXM 80 GB devices on one Linux host. The program does not provision hardware, set a provider deadline, monitor external charges or terminate a rental. Establish independent cleanup and accounting before running it. The controller reads the remaining time and money at entry. Update them after setup and prior liabilities. Account for the cleanup reserve once, within the remaining dollars.
+
+On the model host, set the following environment variables to measured or budgeted values for the run. Use a fresh `runs/fresh` directory name that does not already exist. The script creates the limits file exclusively and rejects incomplete or invalid inputs.
+
+| Variable | Meaning |
+| --- | --- |
+| `SECONDS_LEFT` | Remaining permitted operational seconds, at most 18,000 |
+| `DOLLARS_LEFT` | Remaining all-inclusive budget in USD, at most 25 |
+| `PAIR_HOURLY` | Protected USD/hour for the whole host including proportional fees |
+| `OVERHEAD_SECONDS` | Time to allow for outstanding readback, verification and shutdown |
+| `CLEANUP_USD` | Reserve within the remaining budget, at least USD 2 |
 
 ```sh
+set -eu
+python - <<'PY'
+import json, math, os
+from pathlib import Path
+
+fields = dict(seconds="SECONDS_LEFT", dollars="DOLLARS_LEFT", hourly="PAIR_HOURLY",
+              overhead="OVERHEAD_SECONDS", cleanup="CLEANUP_USD")
+limits = {key: float(os.environ[name]) for key, name in fields.items()}
+if (not all(math.isfinite(x) and x > 0 for x in limits.values())
+        or not limits["overhead"] < limits["seconds"] <= 18000
+        or not 2 <= limits["cleanup"] < limits["dollars"] <= 25):
+    raise SystemExit("Check remaining time, cost and reserve")
+with Path("runs/limits.json").open("x") as out:
+    json.dump(limits, out)
+PY
 python -m experiments.chronos2_matched full --limits runs/limits.json --model runs/model --run runs/fresh
 ```
 
-Verify a lossless local copy of qualification.json, forward.json, progress records and bank including plan.json, both numbered directories and all 576 chunk/digest pairs. Each chunk contains 32 ordered roots, each bound to a history hash and 16 labeled scores. Seal on CPU after checking complete transfer. Keep the printed SHA-256 separately and replace SEAL below with it. Run the analysis after rental termination. Keep the same source bytes across machines.
+### Recover and check on CPU
+
+After both postchecks pass, copy `qualification.json`, `forward.json`, the 72 `progress-*.json` records and `bank/` from `runs/fresh/` to the same relative location on the analysis machine. Preserve bytes, names and the two numbered bank directories. Use authenticated lossless transfer and compare file digests at both ends. Benchmark folders are unnecessary. Each of the 576 chunks binds 32 ordered roots to their history hashes and 16 labeled scores.
+
+Check the copy before releasing the model host. From the analysis checkout run the following in a POSIX shell. The census rejects missing, duplicate or reordered units, rebuilds the input hashes and verifies the 294,912 slots.
 
 ```sh
-python -m experiments.chronos2_matched seal --run runs/fresh
-python -m experiments.chronos2_matched verify --digest SEAL
-python -m experiments.chronos2_matched analyze --digest SEAL
-python -m experiments.chronos2_matched plot --digest SEAL
+python - <<'PY'
+from pathlib import Path
+from experiments.chronos2_matched import bank, protocol
+
+path = Path("runs/fresh")
+required = {"qualification.json", "forward.json", "bank"}
+required.update(f"progress-{n:05}.json" for n in range(256, 18433, 256))
+protocol.require(required <= {f.name for f in path.iterdir()}, "incomplete transfer")
+_, manifest = bank.census(path / "bank", protocol.SCOPE, rebuild=True)
+print(manifest["roots"], manifest["logical"], len(manifest["ordered"]))
+PY
 ```
+
+Expect `18432 294912 576`. Terminate any rental and verify removal. Run the remaining commands once on the verified local copy. Save the printed seal digest separately. Use the same shell for this sequence.
+
+```sh
+set -eu
+seal=$(python -m experiments.chronos2_matched seal --run runs/fresh)
+printf '%s\n' "$seal"
+python -m experiments.chronos2_matched verify --run runs/fresh --digest "$seal"
+python -m experiments.chronos2_matched analyze --run runs/fresh --digest "$seal"
+python -m experiments.chronos2_matched plot --run runs/fresh --digest "$seal"
+```
+
+Read `runs/fresh/bank/inference.json` for both streams and `runs/fresh/bank/fresh.svg` for the paired component comparisons. Compare the estimates with the [reported results](fresh-results.md). A new run binds its own source, hardware and timing, so its file digests may differ.
+
+### Optional paired checks on the sealed losses
+
+To reproduce the extra descriptive rows in the results guide, keep the same `seal` variable from the preceding commands. This CPU calculation prints the signed estimates and paired 95% limits. It leaves the original files unchanged.
+
+```sh
+python - "$seal" <<'PY'
+import json, sys
+from pathlib import Path
+import numpy as np
+import bootstrap
+from experiments.chronos2_matched import bank, protocol
+
+path = Path("runs/fresh/bank")
+loss, _ = bank.verified(path, protocol.SCOPE, sys.argv[1])
+report = json.loads((path / "inference.json").read_bytes())
+protocol.require(report["seal"] == sys.argv[1], "inference seal")
+risks = loss.reshape(protocol.N, 2, 2, 4).mean(axis=2)
+change = risks[:, 1] - risks[:, 0]
+wg = risks[:, :, 1] - risks[:, :, 3]
+matrix = np.column_stack((change[:, 1:], wg))
+for draws, seed in bootstrap.STREAMS.values():
+    point, samples, digest = bootstrap.expand(matrix, draws, seed, chunk=32)
+    protocol.require(digest == report["streams"][str(draws)]["weights"], "weights")
+    bounds = np.quantile(samples, [.025, .975], axis=0, method="linear")
+    for i, key in enumerate(("delta.W", "delta.C3", "delta.G", "L.W-G", "O.W-G")):
+        print(draws, key, float(point[i]), *map(float, bounds[:, i]))
+PY
+```
+
+### Why the original seal check changed
+
+The first CPU seal failed before analysis. The writer sorted integer batch keys as 1, 4, 8, 16. Decoding the JSON turned them into strings, so sorting again put 16 before 4. The original qualification bytes had SHA-256 `eedeb329c53cc01c6abda2c01a8a078973b39870a73ca0e86b523b0bb383eab3`, exactly the value committed to the plan before generation. Restoring numeric key order reproduced those bytes.
+
+Only the CLI check changed. It now hashes the file directly and still verifies the batch, source identity and both postchecks. The corrected entry ran against the frozen library. All 576 ordered chunk digests matched the pre-teardown census. A regression test rejects a one-byte alteration. No model calls were repeated and no input, score or statistical procedure changed.
 
 The qualified run writes 294,912 grouped forecasts as compact losses. The two ranges [0,9216) and [9216,18432) contain 147,456 logical forecasts each. Physical scientific calls equal 294,912 divided by the common batch size. Technical calls are separate. Missing keys, stale source hashes, failed parity, unknown stock, a device mismatch or an inadequate protected budget preclude credit. Preserve partial directories for diagnosis. There is no automatic new scientific attempt. Sealing regenerates input digests. The SHA binds bytes, not the truth of a claim about their origin.
 

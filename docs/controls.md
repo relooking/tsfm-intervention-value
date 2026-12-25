@@ -15,6 +15,17 @@ At this state G − C3 = (2 − α)(W − N). The lower row changes the starting
 
 ## Paired risks
 
+The historical sample contains 512 independent roots. Each root supplies both laws and lengths. Lower absolute risk is better. The historical summaries give N, C3 and G directly. Recover W as N minus `key_saving` in [matched.json](../data/matched.json). The W risks below are calculations from those aggregates.
+
+| Historical risk | L · no recurrence | O · recurrence |
+| --- | ---: | ---: |
+| N · native | 0.2961935 | 0.2928407 |
+| W · doubled companion odds | 0.2991322 | 0.2957930 |
+| C3 · whole read | 0.2883078 | 0.2979843 |
+| G · companion terms | 0.2875908 | 0.2978810 |
+
+W increased loss by 0.99% in L and 1.01% in O relative to N. The uncertainty below comes from paired differences. Absolute W limits cannot be recovered from these summaries.
+
 In single pinball units, A = N − W and B = C3 − G denote risk savings, I = B − A. Each entry gives the estimate and marginal 95% paired limits. Positive A or B favors doubled odds within that row.
 
 | Law | Contrast | Estimate | Lower | Upper |

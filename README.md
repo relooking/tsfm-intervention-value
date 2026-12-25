@@ -4,11 +4,16 @@
 [lilian.xu@quant.global](mailto:lilian.xu@quant.global) · [bertrand.hassani@quant.global](mailto:bertrand.hassani@quant.global)<br>
 \* Corresponding author: Lilian Xu
 
-**[Reproduce the historical analysis offline](#run-offline)** using the supplied aggregates. Exact historical replay requires unavailable inputs. A separate [Chronos-2 reproduction](docs/fresh-results.md) used 18,432 new paired histories on two H100 SXM GPUs.
+**If an input already helps a forecast, should the model give it more weight?** Doubling the contribution of two companion series inside Chronos-2 improved forecasts without target recurrence (L) and hurt them with recurrence (O). The companions were equally useful to an ideal forecaster in both tasks.
 
-**If an input already helps a forecast, should the model give it more weight?** We doubled the contribution of two companion series inside Chronos-2. Historically, the same edit **reduced loss by 2.90%** in one task and **increased it by 1.72%** in another, even though the series were equally useful to an ideal forecaster.
+| Paired experiment | G vs native in L | G vs native in O |
+| --- | ---: | ---: |
+| [Historical · 512 roots](docs/controls.md) | 2.90% lower loss | 1.72% higher loss |
+| [Fresh · 18,432 roots](docs/fresh-results.md) | 2.75% lower loss | 1.83% higher loss |
 
-[Run offline](#run-offline) · [Matched experiment](#the-matched-experiment) · [History](#when-the-preferred-action-changes) · [US weather](#us-weather) · [German stations](#german-stations) · [Reproduction scope](#reproduction-scope)
+**[Run the historical analysis offline](#run-offline)** from supplied aggregates. The historical individual inputs are unavailable for exact replay. **[Reproduce the fresh experiment](docs/fresh.md)** from a clean checkout with the public checkpoint and two H100 SXM GPUs. The samples stay separate.
+
+[Run offline](#run-offline) · [Historical experiment](#the-matched-experiment) · [Fresh reproduction](#fresh-matched-reproduction) · [History](#when-the-preferred-action-changes) · [US weather](#us-weather) · [German stations](#german-stations) · [Reproduction scope](#reproduction-scope)
 
 <picture>
   <source media="(max-width: 700px)" srcset="docs/figures/five-questions-mobile.png">
@@ -17,7 +22,7 @@
 
 TSFM-A tests whether a model can gain from a different view of the same observations. TSFM-B tests whether changing its response improves the forecast. **Does the edit still help when the original forecast gets the same chance to improve?**
 
-Arrows show why one result motivates another test. The input strips are schematic. [Five questions in text](docs/five-questions.md) · [Vector figure](docs/figures/five-questions.svg) · [Phone layout](docs/figures/five-questions-mobile.png)
+Arrows show why one result motivates another test. The central panel uses the historical 512 roots. The input strips are schematic. [Five questions in text](docs/five-questions.md) · [Vector figure](docs/figures/five-questions.svg) · [Phone layout](docs/figures/five-questions-mobile.png)
 
 ## Run offline
 
@@ -36,7 +41,7 @@ The tests can also run before the first build. The diagnostics command adds a [c
 
 ## The matched experiment
 
-Across **512 paired draws**, access to the companion series reduces optimal expected pinball loss by **0.05413** in both tasks. We compare three edits against the same native forecast. G doubles companion contributions. C3 scales the whole attention read. W doubles the relative odds of attending to companions while keeping the weights normalized.
+In the **historical 512-root experiment**, access to the companion series reduces optimal expected pinball loss by **0.05413** in both tasks. We compare three edits with the native forecast N. G doubles companion contributions. C3 scales the whole attention read to match G’s coefficient total. W doubles the relative odds of attending to companions while keeping the weights normalized.
 
 <picture>
   <source media="(max-width: 700px)" srcset="docs/figures/matched-effects-mobile.png">
@@ -58,7 +63,15 @@ In A, positive bars favor the edit. The scale is single-pinball loss multiplied 
 
 ### Fresh matched reproduction
 
-On **18,432 new paired histories**, G again reduced loss in L (2.75%) and increased it in O (1.83%) relative to native. The planned comparison with C3 changed direction in O. C3 now had lower loss, by 0.000180 in single pinball (marginal paired 95% interval for C3 minus G, −0.000246 to −0.000113). The difference was only 0.062% of native risk. C3 won at 512 observations and G at 2,048. Neither beat native in O on average.
+Each of **18,432 new roots** supplies both laws, two nested context lengths and all four arms. The table shows changes in expected single-pinball loss relative to N, using each law’s native risk as denominator.
+
+| Edit | L · no recurrence | O · recurrence |
+| --- | ---: | ---: |
+| W · companion odds | 1.06% higher | 1.04% higher |
+| C3 · whole read | 2.43% lower | 1.77% higher |
+| G · companion terms | 2.75% lower | 1.83% higher |
+
+**In O, native beat all three edits.** The planned secondary comparison also favored C3 over G. The paired risk difference C3 − G was −0.000180 (marginal 95% interval −0.000246 to −0.000113), only 0.062% of native risk. This reverses the uncertain historical point estimate. In O, C3 won at 512 observations and G at 2,048. The average weights both lengths equally.
 
 [Fresh results and uncertainty](docs/fresh-results.md) · [Run the frozen model](docs/fresh.md) · [Compare historical controls](docs/controls.md)
 
@@ -128,6 +141,7 @@ The package recomputes 2,397 German rows, including 1,811 ratios, from **supplie
 | Study | What the supplied files support |
 |:--|:--|
 | RQ-024 · 512 paired draws | Compute the matched contrasts, the descriptive C3 ratio and Holm adjustment from summaries. Raw probabilities and limits are historical inputs. |
+| RQ-024 · 18,432 fresh paired roots | [Generate all 294,912 grouped forecasts](docs/fresh.md) and recompute the 10,000- and 100,000-draw paired analyses. [Read the four risks, direct contrasts and protected tests](docs/fresh-results.md). |
 | RQ-025 · 512 paired draws | Compute the headroom-scaled interaction from four reported savings and fixed oracle gains. |
 | RQ-028 · 256 test draws | Read the historical findings in the study guide. The cross-model cells and pooled selector tables are withheld. |
 
