@@ -46,7 +46,7 @@ python diagnostics.py
 python -m unittest discover -s tests
 ```
 
-Run `python weather_summary.py` for the weather results and their denominators. No model download or GPU is required. The first command writes four CSV files and one SVG to `build/`. The second checks those files and 514 numerical references. A warning identifies rounded inputs.
+Run `python weather_summary.py` for the weather results and their denominators. No model download or GPU is required. The first command writes four CSV files and one SVG to `build/`. The second checks those files and 514 numerical references. A warning identifies rounded inputs. The [technical supplement](docs/evidence.md) connects each question to its methods, output keys and limits. [Try a worked comparison](docs/evidence.md#check-a-result-offline) using the two German baselines.
 
 The tests can also run before the first build. The diagnostics command adds a [control comparison](docs/controls.md), its CSV and two plots. Optional bootstrap and synthetic fixture tests need NumPy. The offline analysis was tested with CPython 3.12.10 on Windows 11 x64. Remove `build/` to start over.
 
