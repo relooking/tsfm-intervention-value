@@ -73,7 +73,7 @@ Each of **18,432 new roots** supplies both laws, two nested context lengths and 
 
 **In O, native beat all three edits.** The planned secondary comparison also favored C3 over G. The paired risk difference C3 − G was −0.000180 (marginal 95% interval −0.000246 to −0.000113), only 0.062% of native risk. This reverses the uncertain historical point estimate. In O, C3 won at 512 observations and G at 2,048. The average weights both lengths equally.
 
-[Fresh results and uncertainty](docs/fresh-results.md) · [Run the frozen model](docs/fresh.md) · [Compare historical controls](docs/controls.md)
+[Fresh results and exploratory context interaction](docs/fresh-results.md#how-does-recurrence-change-the-context-effect) · [Run the frozen model](docs/fresh.md) · [Compare historical controls](docs/controls.md)
 
 ## When the preferred action changes
 

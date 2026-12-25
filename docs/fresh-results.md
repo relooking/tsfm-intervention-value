@@ -52,6 +52,30 @@ The planned comparison was B in O, averaged equally across the nested lengths. T
 
 G lost to native at both lengths in O. Against C3 it lost at 512 and won at 2,048. Their average favors C3. This comparison does not establish a rule for choosing a context length.
 
+### How does recurrence change the context effect?
+
+**Longer context shifted the comparison toward G more under recurrence.** We chose this question after inspecting the four B estimates above. This exploratory analysis uses the same 18,432 roots and leaves the eight protected tests unchanged.
+
+For each root, B = C3 − G compares losses. S = N − G and C = N − C3 measure savings against native. Within each law, D is the change from 512 to 2,048 observations. J is the change in O minus the change in L. All entries use single-pinball units with no factorial divisor. The intervals are marginal paired 95% limits, without adjustment for choosing this question.
+
+| Quantity | Estimate | 10,000 draws | 100,000 draws |
+| --- | ---: | ---: | ---: |
+| B · D in L | +0.00158857 | [+0.00150889, +0.00166556] | [+0.00150981, +0.00166785] |
+| B · D in O | +0.00304461 | [+0.00294230, +0.00314701] | [+0.00294290, +0.00314697] |
+| B · J | +0.00145604 | [+0.00133812, +0.00157710] | [+0.00133571, +0.00157546] |
+| S · D in L | +0.00004018 | [−0.00021075, +0.00028744] | [−0.00020530, +0.00028403] |
+| S · D in O | −0.00003536 | [−0.00024060, +0.00017010] | [−0.00023853, +0.00016797] |
+| S · J | −0.00007553 | [−0.00038554, +0.00023679] | [−0.00038563, +0.00023565] |
+| C · D in L | −0.00154840 | [−0.00179267, −0.00130066] | [−0.00179063, −0.00130614] |
+| C · D in O | −0.00307997 | [−0.00327374, −0.00288863] | [−0.00327379, −0.00288683] |
+| C · J | −0.00153157 | [−0.00183621, −0.00122439] | [−0.00183799, −0.00122565] |
+
+C3 lost more ground against native in O than in L. Its signed contribution to J for B is −J_C = +0.00153157. The estimate for G, J_S = −0.00007553, offsets that slightly. Its interval spans zero, leaving both signs possible. These contributions add to J_B = +0.00145604 (root SD 0.00830295, SE 0.00006116). They describe a loss difference, without attributing causal shares. G still lost to native at both lengths in O.
+
+The O minus L gap in B narrowed from −0.00183869 to −0.00038265. Subtracting these gaps gives J_B. **Averaging** them gives the previously reported ΔB of −0.00111067. The within-law comparison I and the ratio ΔC/ΔS below address separate questions. The sign reversal in O comes from its two cells. J_B alone cannot establish a reversal, useful memory, extra predictive information or a mechanism.
+
+[Inspect all 23 estimates and the covariance matrices](threeway.json) · [Check the arithmetic or rerun on a sealed bank](fresh.md#paired-context-interaction-on-cpu)
+
 ## What carried over from the historical experiment?
 
 The historical O estimate for B was positive and uncertain. On the fresh histories its sign reversed. The fresh estimate lies within the earlier interval. The table compares separate estimates, with no pooling or test of the difference between samples.

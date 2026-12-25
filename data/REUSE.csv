@@ -10,3 +10,4 @@ data/probes.json,synthetic-summary,,CC-BY-4.0,Toto presentation and Chronos-2 pr
 data/history.json,synthetic-summary,,CC-BY-4.0,Original analysis of historical context and selection only. See provider notes
 reference/checks.csv,reference,,CC-BY-4.0,Independent check values for eligible synthetic and weather summaries. Retain DWD and NOAA credits
 reference/reported.csv,reference,,CC-BY-4.0,Selected historical diagnostics and weather results. Retain DWD and NOAA credits
+docs/threeway.json,synthetic-summary,,SEPARATE,Exploratory paired summary for review only. No new license grant. See DATA_LICENSE.md

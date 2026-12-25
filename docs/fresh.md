@@ -155,6 +155,27 @@ for draws, seed in bootstrap.STREAMS.values():
 PY
 ```
 
+### Paired context interaction on CPU
+
+For the post hoc law × context × arm comparison, start with the [reported aggregates](threeway.json). With standard Python alone the following check reconstructs the three changes from cell means and checks standard errors and the covariance identity.
+
+```sh
+python -m unittest discover -s tests -p test_threeway_summary.py
+```
+
+The file contains 23 signed estimates, root SDs (sample divisor n − 1), SEs and two sets of marginal 95% limits. In `stats`, `B.OL.512` is O minus L at 512, `B.DO` is long minus short in O and `B.J` is `B.DO` minus `B.DL`. See [the definitions and interpretation](fresh-results.md#how-does-recurrence-change-the-context-effect). Both matrices follow `cov_order`. Divide `cov_root` by 18,432 to get `cov_mean`. Exact linear dependencies make inversion inappropriate. The aggregates cannot regenerate the paired bootstrap intervals or verify individual histories.
+
+**With your own complete sealed bank**, use CPython 3.12.10 and NumPy 2.4.2. No model, accelerator or credentials are needed. From the generation checkout, retain its exact `experiments/chronos2_matched` source bytes and the original seal digest. If needed, copy [threeway.py](../threeway.py) alongside the unchanged [bootstrap.py](../bootstrap.py) in a clean copy of that checkout. In a POSIX shell set `seal` to the digest saved at sealing, choose a new output file outside the bank and run
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python threeway.py --bank runs/fresh/bank --digest "$seal" --out runs/threeway.json
+```
+
+[The bank reader](../experiments/chronos2_matched/bank.py) verifies the seal, ordered chunks and matched input. The script checks labels before reshaping all 294,912 float64 losses into root × law (L, O) × context (512, 2,048) × arm (N, W, C3, G). W stays in the coverage checks. It computes C3 − G directly and checks the difference of native savings within each root and resample. The original inference file stays unchanged.
+
+Each stream restarts PCG64, with seed 2026112709 for the main 10,000 draws and 2026113640 for the 100,000-draw Monte Carlo check. Each draw uses 18,432 independent uniform root indices with replacement, shared by every statistic. In batches of 32, `bootstrap.expand` counts int64 indices before normalization. It hashes one uniform row followed by the normalized little-endian float64 rows in C order. The uniform row contributes only to the hash. The code checks both digests, expands resampled means around the observed mean using the archived finite-sample factor and takes linear 0.025 and 0.975 quantiles. Compare `weights`, `stats`, `cov_root`, `cov_mean` and `length_averaged_B_gap` with the aggregate file. Your bank and input hashes identify your own run.
+
 ### Why the original seal check changed
 
 The first CPU seal failed before analysis. The writer sorted integer batch keys as 1, 4, 8, 16. Decoding the JSON turned them into strings, so sorting again put 16 before 4. The original qualification bytes had SHA-256 `eedeb329c53cc01c6abda2c01a8a078973b39870a73ca0e86b523b0bb383eab3`, exactly the value committed to the plan before generation. Restoring numeric key order reproduced those bytes.

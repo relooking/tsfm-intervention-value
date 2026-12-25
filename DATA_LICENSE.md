@@ -10,6 +10,8 @@ Use the [file inventory](data/REUSE.csv) for the version you obtained. Its paths
 
 A paired contrast is a difference of scores. Only a table explicitly listed for a study is included. Check the README for exact replay, reseeded checks and calculations that use aggregate summaries. The availability of a resampling method does not imply access to all historical inputs. No grant extends to the original model, individual predictions, per-arm losses, histories, activation tensors, labels, or private sample links.
 
+The [three-way summary](docs/threeway.json) contains aggregate statistics for review only. No license grant applies to this additional table.
+
 ## Weather analyses
 
 Reported quantities are evaluation summaries such as joint risk means, covariance estimates, score differences and sensitivity comparisons. The inventory covers original contributions to those summaries. The German source has its own CC BY 4.0 terms. NOAA and any identified third parties retain their original status. When reusing those results, retain relevant provenance and describe processing. No ownership claim is made over the source observations.

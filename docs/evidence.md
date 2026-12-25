@@ -9,15 +9,16 @@ Find each result by topic and output key. The table numbers refer to the current
 | Framework and response · §§3–5, Table 1, Appendix B | `reader`, `prefix`, `sensor` and reported controls in the study guide |
 | Historical matched intervention · 512 roots · §6, Table 13 | `oracle/gain`, `matched/test1` through `matched/test8` in studies.csv |
 | Four attention operations and historical controls · §§6.2–6.3, Table 2, Figure 2 | `matched.L.A` through `matched.O.I` and `matched.delta.B` in diagnostics-v1.csv |
-| Timing · §6.5, Tables 6 and 19 | `timing/16` and `timing/24` in studies.csv |
+| Timing · §6.5, Tables 6 and 20 | `timing/16` and `timing/24` in studies.csv |
 | Choice by history · §7, Tables 7–8, Appendix C | `rescore`, `planning` and `memory/lower` in studies.csv |
-| US alignment and later fits · §8.1, Tables 20–21 | `seasonal` and `later` in studies.csv and `us.diff` in diagnostics-v1.csv |
-| Station sensitivity and refits · §§8.2–8.7, Tables 9–12 and 22 | `original`, `21`, `19` and `refit` in german.csv. The original and retrospective comparisons have different interval multipliers. |
-| Hindsight menu · Appendix F.3, Table 23 | `de.21` and `de.19` in diagnostics-v1.csv, original fits only |
-| Checkpoint screen · §6.4 and Appendix G.1, Tables 5 and 24 | Reported only, reader-supplied comparison in diagnostics.selection |
+| US alignment and later fits · §8.1, Tables 21–22 | `seasonal` and `later` in studies.csv and `us.diff` in diagnostics-v1.csv |
+| Station sensitivity and refits · §§8.2–8.7, Tables 9–12 and 23 | `original`, `21`, `19` and `refit` in german.csv. The original and retrospective comparisons have different interval multipliers. |
+| Hindsight menu · Appendix F.3, Table 24 | `de.21` and `de.19` in diagnostics-v1.csv, original fits only |
+| Checkpoint screen · §6.4 and Appendix G.1, Tables 5 and 25 | Reported only, reader-supplied comparison in diagnostics.selection |
 | Paired risks · §§6.2–6.3, Table 3 | [Historical 512 roots](controls.md) from matched.json and [fresh 18,432 roots](fresh-results.md) in `secondary` under `L.N`, `L.W`, `L.C3`, `L.G` and their O counterparts |
 | Context length and targeting · Table 4 | `L.512.B`, `L.2048.B`, `O.512.B`, `O.2048.B` and `delta.B` for the paired change across laws after averaging lengths |
 | Fresh execution and precision · Appendices A.2–A.3, Tables 14–15 | [Full commands and seal check](fresh.md), `tests.P1` through `tests.P8` and [direct paired uncertainty](fresh-results.md) under `fresh18432.rq024` |
+| Exploratory law × context × arm comparison · §6.3, Appendix A.4, Tables 4 and 16 | [Aggregate estimates and covariance](threeway.json) from [threeway.py](../threeway.py). See `stats` keys `B.J`, `S.J`, `C.J`, the respective `DL` and `DO` changes and `B.OL.512` and `B.OL.2048` for the two law gaps. [CPU procedure and limits](fresh.md#paired-context-interaction-on-cpu). |
 
 For the fresh run, open `runs/fresh/bank/inference.json`. Its `scope` is `fresh18432.rq024`. Each stream (`10000` primary and `100000` sensitivity) has three groups of claims. The `tests` entries P1–P8 contain the protected family, `ratio` gives ΔC/ΔS, and `secondary` contains absolute risks, savings and paired changes. Keys such as `O.B`, `O.512.B` and `delta.B` refer to the length average, short context and O minus L change respectively. In these keys `C3` denotes a risk and `C` denotes the saving against N. The fresh W risk is `O.W` or `L.W`. For the historical risk, subtract `key_saving` from N in `data/matched.json`. In either study A is N − W, B is C3 − G and I is B − A. The historical `order` key reverses the sign of I. Additional descriptive changes in W, C3 and G risks and the direct W − G comparisons come from the optional CPU calculation in the execution guide. They are separate from the frozen inference file.
 
