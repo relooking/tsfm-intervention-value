@@ -1,6 +1,7 @@
-"""Offline checks for the paper map, supplement and two shared illustrations."""
+"""Offline checks for the paper map, unified paper and shared illustrations."""
 import csv
 import json
+import math
 import re
 import subprocess
 import sys
@@ -67,16 +68,42 @@ class CompanionTests(unittest.TestCase):
         self.assertGreater(data["ideal_second"][0], 0)
 
     def test_article_separation(self):
-        pdf = DOCS / "technical-supplement.pdf"
-        self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
-        self.assertTrue((pdf.with_suffix("") / "main.tex").is_file())
-        self.assertFalse((DOCS / "manuscript.pdf").exists())
-        self.assertFalse((ROOT / "arxiv-source.zip").exists())
-        self.assertFalse((DOCS / "technical-supplement-source.zip").exists())
+        # Generated renderings under build/ are local outputs.
+        for file in ROOT.rglob("*"):
+            if file.relative_to(ROOT).parts[0] in (".git", "build", ".venv"):
+                continue
+            if file.suffix.lower() in (".pdf", ".zip", ".tex"):
+                self.assertEqual(file, DOCS / "figures/selector-intervals.tex")
+        for file in [ROOT / "README.md", *DOCS.rglob("*.md")]:
+            self.assertNotRegex(file.read_text(encoding="utf-8"), r"(?i)supplement|\bS[1-9](?:\.\d|–S\d)")
+
+    def test_appendix_evidence(self):
+        guide = (DOCS / "paper-map.md").read_text(encoding="utf-8")
+        for title, destination in (("Appendix A", "fresh-results.md"), ("Appendix B", "studies.md"),
+                                   ("Appendix C", "redraw.md"), ("Appendix D", "evidence.md"),
+                                   ("Appendix E", "decision-detail.md"), ("Appendix F", "decision-tables.md")):
+            self.assertIn(title, guide)
+            self.assertIn("](" + destination, guide)
+        self.assertIn("](figures/selector-intervals.tex)", guide)
+
+    def test_selector_figure(self):
+        from experiments.history_choice.limits import METHODS, WINDOWS, infer
+        benchmark = infer(self.data)["benchmark"]
+        picture = (DOCS / "figures/selector-intervals.tex").read_text(encoding="utf-8")
+        plotted = [float(v) for v in re.findall(r"-?\d+\.\d+", " ".join(re.findall(r"\$([^$]+)\$", picture)))]
+        expected = []
+        for window in WINDOWS:
+            for method in METHODS[1:]:
+                pair = benchmark[window]["paired"][method]
+                lo, hi = pair["limit"]
+                expected.extend([round(pair["mean"] * 1e6, 1),
+                                 math.floor(lo * 1e7) / 10, math.ceil(hi * 1e7) / 10,
+                                 round(pair["raw"] * 1e6, 1)])
+        self.assertEqual(plotted, expected)
 
     def test_navigation(self):
         page = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertEqual(page.splitlines()[5], "[Technical supplement (PDF)](docs/technical-supplement.pdf) "
+        self.assertEqual(page.splitlines()[5], "[Experimental evidence](docs/paper-map.md) "
                          "· [Reproduce results](#run-offline) · [Citation](#citation)")
         for heading in ("Run offline", "Citation"):
             self.assertIn("\n## " + heading + "\n", page)

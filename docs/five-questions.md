@@ -37,7 +37,7 @@ python -m pip install -r docs/figures/requirements.txt
 python docs/figures/draw.py
 ```
 
-The optional renderer writes fourteen layouts as PDF, SVG and PNG under `build/figures/`. Compare the PNGs with [the displayed files](figures/). The PDF and SVG versions retain vector paths. Font rendering can vary across environments. The renderer uses the included [IBM Plex Sans](figures/fonts/OFL.txt) regular and bold files. The [Inter notice](figures/Inter-OFL.txt) accompanies earlier artwork.
+The optional renderer writes fourteen layouts for seven diagrams as PDF, SVG and PNG under `build/figures/`. Compare the PNGs with [the displayed files](figures/). The PDF and SVG versions retain vector paths. Font rendering can vary across environments. The renderer uses the included [IBM Plex Sans](figures/fonts/OFL.txt) regular and bold files. The [Inter notice](figures/Inter-OFL.txt) accompanies earlier artwork.
 
 | Paper display | Data and interpretation |
 | --- | --- |
@@ -48,5 +48,8 @@ The optional renderer writes fourteen layouts as PDF, SVG and PNG under `build/f
 | Table 3 · [Earlier history](studies.md#history-future-and-decision-memory) | [Joint task summaries](../data/history.json) give N, G and C3 risks in that order. Compute each difference before rounding. The redraw study is separate. |
 | Figure 3 · [Decision memory](decision-results.md) | [Grouped scores](../experiments/history_choice/moments.json) give paired increments for the primary rule in millionths. Filled circles are estimates and triangles are simultaneous lower limits. Dashed prespecified intervals and solid post hoc intervals compare capture of the same full-history opportunity. [Numerical details](decision-tables.md). |
 | Figure 4 · [German stations](evidence.md#german-analyses) | [Joint risks and covariances](../data/germany.json) give all 20 points and their five-design-SE limits. Check `{21,19}/S/{raw,ols,olsMean,pin,pinMean}/{G,C}` in `build/german.csv`. C denotes C3 here. |
+| Figure 5 · [Alternative selectors](figures/selector-intervals.tex) | [Paired comparisons in text](decision-tables.md#learning-to-choose) give all 15 estimates, intervals and raw differences. A positive gap favors paired ridge. All 15 intervals cross zero. |
+
+Figure 5 is a separate editable LaTeX picture in Appendix F. It uses the document font and the xcolor names `ink` (RGB 19, 45, 68) and `green` (0, 93, 96). The renderer above covers the seven diagrams. To check the interval plot, use the [offline JSON command](decision-reproduction.md#1-check-the-summaries-offline). Under `benchmark`, select a window, then `paired` and a method. Multiply `mean`, both endpoints of `limit` and `raw` by one million. Round the estimates to the nearest tenth and the limits outward. The horizontal position in points is 204 plus half the gain in millionths.
 
 Matched and weather plots multiply absolute savings by 1,000. The map uses percentages for the intervention and adjustment comparisons. A positive saving means lower loss. The synthetic and weather studies use different scoring units. [Study designs and scales](studies.md) · [Source credits](../THIRD_PARTY.md)

@@ -4,7 +4,7 @@
 
 ## Where to find each result
 
-The [Technical Supplement](technical-supplement.pdf) collects detailed results and uncertainty calculations. Use the [question index](paper-map.md) to find its tables, the [editable source and build guide](build-supplement.md) to rebuild it, and the [menu, twin and fold tables](decision-detail.md) to check action frequencies and units.
+Use the [five questions](paper-map.md) to locate each analysis in the paper and its appendices. The [menu, twin and fold tables](decision-detail.md) show how root weights enter action frequencies. The [figure guide](five-questions.md#rebuild-the-figures) connects the plots to their inputs.
 
 The [historical redraw table](redraw.md) reproduces the decision bounds from grouped observations. Use the [three-window results](decision-results.md) to compare fitted rules, fixed actions and a full-information oracle in a separate sample. The [offline calculation](decision-reproduction.md) uses grouped paired scores.
 

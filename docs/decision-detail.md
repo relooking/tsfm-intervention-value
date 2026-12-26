@@ -1,8 +1,8 @@
 # Paired ridge by menu, assignment and evaluation fold
 
-[Technical supplement](technical-supplement.pdf) · [Methods](decision-methods.md) · [Main tables](decision-tables.md) · [Rebuild](decision-reproduction.md)
+[Evidence by question](paper-map.md#choice) · [Methods](decision-methods.md) · [Main tables](decision-tables.md) · [Rebuild](decision-reproduction.md)
 
-These tables complement Sections S6–S9. Savings, changes and limits here are in **millionths** of expected single-pinball loss. Multiply the thousandths in the main tables by 1,000 to compare. Risks here are in original units. Raw summaries are descriptive. The bounded criterion clips each saving against N at ±0.010 before averaging.
+These tables complement Appendices E and F. Savings, changes and limits here are in **millionths** of expected single-pinball loss. Multiply the thousandths in the main tables by 1,000 to compare. Risks here are in original units. Raw summaries are descriptive. The bounded criterion clips each saving against N at ±0.010 before averaging.
 
 ## Menu and history
 
@@ -63,7 +63,7 @@ A switch means the raw saving versus N changed sign strictly. SE is the marginal
 
 ## Gains over fixed actions
 
-Bounded and raw savings compare the primary rule with the indicated constant. Average the two held-out fold limits before rounding. The minimum across constants supplies the simultaneous lower limit against the best constant. Individual rows do not have joint coverage. These displays round to nearest. The supplement rounds limits outward.
+Bounded and raw savings compare the primary rule with the indicated constant. Average the two held-out fold limits before rounding. The minimum across constants supplies the simultaneous lower limit against the best constant. Individual rows do not have joint coverage. These displays round to nearest. Appendix E rounds limits outward.
 
 | Rows | Fixed | Raw | Bounded | Lower 1 | Lower 2 | Average lower |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

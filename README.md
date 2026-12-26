@@ -3,7 +3,7 @@
 **Lilian Xu and Bertrand Hassani**<br>
 Quant AI Lab, Paris, France · Provisional manuscript
 
-[Technical supplement (PDF)](docs/technical-supplement.pdf) · [Reproduce results](#run-offline) · [Citation](#citation)
+[Experimental evidence](docs/paper-map.md) · [Reproduce results](#run-offline) · [Citation](#citation)
 
 **If a forecaster benefits from observing another time series, should it give that series more weight?**
 
@@ -16,7 +16,7 @@ Scaling the whole attention output reproduced **91.72%** of the difference in ab
   <img src="docs/figures/five-questions.png" width="100%" alt="A redundant view and the context of a shared signal can change forecasts. The matched test finds opposite effects of amplification. The lower panels ask whether a chooser can exploit history and whether adjustment changes the ranking.">
 </picture>
 
-[Text description](docs/five-questions.md) · [Enlarge map](docs/figures/five-questions.svg) · [Mobile map](docs/figures/five-questions-mobile.svg) · [Guide to the paper, supplement and evidence](docs/paper-map.md)
+[Text description](docs/five-questions.md) · [Enlarge map](docs/figures/five-questions.svg) · [Mobile map](docs/figures/five-questions-mobile.svg)
 
 The traces are schematic. Arrows connect questions across separate studies. Percentage savings use each comparison’s own reference loss. [Matched risks and direct paired intervals](docs/fresh-results.md)
 
@@ -92,9 +92,7 @@ For inference, each saving against N is clipped at ±0.010. N led the fixed choi
 | [Four-action study](docs/decision-reproduction.md) | Rebuild paired limits from grouped scores. Rescoring needs separate records. A new model run generates 221,184 forecasts from new synthetic inputs. |
 | [Reported results](reference/reported.csv) | Some historical findings, including the cross-model screen, remain available only as summaries. Individual forecasts and station observations are excluded. |
 
-[Study designs and mathematics](docs/studies.md) · [Checks on input records](docs/records.md) · [Historical claim index](claims.csv) · [Rebuild the seven figures](docs/five-questions.md#rebuild-the-figures)
-
-[Editable supplement](docs/technical-supplement/main.tex) · [Offline PDF build](docs/build-supplement.md) · [Reproduce the decision study](docs/decision-reproduction.md)
+[Study designs and mathematics](docs/studies.md) · [Checks on input records](docs/records.md) · [Historical claim index](claims.csv) · [Figure sources and data](docs/five-questions.md#rebuild-the-figures)
 
 ## Citation
 

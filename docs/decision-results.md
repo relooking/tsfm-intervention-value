@@ -1,6 +1,6 @@
 # How much is a longer history worth when choosing a forecast?
 
-[Overview](../README.md) · [Paired tables](decision-tables.md) · [Menus, twins and folds](decision-detail.md) · [Supplement S5–S9](technical-supplement.pdf) · [Mathematics](decision-methods.md) · [Run the calculations](decision-reproduction.md)
+[Overview](../README.md) · [Paired tables](decision-tables.md) · [Menus, twins and folds](decision-detail.md) · [Appendices E and F](paper-map.md#choice) · [Mathematics](decision-methods.md) · [Run the calculations](decision-reproduction.md)
 
 **A longer history helped paired ridge choose among forecasts. Even the strongest alternative captured less than a tenth of the estimated opportunity.** At 1,024 rows the primary rule saved 0.00011503 in raw expected loss, about 0.04% of the native forecast’s loss. Giving the rule a further 1,024 rows yielded no clear additional benefit.
 
