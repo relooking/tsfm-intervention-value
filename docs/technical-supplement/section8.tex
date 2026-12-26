@@ -1,0 +1,47 @@
+\section{How does the proposed rule compare with other selectors?}\label{challengers}
+Direct ridge and histogram boosting see the same predictors as paired ridge at each window (66, 67, 139). Boosting+, extremely randomized trees and a policy tree also receive summaries of each visible 512-row block, giving 86, 107 and 219 predictors. The extra summaries include means, dispersions, serial products at lags 1, 8 and 16 and contemporaneous and lagged cross-products. The policy tree optimizes the payoff of a single action in each leaf. The other four methods predict action values relative to N.
+
+\ifdefined\pdfliteral\pdfliteral direct {/Figure << /Alt (Paired ridge minus each of five alternative rules, at three windows. Rows give estimates, simultaneous intervals and raw differences in millionths. Positive favors paired ridge. Numerical entries accompany the marks.) >> BDC}\fi%
+\input{selector-intervals}%
+\ifdefined\pdfliteral\pdfliteral direct {EMC}\fi
+\refstepcounter{figure}\label{methods}\captext{\textbf{Figure~\thefigure.}\enspace \textbf{Paired ridge minus each alternative.} Clipped gain in millionths of pinball loss. Squares give estimates and horizontal lines give simultaneous intervals with a common zero. Positive favors paired ridge. Numerical intervals round outwards. The last column gives the raw difference for the same decisions.}
+
+The five alternatives receive one training example per root at 512, two equally weighted examples at 1,024 and all three members with their original weights at 2,048. Responses are divided by $b$ and total weight is one per root. Boosting uses 80 stages with up to 15 leaves, randomized trees use 96 trees of depth at most 14 and the policy tree searches weighted octiles to depth four. All fits use the same split without tuning. For each alternative we take both signs of the paired difference from paired ridge and divide by $2b$ before inversion. The lower limits for history changes use the same scale. The best alternative has the smallest gap, so we take minima of lower and upper endpoints separately.
+
+Enriching boosting features gives $1.5\ [-93.7, 96.8]$, $4.8\ [-185.7, 195.4]$, $5.8\ [-188.0, 199.6]$ millionths in order. Subtract opposite endpoints to obtain these intervals.
+\newpage
+\subsection{Do larger windows help across methods?}\label{profiles}
+Let $p_{kt}$ be the weighted root payoff of procedure $k$ at window $t$. The score for $s\to t$ is $p_{kt}-p_{ks}$. It also equals the reduction in regret because the full-information benchmark stays fixed. All procedures reuse the same forecasts. The rows are dependent. This secondary check asks separately whether both steps help for every method and whether the endpoint change helps for every method.
+
+\tabstart\setlength{\tabcolsep}{2pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Rule & $512\to1{,}024$ & $1{,}024\to2{,}048$ & $512\to2{,}048$\\\midrule
+Paired ridge & $146.1\,/\, 57.3\,/\, 117.4$ & $-7.5\,/\, -62.0\,/\, -10.0$ & $138.6\,/\, 51.3\,/\, 107.5$\\
+Direct ridge & $91.2\,/\, -26.0\,/\, 43.4$ & $-5.7\,/\, -76.7\,/\, -3.5$ & $85.4\,/\, -30.3\,/\, 40.0$\\
+Boosting & $229.4\,/\, 115.3\,/\, 210.7$ & $-7.5\,/\, -75.6\,/\, -10.5$ & $221.9\,/\, 107.6\,/\, 200.1$\\
+Boosting+ & $232.7\,/\, 117.9\,/\, 219.5$ & $-6.5\,/\, -75.7\,/\, -10.5$ & $226.2\,/\, 110.7\,/\, 209.0$\\
+Random trees & $158.2\,/\, 31.9\,/\, 114.7$ & $-11.8\,/\, -75.2\,/\, -12.4$ & $146.4\,/\, 20.1\,/\, 102.3$\\
+Policy tree & $79.4\,/\, -27.9\,/\, 36.3$ & $8.0\,/\, -66.9\,/\, 1.4$ & $87.3\,/\, -24.8\,/\, 37.7$\\
+\bottomrule\end{tabular*}\tabend
+\tbl{steps}{\textbf{Within-rule improvements.} Each cell gives clipped gain / simultaneous lower limit / raw gain in millionths. Positive favors the longer window. Paired ridge retains its primary tests. The other 15 changes use the separate secondary allocation within the same family.}
+The equal-weight descriptive averages are $156.2, -5.2, 151.0$ clipped and $123.7, -7.6, 116.1$ raw. The smallest of the twelve adjacent lower limits is $-76.7$. Direct ridge has the weakest second step. Neither claim is established across all six methods. Only the policy tree has a positive second-step estimate, also unresolved.
+\tabstart\setlength{\tabcolsep}{2pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule Rows & Rule & Risk & Gain & Lower & Raw & Agree & Share\\\midrule
+$512$ & Direct ridge & $0.286996$ & $-3.0$ & $-28.6$ & $-2.4$ & $100.0$ & $-0.1$\\
+ & Boosting & $0.286989$ & $3.5$ & $-29.3$ & $5.0$ & $98.5$ & $0.1$\\
+ & Boosting+ & $0.286987$ & $5.0$ & $-27.7$ & $6.7$ & $98.5$ & $0.2$\\
+ & Random trees & $0.286994$ & $0.0$ & $-18.5$ & $0.0$ & $99.6$ & $0.0$\\
+ & Policy tree & $0.286994$ & $0.0$ & $-18.5$ & $0.0$ & $99.6$ & $0.0$\\
+$1,024$ & Direct ridge & $0.286953$ & $88.2$ & $-22.2$ & $41.0$ & $85.1$ & $3.2$\\
+ & Boosting & $0.286778$ & $232.9$ & $125.2$ & $215.6$ & $83.5$ & $8.4$\\
+ & Boosting+ & $0.286767$ & $237.7$ & $129.4$ & $226.2$ & $82.8$ & $8.6$\\
+ & Random trees & $0.286879$ & $158.2$ & $40.4$ & $114.7$ & $84.8$ & $5.7$\\
+ & Policy tree & $0.286957$ & $79.4$ & $-20.7$ & $36.3$ & $77.3$ & $2.9$\\
+$2,048$ & Direct ridge & $0.286956$ & $82.5$ & $-26.8$ & $37.5$ & $83.1$ & $3.0$\\
+ & Boosting & $0.286789$ & $225.4$ & $117.6$ & $205.1$ & $81.5$ & $8.1$\\
+ & Boosting+ & $0.286778$ & $231.2$ & $122.5$ & $215.7$ & $81.2$ & $8.3$\\
+ & Random trees & $0.286891$ & $146.4$ & $28.7$ & $102.3$ & $82.2$ & $5.3$\\
+ & Policy tree & $0.286956$ & $87.3$ & $-17.9$ & $37.7$ & $76.6$ & $3.1$\\
+\bottomrule\end{tabular*}\tabend
+\tbl{other}{\textbf{Alternatives against the best constant.} Risk in original units. Gain, lower limit and raw gap in millionths. Agree is percentage action agreement with paired ridge. Share is descriptive percentage of the common clipped oracle opportunity. Only a strictly positive lower limit establishes superiority to the best constant.}
+
+\newpage

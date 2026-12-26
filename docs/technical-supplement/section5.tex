@@ -1,0 +1,42 @@
+\section{How histories enter the choice rule}\label{decisionproof}
+\subsection{Which observations can guide the action?}
+Each independent root contains three histories. All end in the same 512 displayed rows $R$. The eight target and sixteen companion values used in the future mean come from L. The rest of $R$ follows O conditional on those values. Thus this experiment differs from the matched comparison even when an older segment comes from O. We use $p=0.6$, conditional variance $0.68$, eight leads and nine deciles throughout. Each score is the average expected single pinball loss under that future distribution. We sort the deciles within lead after inverse transformation. One choice covers all 72 terms.
+
+Assign a hidden older law $s$ with equal counts. Extend $R$ under $s$ by 512 earlier rows to make $F$. Extend $F$ twice independently under $s$ by another 1,024 to form $H_1,H_2$. For $H_3$ repeat both extensions independently under the other law starting from $R$. Every extension uses the entire displayed conditioning block (the article's conditional sampling argument). Only the first two are conditional twins. Given $R$ and either assignment, the weights $(1/4,1/4,1/2)$ recover the equal mixture. A statistic using just the twins recovers this population on averaging the two assignments. The folds have equal counts of each law. Each fold contains 9,216 roots, independent conditional on allocation. Each forecast must be a deterministic function of its history alone. Batch checks on artificial cases cannot prove isolation on every possible history.
+
+\lead{Predicting the return from an edit.}
+For each member write $z$ for native-relative savings clipped separately at $\pm b$, $b=0.010$, with $z_N=0$. The 66 predictors from $R$ are the last 16 rows of all three series and their means and population standard deviations over the last 32, 128 and 512 rows. In the older half of $F$, choose $q\in\{0,1\}$ by the smaller sum of squared residuals
+\begin{equation}
+ \sum_{j=16}^{511}(Y_j-rY_{j-8}-0.4X_{j-8}-0.4Z_{j-16})^2,
+ \quad r\in\{0,0.6\},
+\end{equation}
+using class 0 at equality. This diagnostic uses knowledge of the simulation. Class 0 selects $r=0$, class 1 selects $0.6$. The rule sees no law labels. For each class fit slopes on recent predictors standardized over training roots, with intercept, to $(z_1+z_2)/2$ and $z_3$ as two examples per training root, grouped by their inferred classes. Here subscripts denote members. An empty class uses the pooled mean. Ridge minimizes mean squared error plus $0.01$ times squared slope norm.
+
+\lead{Learning what the prefix changes.}
+Within each class standardize 72 features of the first 1,024 rows using both training twins. For each series in eight successive blocks of 128, use the mean, standard deviation and mean product of centered values eight steps apart. Regress $z_1-z_2$ on the difference of these features by the same ridge criterion without intercept. Add the fitted slopes applied to the individual standardized prefix to the relevant class prediction. The third history contributes to the baseline fit only. An empty class adds zero. All scales have floor $10^{-8}$ and all transforms use only the opposite fold. Ties favor the first available action in order N, G, C3, W.
+
+\newpage
+\subsection{Incremental and fixed benchmarks}
+Let $g_a$ average action $a$'s clipped savings relative to N within a root, and $O$ average the within-history maxima, using weights $1/4,1/4,1/2$. Clipping is applied at $\pm0.010$ to each saving. Compare the payoff $P_t$ of paired ridge at visibility $t$ with $\max_a\E g_a$ and divide this gain by $\Omega=\E O-\max_a\E g_a$ for the four-action menu. This uses the same denominator at all windows. The ideal rule with partial information maximizes conditional expected saving among the available actions.
+
+\tabstart\setlength{\tabcolsep}{4pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Visible rows & Ideal interval & Fitted & Lower & Raw\\\midrule
+$512\to1{,}024$ & $[0.0, 2436.9]$ & $146.1$ & $57.3$ & $117.4$\\
+$1{,}024\to2{,}048$ & $[429.5, 2778.0]$ & $-7.5$ & $-62.0$ & $-10.0$\\
+$512\to2{,}048$ & $[1130.6, 2917.5]$ & $138.6$ & $51.3$ & $107.5$\\
+\bottomrule\end{tabular*}\tabend
+\tbl{increments}{\textbf{Value of earlier observations with four actions.} Millionths of expected pinball loss saved. The ideal rule knows the distribution given the visible rows. Fitted gains come from changing the rule on the same histories. Limits are simultaneous at 95\% across the new study. Raw differences are descriptive.}
+\tabstart\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule Rows & Raw risk & Gain & Lower & Raw gap & Share (\%) & Interval (\%)\\\midrule
+$512$ & $0.286996$ & $-3.0$ & $-22.2$ & $-2.4$ & $-0.1$ & $[-18.0, 15.5]$\\
+$1,024$ & $0.286879$ & $143.2$ & $57.2$ & $115.0$ & $5.2$ & $[-12.2, 20.2]$\\
+$2,048$ & $0.286889$ & $135.7$ & $51.0$ & $105.1$ & $4.9$ & $[-12.5, 20.0]$\\
+\bottomrule\end{tabular*}\tabend
+\tbl{fixed}{\textbf{Adaptation against the best constant.} Four actions. Risk in original units. Gain and simultaneous lower limit on the clipped scale, and raw savings against the empirical raw leader, in millionths. The last columns give the percentage of full-history opportunity captured and its prespecified interval. Negative gaps favor the constant.}
+
+For N and one edit, $K$ on the twins is half the smaller absolute clipped saving on a strict sign change and zero otherwise. The 512-row rule averages class predictions, the 1,024-row rule uses the inferred class, and the 2,048-row rule also uses the prefix correction. The future coefficient $p$ multiplies the target eight steps earlier.
+
+The article derives a post hoc refinement of the last column using the paired lower limit and the sign of that limit. The prespecified calculation remains informative about what can be learned from separate bounds on opportunity and regret. The upper endpoint is unchanged. The article reports both sets of limits to two decimal places. Differences here reflect rounding outwards at the displayed precision.
+
+Clipped regrets against the full oracle are $2778.2$, $2632.1$ and $2639.6$ millionths. At fixed visibility this regret combines unavailable information with imperfect use of the information the chooser has. The latter is the only term left at full visibility.
+\newpage

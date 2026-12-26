@@ -1,0 +1,104 @@
+\section{Weather observations and additional controls}\label{us}
+NOAA USCRN Hourly02 \cite{noaa,diamond,bell} fields 35, 21 and 14 supply soil and surface temperature and solar radiation. Exclude target readings at or below $-99$, sentinel companions and nonzero companion flags. Require observed endpoints, at most 2\% missing per channel, gaps at most three hours interpolated internally with available endpoints, and all eight labels. Use 00, 08 and 16 UTC and a retrospective scale from the year ending 16 October 2026 at 00 UTC, also used in later fitting.
+
+Of 114 stations, 90 met 80\% coverage and a 30-day maximum gap. Require shifted histories and at least 32 eligible origins per season starting December, March, June and September after excluding preliminary cases. Sample 12 without replacement in each of 332 strata from 65,753 cases at 83 stations (19 December 2025 at 08 to 15 October 2026 at 16 UTC). The paired three-SE margin $R_G-1.01R_N$ is 0.000084 $[-0.000134,0.000301]$. Post hoc G saving is $-0.00018417$ aligned and $-0.00088709$ shifted. The difference is 0.00070292 [0.000524, 0.000882] (SE 0.00005973 from joint covariance). Timely inputs reduce the cost. Restoring timing costs 5.777\% against N and also raises C3 risk from 0.010389 to 0.010755. Shifted C3 is unavailable.
+
+For reference, the seasonal aligned risks for N, G, C3 and restored G were 0.01004942, 0.01023359, 0.01038923 and 0.01062998. Target-only risk was 0.01096597. The 28-day shift gave 0.01097278 for N and 0.01185987 for G. The post hoc difference uses coefficients $(1,-1,-1,1)$ on aligned N, G and shifted N, G. It cannot establish a gain from amplification on aligned inputs.
+
+\lead{Later US fits.}\label{usadjust}
+On 159 grid times starting 16 October 2026 a deterministic hash samples ten percent. Some past outcomes recur as inputs. Of 1,274 previously examined origins at 85 sites we fit on 647 through 10 November at 08 UTC, purge seven for labels to mature and weight the 620 origins from 11 November to 7 December equally. The original held-out study left all nine Holm tests unresolved. Its limits do not apply to these exploratory estimates.
+
+In millionths of scaled twice pinball, issued N loss is 8171.2. G and C3 cost 635.4 and 777.0 more. With the mean, LS and smooth fits save 324.4 and 352.8 for G and 281.0 and 312.3 for C3 against equally adjusted N. Without it C3 costs 97.9 and 25.5. Keeping the original offsets and G center retains 295.3 and 326.8 of saving, the opposite only 19.2 and 18.5. An earlier affine imitation of G's median retains 3.5 and 11.5. These substitutions need not add.
+
+In the same millionths, the weather design adds $(\mathrm{surface}_T-x)/s$ and $\mathrm{solar}_T/1000$ to $(1,u,v)$. Holding its widths fixed, we add $(\sum_{\ell=1}^8m_\ell-8m_h)/(7s)$ for each forecast at lead $h$. Against N with the same path feature, G saves 342.8 and 403.6 millionths, and C3 saves 283.9 and 321.8. Replacing the original path feature by $(m_G-m_N)/s$ saves 347.6 and 408.9 against that path control. The latter requires two calls. These contrasts compare complete fits. They do not measure the incremental gain from adding a path feature.
+
+Before the path extension, adding weather terms reduces $H_G$ from 357.8 and 319.3 to 198.7 and 166.7 millionths. On a common shifted subset (635 fit and 591 evaluation origins), the fits on shifted inputs give positive $H_G$ of 230.6 and 214.8, yet G increases loss by 457.4 and 420.3. This experiment shifts these companions by 8,736 hours (364 days). The 28-day lag applies only to the seasonal panel.
+
+\newpage
+
+\subsection{German sampling and uncertainty}\label{sampling}
+
+DWD soil observations \cite{dwd1,dwd2} at 10 and 5 cm accompany six consecutive ten-minute solar energies ending on the hour. Multiply their sum in J/cm$^2$ by $10{,}000/3{,}600$ for W/m$^2$. Require valid values (exclude $-999$), soil quality 1 or 3, solar quality 3, measured soil endpoints, at most ten missing soil hours per series in gaps up to three, complete solar histories and all labels. No selected history needed interpolation. Recent files are provisional and device records cannot exclude every change.
+
+We fixed the protocol for this retrospective study on 20 December 2026, before sampling, without public registration. We completed the original forecasts, adjustments and fits omitting individual months before extracting the evaluation labels for scoring.
+
+Of 170 linked identifiers, 134 miss the monthly minimum of 24 eligible cases and 15 more fail device continuity. The issue grid was 00, 08 and 16 UTC. Of 15,372 grid times, 42 fail boundary checks, 1,728 lack complete solar history and six lack labels. Hash ranking approximates simple random sampling without replacement within phase, site and month. We fit on eight cases per stratum. The last possible fitting label is 30 June at 16 UTC and the earliest evaluation input is 10 July at 17 UTC. We include all eligible cases at sites with ranges below $1\,^\circ$C and up to 36 per stratum elsewhere. Monthly counts are 793, 851, 870 and 839. The last possible label is 30 November at 16 UTC.
+
+\lead{Fitting.}\label{weights}
+We minimize pinball loss over a nonnegative width multiplier by bisection on the loss subgradient. Smooth fitting uses a QR basis, LS start and BFGS. The shared rule adds $(b_0+b_2t_h)(\bar y-m)+(b_1+b_3t_h)(q-m)$ to each quantile for $t_h=(h-1)/31$, followed by sorting. The joint rule fits $m+s(b_0+b_1u+b_2v+b_3w_\tau)$ per lead. Both use smooth fitting and a $10^{-6}$ quadratic penalty toward zero or identity respectively.
+
+\lead{Finite-panel inference.}
+For $J$ equally weighted strata of $M_j$ eligible and $n_j$ sampled origins with within-stratum sample covariance $\widehat\Sigma_j$, the estimated covariance of the vector mean is
+\begin{equation}
+ J^{-2}\sum_{j=1}^J(1-n_j/M_j)\widehat\Sigma_j/n_j .
+\end{equation}
+
+Censuses contribute zero. This conditions on fits, scales and finite frame without assuming independent station weather. For ratios $X/Y$ with positive denominator separated from zero, invert $(X-rY)^2\le z^2(\widehat V_{XX}-2r\widehat V_{XY}+r^2\widehat V_{YY})$. Use $z=3$ for four primary contrasts and 4 for 111 others (approximate Gaussian union bound 0.03566 including absolute and relative limits). The 2\% references are issued N for $H_e$ and issued harm, no-mean intervention for $B_e$, equally adjusted N for final saving and matched C3 for direct advantage.
+
+The retrospective five-SE design allows 80,000 two-sided intervals (Gaussian bound below 0.046), initially 30,030 and fewer than 30 further post hoc comparisons. Withhold direction for zero noncensus variance or a stratum exceeding half the variance (primary maximum 16.45\%). For fixed linear means, $19R_{-i,-j}=20R_{-i}+20R_{-j}-21R$ by cancellation. The eight deleted strata are censuses, so $V_{19}=(21/19)^2V_{21}$ for unchanged fits and scores. Other weights, scores and refits require new paired covariance.
+
+\lead{Concentration.}
+The two stations supply $b_X=X_{21}-(19/21)X_{19}$ of each fixed linear contrast. Their shares are 104.1\% [70.0, 203.0] of issued cost (other sites offset harm), 20.65\% of LS $H_G$ and 46.45\% [42.2, 51.6] of smooth $H_G$. Reweighting the remainder decreases smooth $H_G$ by 40.81\%. \newpage
+\subsection{Alternative scales and benchmarks}\label{baselines}
+Only scoring changes below. The floor replaces $s_i$ by $\max(s_i,1\,^\circ{\rm C})$. Equal weights on selected cases overrepresent census sites. For equal weight on eligible cases weight each station-month by population size.
+
+\tabstart
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Sites & Evaluation & Issued G & LS with mean & Smooth with mean & Smooth C3\\\midrule
+21 & Winter scale & $-0.005790$ & $+0.013147$ & $+0.008754$ & $+0.007015$\\
+21 & Unscaled & $-0.003293$ & $+0.032720$ & $+0.021247$ & $+0.016495$\\
+21 & One-degree floor & $-0.001869$ & $+0.008659$ & $+0.005838$ & $+0.004508$\\
+21 & Selected origins & $-0.009596$ & $+0.021241$ & $+0.014811$ & $+0.011892$\\
+21 & Eligible origins & $-0.004224$ & $+0.014911$ & $+0.010560$ & $+0.008296$\\
+19 & Winter scale & $+0.000262$ & $+0.008115$ & $+0.005705$ & $+0.004298$\\
+19 & Unscaled & $-0.001311$ & $+0.034710$ & $+0.022737$ & $+0.017547$\\
+19 & Selected origins & $+0.000360$ & $+0.008184$ & $+0.005798$ & $+0.004364$\\
+19 & Eligible origins & $+0.000755$ & $+0.008458$ & $+0.006120$ & $+0.004582$\\
+\bottomrule
+\end{tabular*}\tabend
+\tbl{weightrows}{Savings over the original model under each matching rule, keeping all fits fixed. Positive values favor the intervention. The last column also uses the mean. Degrees apply only to the unscaled rows. The floor is inactive on the retained panel.}
+
+Neither smooth adjusted gain relies on a small winter range. Unscaled losses in degrees are quantile scores. The issued effects on 21 stations remain uncertain.
+
+For smooth losses $N,G$ with mean, excluding the two low-range sites raises the percentage advantage by 1.57 points (paired delta limits 0.22--2.91), with sign given by the contrast $b_G N_{19}-b_N G_{19}$ [0.000031, 0.000633]. Absolute saving changes by $-0.003049$ $[-0.003296,-0.002802]$. These comparisons are post hoc.
+
+\lead{What simple rules already achieve.}
+Persistence repeats the last temperature, making the score absolute error since the deciles average 0.5. Climatology takes empirical quantiles of 32 fitting labels by station and lead. Calibrated persistence adds quantiles of their changes from the last reading. Both interpolate at zero-based index $31\tau$. On 21 sites these rules lose 0.951154, 2.528848 and 0.817686 against 0.211547 for issued N and 0.202982 for smooth G with mean. On 19 the corresponding risks are 0.421133, 1.097218, 0.365932, 0.098990 and 0.094368.
+
+N saves 77.76\%, 91.63\% and 74.13\% [73.34, 74.91] against those references (76.49\%, 90.98\% and 72.95\% retained). Smooth G with mean saves 75.18\% [74.50, 75.85] against calibrated persistence and 74.21\% [72.50, 75.86] retained. All 135 paired lower limits are positive across three references, five rules, three operations and three evaluations (21, fixed and refitted 19). The smallest is 60.72\% for LS C3 without mean against calibrated persistence on fixed 19. These tests share predictions. Empirical rules use one fitting season, omit companions and ignore hour-specific effects.
+
+\lead{A switch changes two things.}
+With superscripts 0 for issued and 1 for smooth with mean, the 4.05\% switch saving and 4.13\% matched saving differ by construction,
+
+\begin{equation}
+ 1-\frac{R_G^1}{R_N^0}
+ =\left(1-\frac{R_N^1}{R_N^0}\right)
+ +\frac{R_N^1}{R_N^0}\left(1-\frac{R_G^1}{R_N^1}\right).
+\end{equation}
+
+\newpage
+\subsection{How small can the advantage become?}\label{hindsight}
+We permit each forecast the same nine choices after observing outcomes. They include issuance, LS and smooth fits with no extra predictor, mean or 24-hour lag, the shared rule and the joint fit. Transfers, refits and weighting changes are excluded. For N, G and C3 in order, joint risks are 0.211860, 0.202199 and 0.204104 on 21 stations. The shared rule uniquely minimizes each operation's observed risk on both panels.
+
+\tabstart
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Minimum risk}&\multicolumn{2}{c}{Smooth G + mean}&\multicolumn{2}{c}{Minimum G}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Sites & N & C3 & G & vs N & vs C3 & vs N & vs C3\\\midrule
+21 & 0.210463 & 0.203517 & 0.201936 & 3.554\% & 0.263\% & 4.051\% & 0.777\%\\
+19 & 0.098804 & 0.094426 & 0.093190 & 4.489\% & 0.061\% & 5.682\% & 1.309\%\\
+\bottomrule
+\end{tabular*}\tabend
+\tbl{minima}{Scaled twice pinball. Each percentage is $100(1-R_G/R_{\rm ref})$ using the indicated G procedure and the observed minimum for its comparator. The advantage over the best scaling rule is small. Choosing after evaluation gives no prospective policy or interval for a selected winner.}
+
+On 19 stations the smooth G percentage against the best C3 fit is just 0.061\%. This comparison allows C3 to choose after evaluation while holding G fixed. Letting both choose increases the point advantage. Neither comparison estimates the risk of a rule that must choose before seeing future outcomes.
+
+
+\lead{How to interpret these comparisons.}
+The German contrasts condition on the sampled frame and fitted maps. The 19-station population removes two influential stations. Holding a map fixed isolates changes in the evaluation population. Refitting also changes the map. Selecting a benchmark retrospectively gives it an advantage that an operational procedure cannot generally realize. Both countries score the first eight leads. The stations, eligibility rules, fitting samples and scales differ. In the article's notation, $x$ is the last reading, $m$ the median forecast and $s$ the station scale. Thus $u=(m-x)/s$, $v=(\bar y-m)/s$ and $w_\tau=(q_\tau-m)/s$. For a given fit, $H_e$ is the change in saving over N when the target history mean is added.
+
+\lead{Data sources.}
+We used NOAA NCEI USCRN Hourly02 (11 December 2026) and Deutscher Wetterdienst, Climate Data Center soil and solar products (20 December 2026, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}). The article describes the transformations and conditions of use.
+\newpage

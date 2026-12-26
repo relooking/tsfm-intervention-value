@@ -1,0 +1,30 @@
+\section{What can be recovered with the same observations?}\label{visibility}
+The ideal rule sees the same rows as the fitted selector. It can use the true conditional distribution of the unobserved prefix. Its shortfall relative to full visibility measures the cost of missing information. The remaining distance from the fitted rule to this ideal measures selector error.
+\tabstart\setlength{\tabcolsep}{2pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Rows & $r_t$ & Interval & Opportunity & Error & Share (\%)\\\midrule
+$512$ & $2778.2$ & $[2471.3, 3105.3]$ & $[0.0, 1791.3]$ & $[0.0, 1974.7]$ & ---\\
+$1,024$ & $2632.1$ & $[2332.5, 2952.2]$ & $[0.0, 2492.4]$ & $[0.0, 2522.7]$ & ---\\
+$2,048$ & $2639.6$ & $[2339.6, 2960.1]$ & $[2631.7, 2922.0]$ & $[2339.6, 2960.1]$ & $[-12.5, 20.0]$\\
+\bottomrule\end{tabular*}\tabend
+\tbl{same}{Prespecified simultaneous bounds in millionths. The first two numeric columns concern the full oracle. The last three restrict the oracle to the visible window. A dash withholds a percentage when the denominator may vanish.}
+\lead{Fixed comparisons.} Use the component limits only through their minimum. Each action has its own normalization and the fitted rule stays fixed when changing the comparator.
+\tabstart\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule Rows & Action & Mean & Fold 1 & Fold 2 & Combined & Raw\\\midrule
+$512$ & N & $-3.0$ & $-26.2$ & $-18.2$ & $-22.2$ & $-2.4$\\
+ & G & $3305.7$ & $3087.8$ & $3023.2$ & $3055.5$ & $5140.0$\\
+ & C3 & $4630.5$ & $4400.4$ & $4337.7$ & $4369.1$ & $8107.2$\\
+ & W & $1297.8$ & $1121.4$ & $1149.2$ & $1135.3$ & $1524.1$\\
+$1,024$ & N & $143.2$ & $46.7$ & $67.6$ & $57.2$ & $115.0$\\
+ & G & $3451.9$ & $3213.1$ & $3161.3$ & $3187.2$ & $5257.5$\\
+ & C3 & $4776.7$ & $4515.4$ & $4466.6$ & $4491.0$ & $8224.7$\\
+ & W & $1443.9$ & $1281.7$ & $1320.6$ & $1301.1$ & $1641.6$\\
+$2,048$ & N & $135.7$ & $34.4$ & $67.5$ & $51.0$ & $105.1$\\
+ & G & $3444.4$ & $3200.4$ & $3162.2$ & $3181.3$ & $5247.5$\\
+ & C3 & $4769.2$ & $4503.1$ & $4467.4$ & $4485.3$ & $8214.7$\\
+ & W & $1436.4$ & $1267.3$ & $1318.5$ & $1292.9$ & $1631.6$\\
+\bottomrule\end{tabular*}\tabend
+\tbl{limits}{Paired advantages over each constant in millionths. Fold columns are lower limits in loss units scaled for display. Only the smallest combined limit at each window is used for inference against the best fixed choice.}
+\lead{Full-history opportunity.} The simultaneous regret intervals for always choosing N, G, C3 and W respectively are $[2631.7, 2922.0]$, $[5788.5, 6384.9]$, $[7097.5, 7723.5]$, $[3819.1, 4341.3]$. Raw opportunity is $3243.9$ millionths. For the three windows the raw regrets are $3246.3, 3128.9, 3138.9$ millionths and the descriptive shares recovered are $-0.1, 3.5, 3.2$\% in order. Raw and bounded calculations each use their own benchmark. 
+\lead{Why no share at 1,024 rows?}
+A positive paired gain implies some opportunity even for the ideal chooser limited to 1,024 rows. The prespecified calculation for that chooser uses separate bounds whose denominator interval still includes zero. The full-history denominator in the article's proof for full-history capture is positive at all three windows.
+\newpage

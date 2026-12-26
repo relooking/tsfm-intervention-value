@@ -1,0 +1,47 @@
+\section{Restoring attention over time}\label{timingapp}
+In this section alone $A$ denotes the gap reduction $A_T$ in the article's timing comparison, with $\Delta$ meaning O minus L.
+In each of the two studies of 256 pairs, a pair consists of two independent histories coupled across laws and lengths. For a given lead, the corresponding residue class modulo eight supplies the predictors of the future mean. We exchange the other seven chains between the two histories at the same time positions across all channels. We score each recipient before and after the exchange, then average the two recipients within pair. Moving the longer delay from 16 to 24 changes both lag and patch membership.
+
+If the two views of a quantile are $m_e\pm d_e$, let $R_e$ average their losses and $\bar R_e$ score their midpoint. Convexity gives $J_e=R_e-\bar R_e\ge0$. With T denoting restored timing, the reduction decomposes as
+\begin{equation}
+ A=\Delta(\bar R_G-\bar R_{\mathrm T})+K,\qquad K=\Delta(J_G-J_{\mathrm T}).
+\end{equation}
+We test $K>A/4$ as a study-specific requirement that averaging the two views account for at least a quarter of the narrowing. We also evaluate $K^\star$ using the common oracle quantile as midpoint and each operation's own half-difference. We write $E_e=2\E d_e^2$.
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr r@{}}
+\toprule
+&\multicolumn{2}{c}{Delays 8, 16}&\multicolumn{2}{c}{Delays 8, 24}\\
+Margin & Mean & Limits & Mean & Limits\\\midrule
+$S_G^0(\mathrm L)$&8.041&[6.666,9.417]&5.407&[4.008,6.807]\\
+$-S_G^0(\mathrm O)$&4.878&[3.504,6.252]&6.158&[4.503,7.814]\\
+$A^0$&4.557&[3.651,5.463]&4.170&[3.288,5.051]\\
+$S_G(\mathrm L)$&8.144&[6.987,9.301]&5.275&[4.120,6.431]\\
+$-S_G(\mathrm O)$&5.209&[4.076,6.342]&5.685&[4.313,7.057]\\
+$A-0.001364$&3.490&[2.747,4.232]&2.448&[1.737,3.160]\\
+$K-A/4$&0.350&[0.044,0.655]&0.346&[0.062,0.629]\\
+$K^\star$&1.578&[1.205,1.951]&1.362&[1.043,1.681]\\
+$\Delta(E_G-E_{\mathrm T})$&17.229&[13.079,21.380]&14.781&[11.257,18.306]\\\bottomrule
+\end{tabular*}\tabend
+\tbl{timemargins}{Values and limits are $1{,}000$ times each stated margin. Superscript 0 denotes original histories only. Each experiment has 256 independent pairs. The last row uses squared target units. All other rows use expected pinball. The 18 two-sided limits use a Bonferroni critical value of 3.020754 on 255 degrees of freedom times pair SD divided by 16.}
+
+The G gaps are 0.013353 and 0.010960. The two $K$ estimates of 0.001563 and 0.001299 are 32.2\% and 34.1\% of the reductions. At 512 alone, $K-A/4$ is $-0.000079$ and $-0.000127$. At 2,048 it is 0.000779 and 0.000819. Matching the restored median RMS to G using opposite halves by law and length leaves $K$ at 0.001656 and 0.001192. Using the unmodified forecast as the reference, $\Delta(J_G-J_N)$ is $-0.003062$ and $-0.003441$. A reference-independent attribution would therefore be misleading.
+
+The first experiment combined 67 retained and 189 new pairs after interruption, with six exact replay checks. The second used 256 separate pairs. Each pair counts once. The $K$ shares partition the narrowing differently from the task shares and cannot be added to them.
+
+\newpage
+\subsection{Separating changes in history and the future}\label{mem}
+\lead{Weighting the observations that predict the future.}
+Let $D$ collect the 24 displayed parents of the eight future means. Write $p$ for the future coefficient on the target eight steps earlier. In the 256-pair rescoring, the Gaussian weight mapping recurrent own lags $y$ toward L is $1.25^8\exp(-0.18\|y\|^2)$. The reported averages omit division by the mean weight 0.985. Effective size falls to 135.83. Pairing remains, though finite-sample weighted companion distributions can differ.
+
+In standardized O the G saving at $p=0$ is 0.009377. At $p=0.6$ it is $-0.003358$ $[-0.005826,-0.000889]$ against positive L limits [0.000801, 0.007584]. The sign survives leave-one-out deletion. The interaction becomes $-0.008063$ $[-0.012016,-0.004110]$. At 2,048 steps G costs 0.003673 in standardized O and saves 0.006065 in L. Approximate limits cover eight comparisons on previously examined data.
+
+For each displayed own lag integrate each Gaussian density against $(1-|x-y_i|/\delta)_+$ before dividing. Companion factors cancel. The product averages the continuous joint ratio over $|x_i-y_i|\le\delta$ with O density and rounding kernels. Expanding squares bounds the log-weight error by $0.18(2\delta\sum_i|y_i|+8\delta^2)$. This controls only the log weight. Summary data cannot verify the historical implementation.
+
+\lead{Holding recent history fixed.}
+For the article's conditional history comparison sample $D$, recent $C$ and older $U$ according to $f_{\rm L}(D) f_s(C\mid D) f_r(U\mid C)$ with older law $r$ and recent law $s$. Share $D$ across all four combinations and $C$ at fixed $s$. Future variance is 0.68. Some joins are atypical. The older law must condition on the entire displayed suffix. Reusing the recent law's latent suffix changes the kernel. No independent confirmation followed.
+
+With normalization computed on the last 512 rows, the OO-minus-LO change is 0.001779. Using the LO or OO statistics for both histories gives 0.001691 and 0.001826. Under natural normalization, the risks of N, G and C3 fall by 0.017084, 0.019777 and 0.022667. We can cross the two original forecast vectors with the two realized G displacements and rescore without sorting the resulting hybrids. Replacing the baseline first contributes $-0.000197$ and then changing displacement adds $0.002891$. Reversing the order yields $-0.014063$ from displacement and $0.016756$ from baseline. These arithmetic combinations need not be attainable forecasts.
+
+The simpler correction has center $x+b+c(m-x)$. For the more flexible one, it is $j+km+lx$, where $x$ is the last observation and $m$ the median. Fits pool 96 disjoint LL/OO calibration pairs with the same width multiplier within operation for both adjustments. With the flexible rule, amplification costs 0.002400 in LO and 0.003161 in OO against the equally adjusted original forecast. The OO-minus-LO change in saving reverses sign. Leaving out each calibration pair in turn gives a difference between $-0.000958$ and $-0.000613$. These are omission ranges, conditional on the evaluation draws. Thus the original positive change survives common normalization but can disappear after equal adjustment. It cannot be assigned uniquely to a change in G displacement.
+
+\newpage

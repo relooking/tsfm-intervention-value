@@ -14,3 +14,4 @@ docs/threeway.json,synthetic-summary,,SEPARATE,Exploratory paired summary for re
 experiments/history_choice/planning.json,synthetic-summary,,SEPARATE,Grouped redraw statistics for review only. No new license grant. See DATA_LICENSE.md
 experiments/history_choice/matched_limits.json,synthetic-summary,,SEPARATE,Grouped matched interval endpoints for review only. No new license grant. See DATA_LICENSE.md
 experiments/history_choice/moments.json,synthetic-summary,,SEPARATE,Grouped four-action decision scores for review only. No new license grant. See DATA_LICENSE.md
+experiments/history_choice/assignment.csv,synthetic-summary,,SEPARATE,Action counts by assignment for review only. No new license grant. See DATA_LICENSE.md
