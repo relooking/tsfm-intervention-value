@@ -28,6 +28,8 @@ From a clean checkout with Python 3.10 or later, run
 python reproduce.py --all
 python reproduce.py --verify
 python comparisons.py
+python -m experiments.history_choice.planning
+python -m experiments.history_choice.evidence
 python diagnostics.py
 python weather_summary.py
 python -m unittest discover -s tests
@@ -51,11 +53,13 @@ Each bar adds target and companion weights at one illustrative head input. G and
 | Amplification compared with the original | No recurrence | Recurrence |
 | --- | ---: | ---: |
 | [Initial 512 pairs](docs/controls.md) | 2.90% lower loss | 1.72% higher loss |
-| [18,432 new pairs](docs/fresh-results.md) | 2.75% lower loss | 1.83% higher loss |
+| [18,432 matched pairs](docs/fresh-results.md) | 2.75% lower loss | 1.83% higher loss |
 
 **Context length.** With recurrence, C3 beat G by 0.00017954 on average, just 0.062% of original loss. The marginal paired 95% interval for C3 minus G was [−0.000246, −0.000113]. Their ordering reversed between 512 and 2,048 observations, yet the original forecast beat both at each length. [Paired uncertainty and exploratory interaction](docs/fresh-results.md#how-does-recurrence-change-the-context-effect)
 
-**Earlier history.** A conditional redraw of the older half changed the preferred forecast in 998 of 4,096 pairs. How much the choice matters depends on the costs of getting it wrong. [Decision bounds and separate history comparisons](docs/studies.md#history-future-and-decision-memory)
+**Earlier history.** In an exploratory study, redrawing the older half of a 2,048-row history changed the better choice between N and G in **998 of 4,096 pairs**. We replayed the inputs and rescored the saved forecasts. Accounting for the size of each mistake gives a lower limit of about **0.00026260** on the value of the hidden half to an ideal chooser. The gain from seeing 1,024 instead of 512 rows could still be zero. [How the bound works](docs/redraw.md)
+
+**Can a learned rule use the extra history?** A separate [four-action study](docs/decision-methods.md) was designed to compare rules seeing 512, 1,024 or 2,048 rows. Input transfer failed before model qualification. The study produced no scientific forecasts or estimates. [Try the artificial examples](docs/decision-reproduction.md)
 
 **Adjustment.** At 21 German stations, amplification raised loss by 2.74% as issued and lowered it by 4.13% when both forecasts received smooth adjustments using the target history mean. Removing two stations preserved the adjusted gain and left the issued ranking uncertain. [German sensitivity](docs/evidence.md#german-analyses) · [US weather comparisons](docs/studies.md#us-weather-and-resampling)
 
@@ -65,7 +69,7 @@ Each bar adds target and companion weights at one illustrative head input. G and
 | --- | --- |
 | [Included summaries](docs/evidence.md) | Gaussian optimum, historical effects, timing, decision bounds and paired weather inference. Check [paired summary arithmetic](docs/fresh.md#paired-context-interaction-on-cpu) offline. |
 | [Paired records supplied separately](docs/bootstrap.md) | Historical resampling requires the original linked records. NumPy enables these calculations and the optional fixture tests. |
-| [Fresh model run](docs/fresh.md#start-from-a-clean-checkout) | Generate 294,912 forecasts and recompute the eight protected tests and paired contrasts with 10,000 and 100,000 resamples. This study uses one frozen checkpoint and two nested lengths. |
+| [Matched model run](docs/fresh.md#start-from-a-clean-checkout) | Generate 294,912 forecasts and recompute the eight protected tests and paired contrasts with 10,000 and 100,000 resamples. This study uses one frozen checkpoint and two nested lengths. |
 | [Reported results](reference/reported.csv) | Some historical findings, including the cross-model screen, remain available only as summaries. Individual forecasts and station observations are excluded. |
 
 [Study designs and mathematics](docs/studies.md) · [Checks on input records](docs/records.md) · [Historical claim index](claims.csv) · [Rebuild the six figures](docs/five-questions.md#rebuild-the-figures)

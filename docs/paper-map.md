@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Run offline](../README.md#run-offline) · [Study designs](studies.md) · [Rebuild the six displays](five-questions.md#rebuild-the-figures)
 
-Start with **Figure 1** on page 2. Its arrows connect five questions across different studies. The locations below follow the 29-page manuscript. For the older numbering used by [claims.csv](../claims.csv), historical CSV page fields and the weather command, see the [archived index](evidence.md#archived-index).
+Start with **Figure 1** on page 2. Its arrows connect five questions across different studies. The locations below follow the 30-page manuscript. For the older numbering used by [claims.csv](../claims.csv), historical CSV page fields and the weather command, see the [archived index](evidence.md#archived-index).
 
 ## What can I reproduce?
 
@@ -38,7 +38,9 @@ Start with **Figure 1** on page 2. Its arrows connect five questions across diff
 
 **Section 5 (pp. 10–11), Table 3 (p. 11) and Appendix D (p. 24).** Compare `rescore/512/interaction` at fixed forecasts with `planning/0.6/G/interaction` at fixed future law. The [earlier-history display](studies.md#history-future-and-decision-memory) uses unrounded differences. Two of three predictions failed.
 
-**Figure 1 panel 4, Equation (4) (p. 11) and Appendix D.1 (p. 25).** The [history summaries](../data/history.json) separate `memory/switches` (998 conditional) from `memory/forced` (1,445 forced). Check `memory/lower` and `memory/increment_lower` offline. The [decision bound](controls.md#other-checks) assumes independent conditional redraws. The summaries cannot verify that sampler. The level lower bound extends to raw gaps, while the clipped increment can be zero. The limits do not adjust for exploratory selection.
+**Figure 1 panel 4, Equation (4) (p. 11) and Appendix D.1 (pp. 25–26).** The [history summaries](../data/history.json) separate `memory/switches` (998 conditional) from `memory/forced` (1,445 forced). Check `memory/lower` and `memory/increment_lower` offline. The [decision bound](controls.md#other-checks) assumes independent conditional redraws. The [full-precision calculation](redraw.md) starts from recovered side totals. Separate, controlled checks replayed 4,096 pairs and rescored archived predictions. The totals alone cannot verify the sampler. The level lower bound extends to raw gaps, while the clipped increment can be zero. The limits do not adjust for exploratory selection.
+
+The [three-window design](decision-methods.md) asks what learned rules could achieve. No forecasts were issued in this separate study. Its [code and artificial examples](decision-reproduction.md) have no empirical results to compare with the historical estimates.
 
 ## 5 · Which forecast wins after adjustment?
 
@@ -46,10 +48,10 @@ Weather uses scaled **twice** pinball. The [sampling and fitting guide](records.
 
 | Paper location | Calculation and scope |
 | --- | --- |
-| Section 6 and Equation (5) (p. 12), Appendix E (p. 26) | Check `seasonal/alone_pct` and `seasonal/cost_pct` for the [83-site US study](studies.md#us-weather-and-resampling). Access helped, while the amplification interval allows either sign. `later/pinMean/G` belongs to the separate 85-site study. |
-| Section 6.1, Figure 1 panel 5, Figure 3 (p. 13) and Appendix F (p. 27) | Compare `21/S/raw/G`, `19/S/raw/G` and `19/S/pinMean/G` with `refit/S/pinMean/G`. The [figure](evidence.md#german-analyses) keeps fits fixed with five paired design SE each way. After exclusion, the issued ranking is uncertain and the adjusted gain persists. |
+| Section 6 and Equation (5) (p. 12), Appendix E (p. 27) | Check `seasonal/alone_pct` and `seasonal/cost_pct` for the [83-site US study](studies.md#us-weather-and-resampling). Access helped, while the amplification interval allows either sign. `later/pinMean/G` belongs to the separate 85-site study. |
+| Section 6.1, Figure 1 panel 5, Figure 3 (p. 13) and Appendix F (p. 28) | Compare `21/S/raw/G`, `19/S/raw/G` and `19/S/pinMean/G` with `refit/S/pinMean/G`. The [figure](evidence.md#german-analyses) keeps fits fixed with five paired design SE each way. After exclusion, the issued ranking is uncertain and the adjusted gain persists. |
 | Equation (6) (p. 13), Section 6.2 and Table 4 (p. 14) | `original/H/pin/G` and `original/H/pin/C` compare recovery under smooth fitting. C denotes C3 here. C3 recovers more when the mean is added, yet G finishes ahead. The table uses three design SE. |
-| Section 6.3 (p. 15), Appendix F.1 and Table 10 (p. 28) | Compare `21_degree/S/raw/G` with `21/S/raw/G` for dependence on scale. The [worked example](evidence.md#check-a-result-offline) distinguishes the 4.05% switch from the 4.13% matched comparison. |
-| Appendix F.2 and Table 11 (p. 29) | `de.21.best.N` and `de.19.fixed.C` illustrate [retrospective minima](controls.md#retrospective-weather-checks) across nine rules. Choosing after evaluation gives no prospective guarantee. |
+| Section 6.3 (p. 15), Appendix F.1 and Table 10 (p. 29) | Compare `21_degree/S/raw/G` with `21/S/raw/G` for dependence on scale. The [worked example](evidence.md#check-a-result-offline) distinguishes the 4.05% switch from the 4.13% matched comparison. |
+| Appendix F.2 and Table 11 (p. 30) | `de.21.best.N` and `de.19.fixed.C` illustrate [retrospective minima](controls.md#retrospective-weather-checks) across nine rules. Choosing after evaluation gives no prospective guarantee. |
 
-**Section 7 (p. 16) and Appendix F.3 (p. 29).** A useful input, a strong response and a better forecast are separate claims. [Evidence classes](evidence.md#evidence-classes) identify where the stored summaries stop and a new run or additional records would be needed.
+**Section 7 (p. 16) and Appendix F.3 (p. 30).** A useful input, a strong response and a better forecast are separate claims. [Evidence classes](evidence.md#evidence-classes) identify where the stored summaries stop and a new run or additional records would be needed.

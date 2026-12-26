@@ -20,7 +20,7 @@ Dividing the cross-task change in **absolute loss savings** for scaling the whol
 
 ## Can older history change the choice?
 
-After fixing the last 1,024 observations and the assigned condition, we sampled the earlier 1,024 observations again. In this exploratory comparison, the preferred forecast changed in 998 of 4,096 pairs. A separate comparison that imposed different earlier histories from two specified distributions produced 1,445 switches. Neither count measures how much a decision maker would save. That depends on the cost of choosing incorrectly. The additional value of seeing 1,024 recent observations instead of 512 remains unresolved.
+After fixing the last 1,024 observations and the assigned condition, we sampled the earlier 1,024 observations again. In this exploratory comparison, the preferred forecast changed in 998 of 4,096 pairs. A separate comparison that imposed different earlier histories from two specified distributions produced 1,445 switches. Neither count measures how much a decision maker would save. [Check the conditional cost calculation](redraw.md). That depends on the cost of choosing incorrectly. The additional value of seeing 1,024 recent observations instead of 512 remains unresolved.
 
 ## Does adjustment change the ranking?
 

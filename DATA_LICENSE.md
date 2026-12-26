@@ -10,7 +10,7 @@ Use the [file inventory](data/REUSE.csv) for the version you obtained. Its paths
 
 A paired contrast is a difference of scores. Only a table explicitly listed for a study is included. Check the README for exact replay, reseeded checks and calculations that use aggregate summaries. The availability of a resampling method does not imply access to all historical inputs. No grant extends to the original model, individual predictions, per-arm losses, histories, activation tensors, labels, or private sample links.
 
-The [three-way summary](docs/threeway.json) contains aggregate statistics for review only. No license grant applies to this additional table.
+The [three-way summary](docs/threeway.json) contains aggregate statistics for review only. The same applies to the [historical redraw totals](experiments/history_choice/planning.json) and [matched endpoints](experiments/history_choice/matched_limits.json). No license grant applies to these additional tables.
 
 ## Weather analyses
 

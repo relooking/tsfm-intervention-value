@@ -171,4 +171,16 @@ The eight tests concern **four contrasts**. Each difference across tasks has thr
 | P7 | 0 | −0.0053269 | [−0.0055445, −0.0051149] | [−0.0055423, −0.0051097] |
 | P8 | 0 | −0.0021132 | [−0.0023595, −0.0018627] | [−0.0023586, −0.0018651] |
 
+### What can we infer without recurrence?
+
+Write S = N loss − G loss and ΔS = S in O − S in L. The two **jointly covered** intervals [a,b] for S in O and [c,d] for ΔS imply [a−d,b−c] for S in L. This is a conservative projection of the two planned contrasts within each study. No ninth test is needed.
+
+| Matched pairs | Resamples | Implied nonrecurrent saving in thousandths |
+| --- | ---: | ---: |
+| 512 | 10,000 | [5.37, 11.76] |
+| 18,432 | 10,000 | [7.56, 8.63] |
+| 18,432 | 100,000 | [7.56, 8.63] |
+
+The table rounds outward after subtraction. For the larger sample at 10,000 draws the recurrent interval in the same units reads [−5.545, −5.115] to the nearest 0.001. Use the [full-precision endpoints](../experiments/history_choice/matched_limits.json) in calculations. Run `python -m experiments.history_choice.evidence` to reproduce the projection and the ratios of C3 to G changes across tasks (95.50% initially, 91.72% in the larger study). The ratios compare absolute savings between laws. They cannot identify causal shares. W lost to native in both laws in each study.
+
 This same-team reproduction tests stability to new synthetic histories at one frozen Chronos-2 checkpoint. It provides no evidence of transfer to another checkpoint or to weather, and no independent laboratory replication. The [execution guide](fresh.md) gives the checkpoint, generation, numerical controls, output keys and scope.

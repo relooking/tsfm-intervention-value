@@ -4,6 +4,8 @@
 
 ## Where to find each result
 
+The [historical redraw table](redraw.md) reproduces the decision bounds from grouped observations. For the separate [three-window design](decision-methods.md), only the input checks and [artificial examples](decision-reproduction.md) are available. No scientific forecasts were issued for that design.
+
 A model can benefit from seeing another series yet lose accuracy when that series gets more weight. To follow the comparison from inputs to forecast loss, use the [five-question map](five-questions.md) or go directly to a result below.
 
 ### Does the forecast improve?
@@ -13,6 +15,11 @@ A model can benefit from seeing another series yet lose accuracy when that serie
 - **Which part of attention changed?** The [four operations](controls.md#four-ways-to-compute-the-same-heads-output) separate a change in relative weight from a change in total weight. The [model and intervention details](studies.md#chronos-2-and-the-controls) explain where the change occurs and how doubling was chosen.
 - **Did the result repeat?** Compare the [initial 512 pairs](controls.md#paired-risks) with [18,432 new pairs](fresh-results.md#four-risks-on-the-same-histories). Use the [paired output keys](#matched-comparisons) for the controls, the scale ratio and the eight planned tests.
 - **Did a longer history change the ranking?** Read the [exploratory interaction](fresh-results.md#how-does-recurrence-change-the-context-effect) alongside the [paired estimates and covariance](threeway.json). Both lengths belong to the same draw. Rebuild point comparisons and the paired SE from summaries. Replaying [bootstrap uncertainty](fresh.md#paired-context-interaction-on-cpu) needs linked losses.
+
+### Can extra observations guide the choice?
+
+- [Explore the original 4,096 conditional pairs](redraw.md). Check the four recovered moments, the switch counts and the distinction between an ideal bound and a trained decision.
+- [Follow the separate three-window design](decision-methods.md). All four forecasters receive 2,048 rows. Only the observations available to the chooser vary.
 
 ### What else could explain the result?
 
@@ -100,7 +107,7 @@ For example, `19/S/pinMean/G` uses the fixed fits and the reduced population. Lo
 ## German analyses
 
 
-The German study used hourly soil temperature at 10 cm with shallow soil temperature and solar radiation. The 21 sites contributed 672 forecast occasions for fitting in March–June 2026 and 3,353 for evaluation in August–November.
+The [sampling record](records.md#reconstructing-the-weather-inputs) separates the 15,372 possible times from sampled occasions. The German study used hourly soil temperature at 10 cm with shallow soil temperature and solar radiation. The 21 sites contributed 672 forecast occasions for fitting in March–June 2026 and 3,353 for evaluation in August–November.
 
 **The adjusted advantage survived station exclusion. The unadjusted ranking was sensitive to the two excluded stations.** On 21 sites, amplification lost 2.74% as issued and saved 4.13% after both forecasts received a smooth adjustment with the 512-hour target mean. Excluding two stations left the issued comparison inconclusive. The adjusted advantage remained with both fixed and refitted rules.
 

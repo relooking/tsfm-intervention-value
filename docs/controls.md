@@ -13,7 +13,7 @@ N keeps the original forecast. G doubles the companion contributions, C3 scales 
 | 1 | N = z | W = (z + c)/(2 − α) |
 | 2 − α | C3 = (2 − α)z | G = z + c |
 
-At this state G − C3 = (2 − α)(W − N). The lower row changes the starting output and the size of the step. Equal totals need not give equal vector norms. Once the network continues, each operation supplies its own later states. The algebra cannot identify a unique pathway or imply an identity between forecasts.
+At this state G − C3 = (2 − α)(W − N). Adding log(2) to each eligible companion logit multiplies its unnormalized weight by two. The denominator becomes α + 2(1−α) = 2−α. This accounts for the W formula and preserves the mask. The lower row changes the starting output and the size of the step. Equal totals need not give equal vector norms. Once the network continues, each operation supplies its own later states. The algebra cannot identify a unique pathway or imply an identity between forecasts.
 
 At an illustrative α = 0.60, the target and combined companion weights are (0.60, 0.40) for N, (3/7, 4/7) for W, (0.84, 0.56) for C3 and (0.60, 0.80) for G. These weights describe a hypothetical input. The [diagram](figures/intervention-design.png) uses exact bar lengths and rounds the printed W values. The recurrence coefficient in the forecasting law controls a different quantity.
 
@@ -70,7 +70,7 @@ For two conditionally independent draws given Z, K is half the smaller absolute 
 
 E K ≤ V(F)(1 − V(F)/M) ≤ V(F)(1 − V(F)/b).
 
-Constant magnitude M and constant positive probability r ≤ 1/2 given Z attain the first bound over unrestricted bounded gaps. Forced opposite signs at equal odds give M/2 instead of M/4 and violate the sampling assumption. A sample estimate of M needs a simultaneous upper confidence bound alongside a lower limit for K, with selection accounted for. The reported moments do not establish that bound. The summary-based lower limit beyond 1,024 remains 0.0002626. The increment from 512 to 1,024 can be zero. Conditional redraws with the suffix fixed and forced switches address different comparisons.
+Constant magnitude M and constant positive probability r ≤ 1/2 given Z attain the first bound over unrestricted bounded gaps. Forced opposite signs at equal odds give M/2 instead of M/4 and violate the sampling assumption. A sample estimate of M needs a simultaneous upper confidence bound alongside a lower limit for K, with selection accounted for. The reported moments do not establish that bound. The [recovered conditional moments](redraw.md) yield a lower limit of 0.0002625972 beyond 1,024 rows, with the same displayed rounding as the original. The increment from 512 to 1,024 can be zero. Conditional redraws with the suffix fixed and forced switches address different comparisons.
 
 **Information.** The edited scalar median 0.5 occurs both for (f,d) = (0,1) and (1,−1). The permitted pair (median,d) recovers f. The six-state regression verifies representational sufficiency with that feature.
 
