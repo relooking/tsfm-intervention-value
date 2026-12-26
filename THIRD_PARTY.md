@@ -22,6 +22,6 @@ Model names identify experimental systems. The software license here grants no r
 
 ## Typography
 
-IBM Plex Sans Regular and Bold, Copyright © 2017 IBM Corp. The six research diagrams use these [included font files and notice](docs/figures/fonts/OFL.txt).
+IBM Plex Sans Regular and Bold, Copyright © 2017 IBM Corp. The seven research diagrams use these [included font files and notice](docs/figures/fonts/OFL.txt).
 
 Inter, Copyright 2020 The Inter Project Authors, [upstream](https://github.com/rsms/inter). The font software retains the [SIL Open Font License 1.1](docs/figures/Inter-OFL.txt). The license of the font software does not determine the license of the research or figure design.

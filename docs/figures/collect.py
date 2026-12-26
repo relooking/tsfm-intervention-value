@@ -25,6 +25,39 @@ def oracle():
     return k, math.sqrt(1 - 2 * 0.4**2)
 
 
+
+def decision_data():
+    """Unrounded values for both sizes of the map and history figure."""
+    import sys
+    root = src.parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from experiments.history_choice.limits import WINDOWS, STEPS, infer
+
+    folder = root / 'experiments/history_choice'
+    moments = json.loads((folder / 'moments.json').read_bytes())
+    est = infer(moments)
+    matched = json.loads((folder / 'matched_limits.json').read_bytes())['arms']
+    savings, rates = {}, {}
+    for law, arms in matched.items():
+        native = float(arms['N'])
+        savings[law] = [native - float(arms[k]) for k in ('G', 'C3')]
+        rates[law] = [100 * value / native for value in savings[law]]
+    g, c = [o - l for l, o in zip(savings['L'], savings['O'])]
+    windows = []
+    for t, step in zip(WINDOWS, STEPS, strict=True):
+        rule = est['selectors'][t]['primary']
+        history = est['history']['primary'][step]
+        windows.append(dict(rows=int(t), change=step, gain=history['mean'] * 1e6,
+                            lower=history['limit'] * 1e6, share=rule['fraction'],
+                            original=rule['capture_band'],
+                            refined=rule['post_hoc_full_capture']['intersection']))
+    return dict(n=moments['n'], matched_rates=rates, scale_ratio=c/g,
+                switches=int(moments['diagnostics']['G/switch'][2]['sum']),
+                ideal_second=est['ideal']['second4'], omega=est['oracle']['omega'],
+                windows=windows)
+
+
 def collect():
     def read(name):
         return (src.parents[1] / name).read_text(encoding="utf-8")

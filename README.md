@@ -3,22 +3,22 @@
 **Lilian Xu and Bertrand Hassani**<br>
 Quant AI Lab, Paris, France · Provisional manuscript
 
+[Technical supplement (PDF)](docs/technical-supplement.pdf) · [Reproduce results](#run-offline) · [Citation](#citation)
+
 **If a forecaster benefits from observing another time series, should it give that series more weight?**
 
-In two Gaussian tasks, observing two companion series reduces an ideal forecaster’s expected loss by exactly the same amount. We doubled their contributions inside Chronos-2 on **18,432 paired histories**. Compared with the original forecast, loss fell **2.75%** without target recurrence and rose **1.83%** when the target depended on its own past.
+The same information can call for different decisions. In two Gaussian tasks, observing companion series gives an ideal forecaster the same reduction in expected loss (0.05413231). Yet on **18,432 matched pairs**, doubling their contributions inside Chronos-2 lowered loss **2.75%** without target recurrence and raised it **1.83%** with recurrence.
 
-Scaling the whole attention output while preserving the original proportions reproduced **91.72%** of the difference in absolute savings between tasks. This comparison alone cannot tell us how much of the effect came from selective weighting.
-
-[Run offline](#run-offline) · [Paper and evidence map](docs/paper-map.md) · [Paired results](docs/fresh-results.md) · [Choosing a forecast](#can-a-learned-rule-use-the-extra-history) · [Run Chronos-2](docs/fresh.md)
+Scaling the whole attention output reproduced **91.72%** of the difference in absolute savings. That leaves little basis for attributing the reversal to selective weighting alone. A separate experiment asks how much a rule can save by choosing when to intervene.
 
 <picture>
   <source media="(max-width: 760px)" srcset="docs/figures/five-questions-mobile.png">
-  <img src="docs/figures/five-questions.png" width="100%" alt="Five questions connect predictive information to forecast decisions. Both tasks have the same optimal gain, but amplification has opposite effects. Earlier history can change the preferred forecast, and adjustment can reverse the ranking.">
+  <img src="docs/figures/five-questions.png" width="100%" alt="A redundant view and the context of a shared signal can change forecasts. The matched test finds opposite effects of amplification. The lower panels ask whether a chooser can exploit history and whether adjustment changes the ranking.">
 </picture>
 
-[Read the five questions in text](docs/five-questions.md) · [Enlarge the map](docs/figures/five-questions.svg)
+[Text description](docs/five-questions.md) · [Enlarge map](docs/figures/five-questions.svg) · [Mobile map](docs/figures/five-questions-mobile.svg) · [Guide to the paper, supplement and evidence](docs/paper-map.md)
 
-The traces are schematic. In both tasks, the optimal gain on continuous histories is **0.05413231** in single-pinball loss. On that [common scale](docs/fresh-results.md#where-do-the-forecasts-fall-between-the-two-oracles), the original forecast was stronger in the task where amplification hurt. The bars use each original forecast’s own loss as the denominator.
+The traces are schematic. Arrows connect questions across separate studies. Percentage savings use each comparison’s own reference loss. [Matched risks and direct paired intervals](docs/fresh-results.md)
 
 ## Run offline
 
@@ -31,6 +31,7 @@ python comparisons.py
 python -m experiments.history_choice.planning
 python -m experiments.history_choice.evidence
 python -m experiments.history_choice.report
+python -m experiments.history_choice.companion
 python diagnostics.py
 python weather_summary.py
 python -m unittest discover -s tests
@@ -58,29 +59,28 @@ Each bar adds target and companion weights at one illustrative head input. G and
 
 **Context length.** With recurrence, C3 beat G by 0.00017954 on average, just 0.062% of original loss. The marginal paired 95% interval for C3 minus G was [−0.000246, −0.000113]. Their ordering reversed between 512 and 2,048 observations, yet the original forecast beat both at each length. [Paired uncertainty and exploratory interaction](docs/fresh-results.md#how-does-recurrence-change-the-context-effect)
 
-**Earlier history.** In an exploratory study, redrawing the older half of a 2,048-row history changed the better choice between N and G in **998 of 4,096 pairs**. We replayed the inputs and rescored the saved forecasts. Accounting for the size of each mistake gives a lower limit of about **0.00026260** on the value of the hidden half to an ideal chooser. The gain from seeing 1,024 instead of 512 rows could still be zero. [How the bound works](docs/redraw.md)
+**Earlier history.** In an exploratory study, redrawing the older half of a 2,048-row history changed the better choice between N and G in **998 of 4,096 pairs**. We replayed the inputs and rescored the saved forecasts. Accounting for the size of each mistake gives a lower limit of about **0.00026260** on the value of the hidden half to an ideal chooser. That older study left the gain from 512 to 1,024 unresolved. [How the bound works](docs/redraw.md)
 
 **Adjustment.** At 21 German stations, amplification raised loss by 2.74% as issued and lowered it by 4.13% when both forecasts received smooth adjustments using the target history mean. Removing two stations preserved the adjusted gain and left the issued ranking uncertain. [German sensitivity](docs/evidence.md#german-analyses) · [US weather comparisons](docs/studies.md#us-weather-and-resampling)
 
 ## Can a learned rule use the extra history?
 
-Yes, up to a point. In a separate study of **18,432 independent roots**, Chronos-2 always saw 2,048 rows. Only the primary rule (paired ridge) choosing between N, G, C3 and W saw more or less history. With 1,024 or 2,048 rows, it beat the best fixed action after accounting for its mistakes. At 512 the comparison was inconclusive.
+In a separate experiment, Chronos-2 always saw 2,048 rows. A rule trained to choose between its four forecasts saw 512, 1,024 or 2,048 rows. There were **18,432 independent roots**, each with three related histories, giving **221,184 forecasts**.
 
-N led without ties on both scales. Its raw loss was 0.28699366. The table gives raw single-pinball loss and gains over the best constant. Positive gains favor adaptation. We clipped each saving relative to N at ±0.010 for inference. Raw gaps are descriptive. Their signs agree with the bounded gains.
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/figures/decision-memory-mobile.png">
+  <img src="docs/figures/decision-memory.png" width="100%" alt="Paired ridge gained from 512 to 1,024 rows and across the full span. The second step remains unresolved. The longer windows captured about 5% of the opportunity. Only the refined intervals exclude zero there.">
+</picture>
 
-| Rows | Raw risk | Raw gain | Bounded gain | Lower limit | Opportunity captured (interval) |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 512 | 0.28699607 | −0.00000242 | −0.00000295 | −0.00002215 | −0.11% [−17.99%, 15.42%] |
-| 1,024 | 0.28687863 | +0.00011503 | +0.00014319 | +0.00005723 | 5.16% [−12.18%, 20.17%] |
-| 2,048 | 0.28688858 | +0.00010507 | +0.00013570 | +0.00005100 | 4.89% [−12.48%, 19.93%] |
+[Text and numbers](docs/decision-results.md) · [Enlarge figure](docs/figures/decision-memory.svg) · [Mobile figure](docs/figures/decision-memory-mobile.svg)
 
-A perfect choice on each display could save **0.00277526** [0.00263172, 0.00292190] on the bounded scale. Remaining regret was 0.00277821, 0.00263207 and 0.00263956 in row order. A [post hoc calculation](docs/decision-results.md#post-hoc-bound-on-full-history-capture) tightens the original 95% intervals above and puts the lower limits at **1.95%** and **1.74%** for the two longer histories. At 1,024 rows the raw improvement was about **0.04%** of native loss.
+**More information left room for better choices.** The preferred forecast between N and G switched on 4,635 of 18,432 twin pairs. The cost of mistakes matters too. At 1,024 rows, paired ridge saved about **0.04%** of native loss on the raw scale. We found no clear gain from the next 1,024 rows despite evidence that an ideal chooser could benefit.
 
-**Comparing rules.** Going directly from 512 to 2,048 gained **0.00013865** (paired lower limit 0.00005130). This sums the two changes on the same roots, +0.00014614 and −0.00000749. The evidence supports the first step. Neither stepwise nor net improvement was established across all six rules.
+**W helped as an option.** Always using W raised raw loss by 0.00152654. Offering W at 1,024 rows added 144.76 millionths of bounded reward (lower limit 47.88). The change in that menu benefit from 512 to 1,024 was 144.84. Switching from N to W accounted for 136.26 of the 138.65 millionths gained from 512 to 2,048.
 
-**Against five alternatives.** Boosting with extra features led at each window. The primary rule’s paired gaps against the best alternative were −0.00000798 [−0.00005552, 0.00003689], −0.00009452 [−0.00019054, 0.00000196] and −0.00009551 [−0.00019261, 0.00000207], respectively. All three intervals include zero.
+For inference, each saving against N is clipped at ±0.010. N led the fixed choices in this sample. The figure compares the rule with the best constant and divides by the full-history oracle opportunity. The original simultaneous intervals all include zero. A post hoc refinement gives positive lower limits at both longer windows. Neither window is established as optimal. Four of six methods established the first and direct gains. None established the second. Enriched boosting led on point estimates at all three windows, yet all 15 paired intervals against the primary rule include zero. That leaves the ranking unresolved.
 
-[Interpret the gains](docs/decision-results.md) · [All comparisons](docs/decision-tables.md) · [Study design](docs/decision-methods.md) · [Reproduce the study](docs/decision-reproduction.md)
+[All rules and paired bounds](docs/decision-tables.md) · [Menus, twins and folds](docs/decision-detail.md) · [Study design](docs/decision-methods.md) · [Reproduce](docs/decision-reproduction.md)
 
 ## Reproduction scope
 
@@ -92,8 +92,14 @@ A perfect choice on each display could save **0.00277526** [0.00263172, 0.002921
 | [Four-action study](docs/decision-reproduction.md) | Rebuild paired limits from grouped scores. Rescoring needs separate records. A new model run generates 221,184 forecasts from new synthetic inputs. |
 | [Reported results](reference/reported.csv) | Some historical findings, including the cross-model screen, remain available only as summaries. Individual forecasts and station observations are excluded. |
 
-[Study designs and mathematics](docs/studies.md) · [Checks on input records](docs/records.md) · [Historical claim index](claims.csv) · [Rebuild the six figures](docs/five-questions.md#rebuild-the-figures)
+[Study designs and mathematics](docs/studies.md) · [Checks on input records](docs/records.md) · [Historical claim index](claims.csv) · [Rebuild the seven figures](docs/five-questions.md#rebuild-the-figures)
 
-## Licensing and citation
+[Editable supplement](docs/technical-supplement/main.tex) · [Offline PDF build](docs/build-supplement.md) · [Reproduce the decision study](docs/decision-reproduction.md)
+
+## Citation
+
+Xu, Lilian and Hassani, Bertrand. *From Predictive Information to Intervention Value in Time Series Foundation Models*. Provisional manuscript.
+
+## Reuse
 
 These terms are proposed for author review. [Apache-2.0](LICENSE) covers the original software. [CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers the original documentation, artwork and specifically listed contributions to research tables. The [file inventory](data/REUSE.csv) identifies exceptions. Read [data terms](DATA_LICENSE.md), [source credits](THIRD_PARTY.md) and the [licensing guide](LICENSING.md) before reuse. [Citation metadata](CITATION.cff) identifies the project. Please record the commit you used.

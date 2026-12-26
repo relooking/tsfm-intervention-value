@@ -1,6 +1,6 @@
 # How much is a longer history worth when choosing a forecast?
 
-[Overview](../README.md) · [Paired tables](decision-tables.md) · [Mathematics](decision-methods.md) · [Run the calculations](decision-reproduction.md)
+[Overview](../README.md) · [Paired tables](decision-tables.md) · [Menus, twins and folds](decision-detail.md) · [Supplement S5–S9](technical-supplement.pdf) · [Mathematics](decision-methods.md) · [Run the calculations](decision-reproduction.md)
 
 **A longer history helped paired ridge choose among forecasts. Even the strongest alternative captured less than a tenth of the estimated opportunity.** At 1,024 rows the primary rule saved 0.00011503 in raw expected loss, about 0.04% of the native forecast’s loss. Giving the rule a further 1,024 rows yielded no clear additional benefit.
 
@@ -22,7 +22,7 @@ One unit is one expected single-pinball loss averaged over eight leads and nine 
 
 **Is more history worthwhile for the same procedure?** The direct gain from 512 to 2,048 was **0.00013865** with paired lower limit **0.00005130**. The first 512 extra rows gained 0.00014614 (lower 0.00005733). The next 1,024 gained −0.00000749 (lower −0.00006191). The changes sum to the direct estimate on the same roots. Its uncertainty uses the paired net change. The raw direct saving was 0.00010749.
 
-**Which option mattered?** At 1,024 rows adding C3 to N and G changed reward by −0.00000211 (lower −0.00003345). Adding W to those three gained 0.00014476 (lower 0.00004788). W increased the fitted benefit of going from 512 to 1,024 by 0.00014484 (lower 0.00004518). The corresponding raw interaction was 0.00011668. Always choosing W increased raw loss by 0.00152654. Choosing W selectively can pay even when always choosing it hurts.
+**Which option mattered?** At 1,024 rows adding C3 to N and G changed reward by −0.00000211 (lower −0.00003345). Adding W to those three gained 0.00014476 (lower 0.00004788 to nearest, or 47.87 millionths rounded down). W increased the fitted benefit of going from 512 to 1,024 by 0.00014484 (lower 0.00004518). The corresponding raw interaction was 0.00011668. Always choosing W increased raw loss by 0.00152654. Choosing W selectively can pay even when always choosing it hurts.
 
 ## Where did the gains come from?
 
@@ -54,13 +54,15 @@ The original intervals allow a small opportunity and a large regret to occur tog
 | 1,024 | 5.16% | [1.95%, 20.17%] |
 | 2,048 | 4.89% | [1.74%, 19.93%] |
 
+**Reading Figure 3.** In panel B the dots give estimated incremental gains in millionths and the triangles mark simultaneous one-sided lower limits. Panel C uses dashed lines for the prespecified intervals and solid lines for the post hoc refinement. The original 512-row lower endpoint is −17.993573979…%. It appears as −17.99% to nearest in the tables here and −18.00% rounded down in the figure and paper. Both displays use the same estimate.
+
 The [new limits](decision-tables.md#post-hoc-bound-on-full-history-capture) round outward to 0.01 percentage point. Only the lower endpoints change before rounding. The two longer rules capture a positive but imprecisely estimated share. At 512 rows harm remains possible. The original decisions stand. These percentages do not establish which window is best or give a guarantee for raw loss.
 
 ## Can another method do better?
 
 Both boosting rules and randomized trees also cleared the best fixed action at both longer windows. Direct ridge and the policy tree never cleared it. At 512 none did. Boosting with extra features had the largest observed bounded reward among alternatives at every window. All 15 paired intervals comparing the primary rule to an alternative include zero. The data also leave the incremental benefit of enriching the boosting features unresolved. At both longer windows the primary rule had slightly lower raw risk than randomized trees but lower bounded reward.
 
-The [six history profiles](decision-tables.md#paired-gains-within-each-rule) support a direct gain for the primary rule, both boosting rules and randomized trees. The other two direct gains remain unresolved. No method clears the second step. Neither uniform stepwise improvement nor uniform net improvement follows. These comparisons concern one checkpoint and one synthetic design. They give no guarantee on weather data or on another model.
+The [six history profiles](decision-tables.md#paired-gains-within-each-rule) support both the first and direct gains for the primary rule, both boosting rules and randomized trees. The other two direct gains remain unresolved. No method clears the second step. Neither uniform stepwise improvement nor uniform net improvement follows. These comparisons concern one checkpoint and one synthetic design. They give no guarantee on weather data or on another model.
 
 ## Computational cost
 

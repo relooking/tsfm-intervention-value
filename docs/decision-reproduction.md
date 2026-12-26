@@ -14,9 +14,12 @@ Python 3.10 or later suffices. No weights, data downloads, model execution or fi
 python -m experiments.history_choice.planning
 python -m experiments.history_choice.evidence
 python -m experiments.history_choice.report
+python -m experiments.history_choice.companion
 python -m experiments.history_choice.limits > ../decision-limits.json
 python -m unittest discover -s tests
 ~~~
+
+The [companion command](../experiments/history_choice/companion.py) prints [menu, twin and fold results](decision-detail.md). It checks the axes and both margins of each transition matrix, bounded and raw gain totals, and the pooled frequencies from the [reported assignments](../experiments/history_choice/assignment.csv). Verifying the split within the two assignments, the finer W tie counts and the return weights from scratch requires the original paired records. The separate [supplement build](build-supplement.md) needs a local TeX installation.
 
 The [report](../experiments/history_choice/report.py) reads the [grouped scores](../experiments/history_choice/moments.json) and prints the three-window comparison, the 23 numbered statements, the opportunity and the six history profiles. Add `--write` to the report command to rebuild the detailed Markdown tables in place. The limits command exports all fold endpoints and benchmark comparisons as JSON. [Detailed tables](decision-tables.md) also show how often choices changed. See [the main reproduction commands](../README.md#run-offline) for the other studies.
 

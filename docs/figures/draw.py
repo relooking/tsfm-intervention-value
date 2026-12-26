@@ -2,7 +2,8 @@
 
 from pathlib import Path
 import math, fitz
-from collect import collect, oracle, weights
+from fractions import Fraction
+from collect import collect, decision_data, oracle, weights
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -12,6 +13,8 @@ here = Path(__file__).resolve().parent
 fig = here.parents[1] / "build" / "figures"
 fig.mkdir(parents=True, exist_ok=True)
 data = collect()
+study = decision_data()
+from experiments.history_choice.report import outward_pct
 for name, fn in [("R", "400Regular"), ("B", "700Bold")]:
     pdfmetrics.registerFont(TTFont(name, str(here / "fonts" / ("IBMPlexSans_" + fn + ".ttf"))))
 INK = "#112F43"
@@ -216,7 +219,7 @@ def top_left(x, y):
 
 
 def top_right(x, y):
-    head(x, y + 21, "2", "Does earlier context change the response?")
+    head(x, y + 21, "2", "Does context change the response?")
     past = [
         0,
         0.47,
@@ -300,7 +303,7 @@ def top_right(x, y):
         trace(x + 231, yy, 123, 15, suffix, TEAL, 2.6)
         arr(x + 365, yy, x + 378, yy, SUB, 1.7, 5)
         txt(x + 446, yy + 6, f"{data['loadings'][j]:.3f}", 19, 1, INK, "r")
-    txt(x, y + 124, "Chronos-2 responded more to the same signal.", 17, 1)
+    txt(x, y + 124, "Chronos-2 loading on the same signal", 17, 1)
     txt(x, y + 145, "The shaded recent history is identical.", 17, 0, SUB)
 
 
@@ -341,7 +344,7 @@ def central(x, y):
     for j, (lab, row) in enumerate([("No recurrence", "L"), ("Recurrence", "O")]):
         yy = y + 38 + 53 * j
         txt(x, yy + 6, lab, 16.6, 1)
-        for i, v in enumerate(data["percent"][row]):
+        for i, v in enumerate(study["matched_rates"][row]):
             a = xx + v * 45
             b = yy - 10 + i * 20
             col = [TEAL, ORANGE][i]
@@ -361,82 +364,213 @@ def central(x, y):
 
 
 def foot_left(x, y):
-    head(x, y + 21, 4, "Can older history change the choice?")
-    txt(x, y + 52, "Redraw 1,024", 16, 1, SKY)
-    txt(x + 130, y + 52, "Fix 1,024", 16, 1, TEAL)
-    rect(x + 112, y + 61, 112, 65, SOFT)
-    p1 = [0, 0.5, -0.4, -0.7, 0.32, 0.61, 0.23, 0.70, -0.34, 0.04, -0.67, -0.29, 0.21, 0.08, 0]
-    p2 = [0, -0.52, -0.7, 0.26, 0.3, 0.81, 0.63, 0.29, -0.21, 0.17, 0.60, 0.09, -0.3, -0.17, 0]
-    recent = [
-        0,
-        0.39,
-        0.2,
-        0.6,
-        0.35,
-        -0.65,
-        -0.42,
-        -0.14,
-        -0.38,
-        0.66,
-        0.23,
-        -0.52,
-        -0.63,
-        0.18,
-        0.61,
-    ]
-    for j, v in enumerate((p1, p2)):
-        yy = y + 78 + 31 * j
-        trace(x + 1, yy, 111, 14, v, SKY, 2.5)
-        trace(x + 112, yy, 108, 14, recent, TEAL, 2.5)
-    s, n = data["switches"]
-    txt(x + 248, y + 63, f"{s:,} of {n:,}", 26, 1)
-    txt(x + 248, y + 86, "pairs switched the", 17, 0, SUB)
-    txt(x + 248, y + 107, "preferred forecast.", 17, 0, SUB)
-    txt(x, y + 153, "Switch counts alone cannot measure the gain.", 16.5, 0, SUB)
+    head(x, y + 21, 4, "Can history guide the choice?", 21)
+    txt(x, y + 49, f"Paired ridge   ·   {study['n']:,} separate roots", 17, 0, SUB)
+    for j, (label, row) in enumerate(zip(STEP_LABELS[:2], study['windows'])):
+        yy = y + 79 + 30*j
+        txt(x, yy, label, 18, 1)
+        txt(x + 150, yy, "Gain supported" if row['lower'] > 0 else "Gain unresolved",
+            18, 1, TEAL if row['lower'] > 0 else SUB)
+    txt(x, y + 137, "The oldest rows still help an ideal chooser.", 17, 0, SUB)
 
 
 def foot_right(x, y):
     head(x, y + 21, 5, "Can adjustment reverse the ranking?")
-    txt(x, y + 51, "Amplification at 21 German stations", 17, 0, SUB)
-    base = x + 259
-    line(base, y + 62, base, y + 128, SUB, 1.6)
+    txt(x, y + 49, "Loss saved by G at 21 German stations", 17, 0, SUB)
+    base = x + 250
+    line(base, y + 60, base, y + 114, SUB, 1.6)
     for j, (lbl, value) in enumerate(zip(["As issued", "Adjusted"], data["german_percent"])):
-        yy = y + 79 + j * 34
+        yy = y + 72 + j * 30
         txt(x, yy + 6, lbl, 17, 1)
         a = base + value * 27
         line(base, yy, a, yy, TEAL, 3.3)
         mark(a, yy, 5, TEAL)
         txt(a + (12 if j else -12), yy + 6, num(value, 2) + "%", 18, 1, TEAL, "l" if j else "r")
+    txt(x, y + 137, "At 19 sites, only the adjusted sign is clear.", 17, 0, SUB)
 
 
 def fig1():
-    begin("five-questions", 634, "Does giving useful series more weight improve forecasts?")
-    top_left(5, 2)
-    top_right(502, 2)
-    line(478, 2, 478, 147)
-    join(157)
-    rect(0, 189, 960, 250, FAINT)
-    line(0, 189, 960, 189, INK, 2.5)
-    head(17, 223, 3, "Should we amplify useful companion series?", 23)
-    txt(941, 222, "18,432 paired histories", 18, 1, SUB, "r")
-    reference(19, 258)
-    line(437, 247, 437, 399, GRID, 1.6)
-    central(456, 258)
-    rect(0, 405, 960, 39, INK)
-    txt(
-        480,
-        431,
-        "The optimal gain is 0.05413 in both tasks. Amplification helps in one and hurts in the other.",
-        18,
-        1,
-        WHT,
-        "c",
-    )
-    join(446, False)
-    foot_left(5, 477)
-    foot_right(502, 477)
-    line(478, 491, 478, 627)
-    txt(502, 630, "With 19 stations, the issued ranking is uncertain.", 16.5, 0, SUB)
+    begin("five-questions", 672, "From predictive information to intervention value")
+    top_left(6, 1)
+    top_right(501, 1)
+    line(478, 0, 478, 149)
+    join(156)
+    txt(18, 187, "Hold the information fixed", 17, 1, SKY)
+    txt(941, 187, "Test the effect on loss", 17, 1, SKY, "r")
+    rect(0, 195, 960, 252, FAINT)
+    line(0, 195, 960, 195, INK, 2.5)
+    head(17, 227, 3, "Should useful series receive more weight?", 23)
+    txt(941, 226, "18,432 fresh matched pairs", 18, 1, SUB, "r")
+    reference(19, 262)
+    line(437, 248, 437, 399, GRID, 1.6)
+    central(456, 262)
+    rect(0, 415, 960, 40, INK)
+    txt(480, 442, takeaway(), 18, 1, WHT, "c", 938)
+    join(457, False)
+    txt(18, 488, "Choose among forecasts", 17, 1, SKY)
+    txt(941, 488, "Adjust each forecast", 17, 1, SKY, "r")
+    foot_left(6, 501)
+    foot_right(501, 501)
+    line(478, 501, 478, 639)
+    txt(480, 667, "Arrows motivate questions across studies. They do not imply causation.", 16, 0, SUB, "c")
+    finish()
+
+
+def takeaway():
+    k, full = oracle()
+    return (f"Equal optimal gain ({k*(1-full):.8f}). Scaling (C3) reproduces "
+            f"{100*study['scale_ratio']:.2f}% of the contrast in absolute savings.")
+
+
+STEP_LABELS = ("512 → 1,024", "1,024 → 2,048", "512 → 2,048")
+
+
+def history_sketch(x, y):
+    # Shared segments are drawn from exactly the same schematic coordinates.
+    txt(x, y, "Three histories per root", 18, 1)
+    txt(x + 420, y, "Weight", 16, 1, SUB, "r")
+    rect(x + 211, y + 9, 75, 58, "#E4ECF6")
+    rect(x + 286, y + 9, 75, 88, SOFT)
+    for i, label in enumerate(["Twin 1", "Twin 2", "Third"]):
+        yy = y + 23 + i*30
+        txt(x, yy + 6, label, 17)
+        txt(x + 416, yy + 6, ["¼", "¼", "½"][i], 19, 1, INK, "r")
+        for j in range(4):
+            seed = 0 if j == 3 or (j == 2 and i < 2) else 1 + i
+            v = [math.sin(k*math.pi/16)*math.sin((j+2)*k*.39+seed*2) for k in range(17)]
+            color = TEAL if j == 3 else SKY if j == 2 and i < 2 else SUB
+            trace(x + 61 + j*75, yy, 75, 11, v, color, 2.2)
+    txt(x, y + 119, "Twins share 1,024 rows. All share the last 512.", 17, 0, SUB)
+
+
+def windows(x, y):
+    txt(x, y, "Rows visible to paired ridge", 18, 1)
+    txt(x + 403, y, "Origin", 16, 1, SUB, "c")
+    line(x + 403, y + 9, x + 403, y + 96, INK, 2)
+    for i, row in enumerate(study['windows']):
+        width = 315 * row["rows"] / 2048
+        yy = y + 23 + i*30
+        txt(x, yy + 6, f"{row['rows']:,}", 18, 1)
+        rect(x + 88, yy - 8, 315, 16, FAINT)
+        rect(x + 403 - width, yy - 8, width, 16, [TEAL, SKY, INK][i])
+    txt(x, y + 119, "Chronos-2 sees all 2,048 rows in every case.", 17, 0, SUB)
+
+
+def gain_marks(origin, scale, y, row):
+    x = origin + row['gain'] * scale
+    a = origin + row['lower'] * scale
+    line(a, y, x, y, SKY, 2)
+    mark(a, y, 6, SKY, "t", False, 2.5)
+    mark(x, y, 6, INK)
+
+
+def share_marks(origin, scale, y, row):
+    for j, key in enumerate(("original", "refined")):
+        a, b = [origin + v*100*scale for v in row[key]]
+        color = SUB if j == 0 else TEAL
+        yy = y + 16*j - 8
+        line(a, yy, b, yy, color, 2.6 if not j else 4, () if j else (6, 5))
+        for x in (a, b):
+            line(x, yy - 5, x, yy + 5, color, 2.1)
+        mark(origin + row['share']*100*scale, yy, 4.2, INK, "o", j == 1, 2)
+
+
+def grid(origin, scale, ticks, top, bottom):
+    for t in ticks:
+        x = origin + scale*t
+        line(x, top, x, bottom, INK if t == 0 else LITE, 1.8 if t == 0 else 1.1)
+        txt(x, bottom + 20, axisnum(t), 16, int(t == 0), SUB, "c")
+
+
+def signed_lower(row):
+    return num(math.floor(Fraction(row["lower"])*100)/100, 2)
+
+
+def interval_text(row, key):
+    lo, hi = row[key]
+    return "[" + outward_pct(lo)[:-1] + ", " + outward_pct(hi, upper=True)[:-1] + "]"
+
+
+def memory():
+    begin("decision-memory", 648, "How much does seeing more history help paired ridge?")
+    head(6, 22, "A", "A fixed forecast origin, three views for the chooser", 22)
+    txt(948, 22, f"{study['n']:,} roots   ·   Schematic", 17, 1, SUB, "r")
+    history_sketch(12, 55)
+    line(476, 38, 476, 178)
+    windows(507, 55)
+    rect(0, 189, 960, 204, FAINT)
+    head(8, 217, "B", "Gain from a longer history", 22)
+    txt(947, 217, "Bounded expected pinball loss saved   ·   millionths", 18, 1, SUB, "r")
+    txt(14, 248, "Visible rows", 17, 1, SUB)
+    for x, symbol, label in [(713, "o", "Gain"), (806, "t", "95% lower limit")]:
+        mark(x, 242, 5, INK if symbol == "o" else SKY, symbol, symbol == "o", 2)
+        txt(x + 13, 248, label, 17, 1, SUB)
+    grid(332, 2.15, [-60, 0, 60, 120, 160], 250, 362)
+    for i, row in enumerate(study['windows']):
+        y = 267 + i*39
+        txt(14, y + 6, STEP_LABELS[i], 18, 1)
+        gain_marks(332, 2.15, y, row)
+        txt(773, y + 6, num(row["gain"], 2), 18, 1, INK, "r")
+        txt(936, y + 6, signed_lower(row), 18, 1, SKY, "r")
+    head(8, 424, "C", "Share of full-history opportunity captured over the best fixed choice", 22)
+    txt(948, 424, "Percent", 17, 1, SUB, "r")
+    txt(14, 456, "Rows", 17, 1, SUB)
+    txt(161, 456, "Share", 17, 1, SUB, "r")
+    for x, label, c, dash in [(637, "Prespecified", SUB, (6,5)), (811, "Post hoc", TEAL, ())]:
+        line(x, 450, x + 26, 450, c, 3, dash)
+        txt(x + 34, 456, label, 17, 1, c)
+    grid(395, 9.5, [-20, -10, 0, 10, 20], 461, 582)
+    for i, row in enumerate(study['windows']):
+        y = 479 + i*42
+        txt(14, y + 6, f"{row['rows']:,}", 18, 1)
+        txt(161, y + 6, num(row['share']*100, 2), 18, 1, INK, "r")
+        share_marks(395, 9.5, y, row)
+        txt(772, y + 6, interval_text(row, "original"), 17.5, 0, SUB, "r")
+        txt(945, y + 6, interval_text(row, "refined"), 17.5, 1, TEAL, "r")
+    rect(0, 612, 960, 36, INK)
+    txt(480, 636, "Both bands use the same simultaneous 95% guarantee. Neither longer window is established as best.",
+        17, 1, WHT, "c")
+    finish()
+
+
+def memory_mobile():
+    begin("decision-memory-mobile", 1188, "Choosing with a longer history", 480)
+    head(12, 30, "A", "Three views, one origin", 23)
+    txt(14, 59, f"{study['n']:,} separate roots   ·   Schematic", 18, 0, SUB)
+    history_sketch(21, 100)
+    windows(21, 262)
+    rect(0, 408, 480, 338, FAINT)
+    head(12, 440, "B", "Gain from a longer history", 22)
+    txt(16, 470, "Bounded pinball loss saved in millionths", 18)
+    mark(24, 492, 5, INK)
+    txt(39, 499, "Gain", 18, 1)
+    mark(137, 492, 6, SKY, "t", False, 2.5)
+    txt(152, 499, "One-sided 95% lower limit", 18, 1, SKY)
+    grid(155, 1.8, [-60, 0, 60, 120, 160], 517, 710)
+    for i, row in enumerate(study['windows']):
+        y = 565 + i*64
+        rect(0, y - 40, 480, 23, FAINT)
+        txt(15, y - 22, STEP_LABELS[i], 19, 1)
+        txt(314, y - 22, num(row["gain"], 2), 19, 1, INK, "r")
+        txt(460, y - 22, signed_lower(row), 19, 1, SKY, "r")
+        gain_marks(155, 1.8, y, row)
+    head(12, 781, "C", "Full-history opportunity captured", 22)
+    txt(15, 811, "Share over the best fixed choice in percent", 18)
+    for x, label, c, dash in [(16, "Prespecified", SUB, (6,5)), (246, "Post hoc", TEAL, ())]:
+        line(x, 838, x + 25, 838, c, 3, dash)
+        txt(x + 35, 844, label, 18, 1, c)
+    grid(225, 9.5, [-20, -10, 0, 10, 20], 862, 1086)
+    for i, row in enumerate(study['windows']):
+        y = 911 + i*79
+        rect(0, y - 44, 480, 24, WHT)
+        txt(12, y - 25, f"{row['rows']:,} rows", 17, 1)
+        txt(164, y - 25, num(row["share"]*100, 2), 17, 1, INK, "r")
+        txt(319, y - 25, interval_text(row, "original"), 17, 0, SUB, "r")
+        txt(468, y - 25, interval_text(row, "refined"), 17, 1, TEAL, "r")
+        share_marks(225, 9.5, y, row)
+    rect(0, 1127, 480, 61, INK)
+    txt(240, 1150, "Both bands use the same 95% guarantee.", 18, 1, WHT, "c")
+    txt(240, 1176, "Neither longer window is established as best.", 18, 1, WHT, "c")
     finish()
 
 
@@ -611,7 +745,7 @@ def stations(x, y, pop):
                     txt(px, yy + 5.5, num(val), 16.4, 1, TEAL, "l" if right else "r")
 
 
-def fig3():
+def germany():
     begin(
         "german-sensitivity",
         290,
@@ -737,23 +871,28 @@ def earlier():
 
 
 def mobile():
-    begin("five-questions-mobile", 1203, "Five questions about forecast decisions", 520)
-    top_left(24, 12)
+    begin("five-questions-mobile", 1286, "From predictive information to intervention value", 520)
+    top_left(24, 10)
     line(24, 174, 496, 174)
     top_right(24, 186)
-    rect(0, 350, 520, 428, FAINT)
-    line(0, 350, 520, 350, INK, 2.4)
-    head(17, 386, 3, "Should we amplify useful companion series?", 21)
-    reference(46, 428)
-    line(17, 574, 503, 574)
-    central(12, 604)
-    txt(260, 765, "18,432 paired histories, averaged over both lengths", 17, 1, SUB, "c")
-    rect(0, 778, 520, 44, INK)
-    txt(260, 806, "The optimal gain is 0.05413 in both tasks.", 19, 1, WHT, "c")
-    foot_left(24, 836)
-    line(24, 1004, 496, 1004)
-    foot_right(24, 1016)
-    txt(24, 1174, "With 19 stations, the issued ranking is uncertain.", 17, 0, SUB)
+    arr(28, 349, 28, 375)
+    txt(49, 370, "Hold information fixed and compare losses.", 19, 1, SKY)
+    rect(0, 390, 520, 425, FAINT)
+    head(14, 424, 3, "Should useful series receive more weight?", 21)
+    reference(46, 462)
+    line(17, 608, 503, 608)
+    central(12, 638)
+    txt(260, 804, "18,432 fresh matched pairs across both lengths", 18, 1, SUB, "c")
+    rect(0, 816, 520, 92, INK)
+    a, b = takeaway().split(". Scaling")
+    txt(260, 840, a, 19, 1, WHT, "c")
+    mid, end = b.split(" of the ")
+    txt(260, 868, "Scaling" + mid, 19, 1, WHT, "c")
+    txt(260, 894, "of the " + end, 19, 1, WHT, "c")
+    foot_left(24, 925)
+    line(24, 1082, 496, 1082)
+    foot_right(24, 1094)
+    txt(260, 1270, "Arrows indicate motivation across separate studies.", 17, 0, SUB, "c")
     finish()
 
     begin("intervention-design-mobile", 403, "Illustrative target and companion weights", 426)
@@ -852,5 +991,7 @@ if __name__ == "__main__":
     fig2()
     contrast()
     earlier()
-    fig3()
+    germany()
+    memory()
+    memory_mobile()
     mobile()

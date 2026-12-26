@@ -20,7 +20,9 @@ Dividing the cross-task change in **absolute loss savings** for scaling the whol
 
 ## Can older history change the choice?
 
-After fixing the last 1,024 observations and the assigned condition, we sampled the earlier 1,024 observations again. In this exploratory comparison, the preferred forecast changed in 998 of 4,096 pairs. A separate comparison that imposed different earlier histories from two specified distributions produced 1,445 switches. Neither count measures how much a decision maker would save. [Check the conditional cost calculation](redraw.md). That depends on the cost of choosing incorrectly. The additional value of seeing 1,024 recent observations instead of 512 remains unresolved.
+In the [four-action study](decision-results.md), N and G traded places between twins on 4,635 of 18,432 roots. Even frequent changes can cost little. Paired ridge made a supported gain from 512 to 1,024 rows. Its second step remained unresolved despite positive remaining ideal value. The forecaster always saw 2,048 rows.
+
+In an earlier study, after fixing the last 1,024 observations and the assigned condition, we sampled the earlier 1,024 observations again. In this exploratory comparison, the preferred forecast changed in 998 of 4,096 pairs. A separate comparison that imposed different earlier histories from two specified distributions produced 1,445 switches. Neither count measures how much a decision maker would save. [Check the conditional cost calculation](redraw.md). That depends on the cost of choosing incorrectly. That exploratory sample alone left the value of the first step unresolved.
 
 ## Does adjustment change the ranking?
 
@@ -35,7 +37,7 @@ python -m pip install -r docs/figures/requirements.txt
 python docs/figures/draw.py
 ```
 
-The optional renderer writes twelve layouts as PDF, SVG and PNG under `build/figures/`. Compare the PNGs with [the displayed files](figures/). The PDF and SVG versions retain vector paths. Font rendering can vary across environments. The renderer uses the included [IBM Plex Sans](figures/fonts/OFL.txt) regular and bold files. The [Inter notice](figures/Inter-OFL.txt) accompanies earlier artwork.
+The optional renderer writes fourteen layouts as PDF, SVG and PNG under `build/figures/`. Compare the PNGs with [the displayed files](figures/). The PDF and SVG versions retain vector paths. Font rendering can vary across environments. The renderer uses the included [IBM Plex Sans](figures/fonts/OFL.txt) regular and bold files. The [Inter notice](figures/Inter-OFL.txt) accompanies earlier artwork.
 
 | Paper display | Data and interpretation |
 | --- | --- |
@@ -43,7 +45,8 @@ The optional renderer writes twelve layouts as PDF, SVG and PNG under `build/fig
 | Section 4 · [Four operations](controls.md#four-ways-to-compute-the-same-heads-output) | Illustrative weights at a common input. The self weight and the recurrence coefficient play different roles. |
 | Figure 2 · [Matched effects](fresh-results.md) | [Initial summaries](../data/matched.json) and the [new risk tables](fresh-results.md#four-risks-on-the-same-histories) give the pooled estimates and reported paired limits. The new S, C and B means use both lengths at full precision. W savings and pooled marginal limits use the displayed precision. |
 | Section 4.2 · [Paired changes](fresh-results.md#how-does-recurrence-change-the-context-effect) | The [paired record](threeway.json) supplies length-specific means, direct change intervals and the O minus L gap in B averaged over lengths. Plot the 10,000-draw limits for each contrast itself. |
-| Table 3 · [Earlier history](studies.md#history-future-and-decision-memory) | [Joint task summaries](../data/history.json) give N, G and C3 risks in that order. Compute each difference before rounding. The conditional redraw count in Figure 1 comes from a separate comparison. |
-| Figure 3 · [German stations](evidence.md#german-analyses) | [Joint risks and covariances](../data/germany.json) give all 20 points and their five-design-SE limits. Check `{21,19}/S/{raw,ols,olsMean,pin,pinMean}/{G,C}` in `build/german.csv`. C denotes C3 here. |
+| Table 3 · [Earlier history](studies.md#history-future-and-decision-memory) | [Joint task summaries](../data/history.json) give N, G and C3 risks in that order. Compute each difference before rounding. The redraw study is separate. |
+| Figure 3 · [Decision memory](decision-results.md) | [Grouped scores](../experiments/history_choice/moments.json) give paired increments for the primary rule in millionths. Filled circles are estimates and triangles are simultaneous lower limits. Dashed prespecified intervals and solid post hoc intervals compare capture of the same full-history opportunity. [Numerical details](decision-tables.md). |
+| Figure 4 · [German stations](evidence.md#german-analyses) | [Joint risks and covariances](../data/germany.json) give all 20 points and their five-design-SE limits. Check `{21,19}/S/{raw,ols,olsMean,pin,pinMean}/{G,C}` in `build/german.csv`. C denotes C3 here. |
 
-The plots multiply absolute savings by 1,000. The map uses percentages for the intervention and adjustment comparisons. A positive saving means lower loss. The synthetic and weather studies use different scoring units. [Study designs and scales](studies.md) · [Source credits](../THIRD_PARTY.md)
+Matched and weather plots multiply absolute savings by 1,000. The map uses percentages for the intervention and adjustment comparisons. A positive saving means lower loss. The synthetic and weather studies use different scoring units. [Study designs and scales](studies.md) · [Source credits](../THIRD_PARTY.md)

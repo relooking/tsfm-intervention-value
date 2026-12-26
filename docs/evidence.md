@@ -4,6 +4,8 @@
 
 ## Where to find each result
 
+The [Technical Supplement](technical-supplement.pdf) collects detailed results and uncertainty calculations. Use the [question index](paper-map.md) to find its tables, the [editable source and build guide](build-supplement.md) to rebuild it, and the [menu, twin and fold tables](decision-detail.md) to check action frequencies and units.
+
 The [historical redraw table](redraw.md) reproduces the decision bounds from grouped observations. Use the [three-window results](decision-results.md) to compare fitted rules, fixed actions and a full-information oracle in a separate sample. The [offline calculation](decision-reproduction.md) uses grouped paired scores.
 
 A model can benefit from seeing another series yet lose accuracy when that series gets more weight. To follow the comparison from inputs to forecast loss, use the [five-question map](five-questions.md) or go directly to a result below.
