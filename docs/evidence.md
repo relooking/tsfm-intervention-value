@@ -4,7 +4,7 @@
 
 ## Where to find each result
 
-The [historical redraw table](redraw.md) reproduces the decision bounds from grouped observations. For the separate [three-window design](decision-methods.md), only the input checks and [artificial examples](decision-reproduction.md) are available. No scientific forecasts were issued for that design.
+The [historical redraw table](redraw.md) reproduces the decision bounds from grouped observations. Use the [three-window results](decision-results.md) to compare fitted rules, fixed actions and a full-information oracle in a separate sample. The [offline calculation](decision-reproduction.md) uses grouped paired scores.
 
 A model can benefit from seeing another series yet lose accuracy when that series gets more weight. To follow the comparison from inputs to forecast loss, use the [five-question map](five-questions.md) or go directly to a result below.
 
@@ -19,7 +19,7 @@ A model can benefit from seeing another series yet lose accuracy when that serie
 ### Can extra observations guide the choice?
 
 - [Explore the original 4,096 conditional pairs](redraw.md). Check the four recovered moments, the switch counts and the distinction between an ideal bound and a trained decision.
-- [Follow the separate three-window design](decision-methods.md). All four forecasters receive 2,048 rows. Only the observations available to the chooser vary.
+- [Check the design of the three-window study](decision-methods.md). All four forecasters receive 2,048 rows. Only the observations available to the chooser vary.
 
 ### What else could explain the result?
 

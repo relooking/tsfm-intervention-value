@@ -2,7 +2,7 @@
 
 [Run the calculations](decision-reproduction.md) · [Earlier redraw study](redraw.md)
 
-**Study status.** The inputs passed two independent replays. A transfer failure stopped the study before model qualification. No forecasts, fitted rules or estimates were obtained. This page describes the design. The [historical study](redraw.md) has separate measurements and cannot answer the new comparisons.
+[Results for all six rules](decision-results.md) · [Paired uncertainty and transitions](decision-tables.md)
 
 A sensor records 2,048 observations. Four forecasts already use the full record. Now imagine a separate rule that must choose one forecast without seeing any of the four outputs. Does giving **that rule** a longer record change what it chooses, and are the changes worth their cost?
 
@@ -10,7 +10,7 @@ Three examples separate the questions. Suppose the only alternatives are native 
 
 ## One draw, three displays
 
-The planned synthetic study uses a new sample. Each of 18,432 independent roots contains three related histories. It is separate from the [18,432 matched pairs](fresh-results.md) and from the exploratory [4,096 historical redraws](redraw.md). We set the design after seeing the exploratory work and fixed the methods before generating these new data. The analysis assumes independent roots conditional on the balanced allocation.
+The four-action study uses its own synthetic sample. Each of 18,432 independent roots contains three related histories. It is separate from the [18,432 matched pairs](fresh-results.md) and from the exploratory [4,096 historical redraws](redraw.md). We set the design after seeing the exploratory work and fixed the methods before generating these new data. The analysis assumes independent roots conditional on the balanced allocation.
 
 We use the [conditional Gaussian construction](redraw.md#why-the-redraw-has-the-required-law), with recent recurrence 0.6. Earlier observations come from law L (recurrence 0) or O (0.6). Write R for the last 512 rows, F for the last 1,024 and D for the complete 2,048. A root has the following structure.
 
@@ -20,7 +20,7 @@ We use the [conditional Gaussian construction](redraw.md#why-the-redraw-has-the-
 | Twin | Same | R | A | New prefix given A and law | ¼ |
 | Third | Opposite | R | B | Prefix given B and opposite law | ½ |
 
-A and B each extend R by 512 earlier rows. They use independent conditional draws. The third display balances the two older laws. It is excluded from twin comparisons. Equal root weights give the target mixture. Inference uses **one root** per observation. Each evaluation fold has 4,608 roots per assigned law, half on each device. No root spans batches, folds or devices.
+A and B each extend R by 512 earlier rows. They use independent conditional draws. The third display balances the two older laws. It is excluded from twin comparisons. Equal root weights give the target mixture. Inference uses **one root** per observation. Each evaluation fold has 4,608 roots per assigned law, half on each device. Each root belongs to one fold and one device rank. Its 12 forecasts use the same group of 16 roots in separate calls for each display and action. Groups never cross folds.
 
 ## Four forecasts, one score
 
@@ -34,9 +34,9 @@ Let dₐ be the loss of N minus the loss of a for one member. The bounded reward
 
 ## How the rules learn
 
-Each direction trains on 9,216 roots and predicts the other 9,216. This procedure has been tested on artificial examples only. Root assignments are fixed first. The training sample alone determines centering, population standard deviations (floor 10⁻⁸), parameters, splits and bins. No rule takes a true side, ordinal, fold, device, model output or realized loss as an input at prediction time. Exact ties take the earliest available action. The estimand averages performance of these two trained rules on new roots from this mixture. It does not describe a refit on all the data.
+Each direction trains on 9,216 roots and predicts the other 9,216. Root assignments are fixed first. The training sample alone determines centering, population standard deviations (floor 10⁻⁸), parameters, splits and bins. No rule takes a true side, ordinal, fold, device, model output or realized loss as an input at prediction time. Exact ties take the earliest available action. The estimand averages performance of these two trained rules on new roots from this mixture. It does not describe a refit on all the data.
 
-**Primary rule.** From R take the last 16 rows of all three channels and the means and standard deviations over the last 32, 128 and 512 rows. Standardize the 66 columns once across distinct training roots. With F available, use the preceding 512 rows to compare squared recurrence errors at 0 and 0.6, using lags 8 and 16 and both companion terms. Strictly lower error at 0.6 selects the recurrent class. The inferred class can be wrong.
+**Primary rule (paired ridge).** From R take the last 16 rows of all three channels and the means and standard deviations over the last 32, 128 and 512 rows. Standardize the 66 columns once across distinct training roots. With F available, use the preceding 512 rows to compare squared recurrence errors at 0 and 0.6, using lags 8 and 16 and both companion terms. Strictly lower error at 0.6 selects the recurrent class. The inferred class can be wrong.
 
 Fit three reward regressions jointly within each inferred class, with an unpenalized intercept and ridge penalty 0.01 on the slopes in the mean squared objective. Supply two examples per training root, the twin average and the third reward. An empty class uses the pooled mean. With R only, average the two class predictions before taking the best action. With F, use the selected class prediction.
 

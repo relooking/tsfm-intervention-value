@@ -1,10 +1,10 @@
 # Reproducing the history comparison
 
-[Planned comparisons](decision-methods.md) · [Earlier redraws](redraw.md) · [Separate matched study](fresh.md)
+[Study design](decision-methods.md) · [Earlier redraws](redraw.md) · [Separate matched study](fresh.md)
 
-**No scientific result is available for this design.** Both checks of the 18,432 synthetic roots passed. Input transfer stopped before model qualification or forecasting. There is no original score directory, selector fit or scientific moment file. The examples below test code only.
+**[Results for 18,432 roots](decision-results.md).** Check the calculations from grouped data with Python alone. To audit how a decision was made, you need the underlying histories, fitted decisions and paired scores. To rerun the model, use a separate numerical environment and the explicit commands in step 4.
 
-Run from the checkout root. The first route checks the historical arithmetic. Use fresh private output directories for any work with individual histories. No command here provisions computing resources.
+Run from the checkout root. The first route checks both the earlier redraws and the separate four-action study. Use fresh private output directories for any work with individual histories. No command here provisions computing resources.
 
 ## 1. Check the summaries offline
 
@@ -13,14 +13,16 @@ Python 3.10 or later suffices. No weights, data downloads, model execution or fi
 ~~~sh
 python -m experiments.history_choice.planning
 python -m experiments.history_choice.evidence
+python -m experiments.history_choice.report
+python -m experiments.history_choice.limits > ../decision-limits.json
 python -m unittest discover -s tests
 ~~~
 
-These commands check the historical redraw calculations, matched intervals, effects and weather calendar. Use [the main reproduction commands](../README.md#run-offline) for the other experiments. The earlier deterministic outputs are separate.
+The [report](../experiments/history_choice/report.py) reads the [grouped scores](../experiments/history_choice/moments.json) and prints the three-window comparison, the 23 numbered statements, the opportunity and the six history profiles. Add `--write` to the report command to rebuild the detailed Markdown tables in place. The limits command exports all fold endpoints and benchmark comparisons as JSON. [Detailed tables](decision-tables.md) also show how often choices changed. See [the main reproduction commands](../README.md#run-offline) for the other studies.
 
 A fold score stores the evaluation count, sum and squared sum of the **paired normalized** score, signed scale in single-pinball loss units and unnormalized raw total. Multiply the normalized mean by the scale. A negative scale encodes an upper endpoint. The joint scores include the covariance contribution automatically. For example, the normalized net sum of squares is the sum of the two normalized step sums of squares plus twice their product sum. The stored products use a common divisor of 0.020 per factor. Raw products have squared loss units. Side summaries contain unnormalized bounded and raw sums. Action order is N, G, C3, W. Mass is measured in root equivalents. The arrays aggregate over roots and cannot verify individual pairings, recover training decisions or establish how the inputs were generated.
 
-See the [definitions](decision-methods.md#which-uncertainty-statements-hold-together) and [implementation](../experiments/history_choice/moments.py). With a complete set of grouped inputs, the standard-library calculator in step 2 evaluates the 23 planned statements, oracle bounds, 15 challenger comparisons and all 18 within-rule history changes.
+See the [definitions](decision-methods.md#which-uncertainty-statements-hold-together) and [implementation](../experiments/history_choice/moments.py). The standard-library calculator in step 1 evaluates all 18 paired within-rule changes and 15 comparisons against alternative selectors without fitting any models.
 
 ## 2. Test the sampler and rules without a model
 
@@ -35,13 +37,13 @@ python -m experiments.history_choice.limits ../toy.json
 python -m experiments.history_choice.rescore fixture ../toy-fit
 ~~~
 
-The [arithmetic example](../experiments/history_choice/example.py) repeats four invented payoff patterns. One rule improves at both steps, one loses at the middle window and a third always chooses native. The example creates a labeled file for the next command. All numbers printed by that command refer only to this illustration. Always pass the file explicitly. The final command times the separate 1,024-root fitting fixture.
+The [arithmetic example](../experiments/history_choice/example.py) repeats four invented payoff patterns. One rule improves at both steps, one loses at the middle window and a third always chooses native. The example creates a labeled file for the next command. All numbers printed by that command refer only to this illustration. Pass the toy file explicitly. Without an argument the calculator reads the study summaries. The final command times the separate 1,024-root fitting fixture.
 
 The diagnostics test the conditional Gaussian law and display rounding. The challenges exercise the generator, forecast transport and decision path, including training isolation. Artificial tests are independent of the study. They cannot establish accuracy on unseen observations. See the [earlier paired CSV route](redraw.md#checking-the-calculation) for archived historical rescoring from authorized gaps.
 
 ## 3. Rescore or benchmark an existing complete run
 
-This CPU route would require a separately completed full run, such as the output of step 4. It does not need the model. The simulation key is private. No individual forecasts or paired losses are distributed. Use the same numerical environment as in step 2.
+This CPU route takes a complete set of separately provided outputs, or the result of step 4. It does not need the model. The simulation key is private. No individual forecasts or paired losses are distributed. Use the same numerical environment as in step 2.
 
 * The bank contains `histories.npy` (18,432 × 3 × 2,048 × 3, float32, target then companions), `allocation.npy` (assigned law, evaluation fold and device for each root) and `roots.jsonl` (ordered root bindings).
 * The forecast directory must contain the qualification and completion records and 48 pairs of binary and JSON files in the [specified layout](../experiments/history_choice/wire.py). Each binary block has 384 roots, three members, four actions, three channels, 21 model quantiles and 32 positions in little-endian float32. Each rank processes its roots in increasing ordinal order within fold 0 then fold 1. Verify the input and output manifests against the custodian's approved copies first.
@@ -66,7 +68,7 @@ python -m experiments.history_choice.generate ../bank --seed-file ../draw.key --
 python -c "from pathlib import Path; from experiments.history_choice.wire import prepare; prepare(Path('../bank'),Path('../inputs'))"
 ~~~
 
-The last step packs displayed values losslessly on the 2⁻¹⁶ grid and checks round trips. Only the packed inputs are needed for model execution. Keep the key and allocation on the CPU host.
+The last step packs displayed values losslessly on the 2⁻¹⁶ grid and checks round trips. The standalone model worker needs the packed inputs and layout file. Keep the key and allocation on the CPU host.
 
 On an already provisioned Linux system with two full H100 SXM 80 GB devices, use a separate Python 3.12.10 environment. Obtain the public [Chronos-2 checkpoint](https://huggingface.co/amazon/chronos-2/tree/29ec3766d36d6f73f0696f85560a422f50e8498c) subject to its terms. The fetch below checks both files against [the pinned hashes](../experiments/chronos2_matched/protocol.py). Omit that command if the exact files already exist locally.
 
@@ -86,4 +88,12 @@ python -m experiments.history_choice.issue ../model ../inputs ../outputs --cutof
 
 The [worker](../experiments/history_choice/issue.py) checks loaded state, physical devices, FP32 settings, grouping, forward and inverse normalization, all four edits, singleton agreement, batch independence and throughput before issuing scientific predictions. It tries 16, 8, 4, 2 and 1 in order. Predictions use eager attention, one replica per device and deterministic operations. A different driver, device, batch shape or numerical stack can alter the last bits and near ties. The study protocol also required a separate host acknowledgment after verification of the technical outputs. The standalone command runs locally without that external controller. Never analyze a partial bank. Transfer verified complete output files back to the CPU system, then use step 3.
 
-The full two-device procedure has not passed live qualification in this study. CPU checks and artificial fixtures cannot establish device parity or throughput. Recomputing a bound from sufficient statistics, rescoring archived predictions and issuing new predictions answer different reproducibility questions.
+## 5. What was checked in the study
+
+The original transfer stopped before any scientific prediction. To recover the same bank, the CPU generator reconstructed it from the previously committed study key. Two independent readers compared the ordered histories, common normalization inputs and 48 blocks against the host originals. All matched exactly. The generator exited before model execution. An independent draw in step 4 will have different hashes.
+
+Two interruptions during return left some completed work unavailable. A dated operational amendment allowed deterministic recovery of missing outputs only, before any scientific readout. Each recovery rechecked the complete inputs and repeated qualification on two H100 SXM 80 GB devices. We used the same batch size of 16, checkpoint, numerical libraries, action order and assignment. Host driver patch versions differed. Four technical arrays and the digests of all six timed fixture runs agreed exactly. This is evidence of numerical continuity on those fixtures. The unavailable scientific bytes cannot all be compared.
+
+We retained 46,080 forecasts from the first productive run and 35,328 from the next. The final run supplied 139,776. For one block we retained the first 256 roots and computed only the last 128 on the original batch boundary. The reassembled block matched its original full SHA-256. The host verified the disjoint union before scoring. Each of the 221,184 keys contributes once. Physical attempts exceeded the 13,824 forward calls represented by that union. The precise number is unknown. The qualification calls are separate.
+
+The original study used a private delivery and verification process. The public commands implement the scientific procedure for an uninterrupted run. They do not operate rented resources, retrieve previous outputs or grant access to restricted records. Two CPU implementations checked the same forecast bank. They share numerical libraries, so agreement cannot independently validate the library algorithms.

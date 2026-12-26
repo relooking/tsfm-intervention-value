@@ -73,4 +73,4 @@ For access-controlled paired records, run `python -m experiments.history_choice.
 | `G_L`, `G_O`, `G_far` | Raw G savings for both common-donor originals and the assigned redraw |
 | `C3_L`, `C3_O`, `C3_far` | Corresponding raw C3 savings |
 
-No individual records or simulation keys are distributed. The [separate proposed experiment](decision-methods.md) adds W and changes the visible history of a learned rule. Input transfer failed before model qualification. No forecasts or estimates were obtained for that design.
+No individual records or simulation keys are distributed. A [separate four-action experiment](decision-results.md) adds W and varies the history visible to the learned selector. Its 18,432 roots are independent of this exploratory sample.
