@@ -103,6 +103,16 @@ The oracle can choose separately for every display. The first interval measures 
 | 1024 | [−12.18%, 20.17%] | [2.33256, 2.95220] | [0.00000, 2.49237] | [0.00000, 2.52266] | unresolved |
 | 2048 | [−12.48%, 19.93%] | [2.33967, 2.96005] | [2.63172, 2.92190] | [2.33967, 2.96005] | [−12.48%, 19.93%] |
 
+## Post hoc bound on full-history capture
+
+For paired ridge only, intersect the original capture interval above with the lower limit implied by the paired gain over the best constant. Both hold on the same simultaneous 95% event. The original table and point estimates round to nearest. In this panel lower limits round down and upper limits round up to 0.01 percentage point. The upper endpoint is unchanged before rounding. [Derivation and scope](decision-methods.md#post-hoc-bound-on-full-history-capture)
+
+| Rows | Captured | Paired lower limit | Combined interval |
+| --- | ---: | ---: | ---: |
+| 512 | −0.11% | −0.85% | [−0.85%, 15.42%] |
+| 1024 | 5.16% | 1.95% | [1.95%, 20.17%] |
+| 2048 | 4.89% | 1.74% | [1.74%, 19.93%] |
+
 ## Paired gains within each rule
 
 Each cell reports the bounded gain, its simultaneous lower limit and the raw gain, in that order. Positive values favor the longer history. The direct gain is the sum of the adjacent gains on the same roots. Its bound uses the paired net change.

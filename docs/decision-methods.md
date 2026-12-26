@@ -98,6 +98,14 @@ Group 24 bounds both tails of the four pooled H means (scale b for N, 2b otherwi
 
 At limited visibility, ideal residual regret lies in the direct or second-step ideal interval. At full visibility it is zero. Subtract that residual from both opportunity and regret, using opposite endpoints and a lower floor of zero. This gives the opportunity visible at that window and the remaining rule error. Bound the fraction of visible opportunity using all four endpoint ratios of signed adaptive gain to visible opportunity, capped above at one, only with a strictly positive lower denominator.
 
+### Post hoc bound on full-history capture
+
+For paired ridge at a given window, let θ be the average bounded reward of the two fitted rules under their respective held-out laws, less the reward of the best population constant. Since Ω uses that same benchmark, θ = Ω − E M. Capture is the ratio of population averages θ/Ω. Averaging percentages across folds or roots would change the target.
+
+Write L for the direct lower limit on θ from statement 21, 22 or 23. On the same simultaneous event as group 24, if a > 0 then θ/Ω ≥ L/Ω. For L ≥ 0 this last ratio is smallest at the **largest** opportunity, giving q = L/b′. For L < 0 it is smallest at the **smallest** opportunity, giving q = L/a. Retain negative limits. Intersecting with the original interval gives **[max(1−d/a, q), 1−c/b′]**.
+
+This implication uses the existing 95% guarantee. It spends no extra error probability and changes no test. Separate regret and opportunity limits can allow regret to exceed opportunity even when the paired gain rules that out. The [calculation](../experiments/history_choice/limits.py) rejects inconsistent bounds (including L + c > b′) and withholds the interval if a ≤ 0. It applies only to the full-history four-action opportunity. The same-visibility and raw comparisons stay as before.
+
 ### Alternative rules and history within each rule
 
 Group 25 uses 60 tails for 15 paired primary-minus-alternative comparisons (two folds and two directions), 30 for the five alternatives versus the best constant at each window, and 30 for the three within-rule history changes of each alternative. For the best of five, minimize corresponding simultaneous endpoints across the alternatives. This step compares a primary rule with a competing set, which is a different question from comparison with a constant. Comparing enriched with matched boosting uses the difference of the two gaps with opposite endpoints. It yields no new independent test.

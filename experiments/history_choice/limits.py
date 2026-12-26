@@ -2,6 +2,7 @@
 import json
 import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 from statistics import fmean
 
@@ -101,6 +102,30 @@ def capture(omega, regret, visibility):
     return dict(capture_band=band, same_opportunity=same, same_error=error, same_fraction=local)
 
 
+def post_hoc_capture(omega, regret, lower):
+    """Intersect the prespecified full-history band with the paired gain bound."""
+    a, b = interval(*omega)
+    c, d = interval(*regret)
+    require(b >= 0 and c >= 0 and math.isfinite(lower), "invalid capture inputs")
+    result = dict(units="fraction", source="paired ridge, statements 21–23 and group 24",
+                  status="unresolved", paired_lower=None, intersection=None)
+    require(Fraction(lower) + Fraction(c) <= Fraction(b), "empty capture intersection")
+    if a <= 0:
+        if b == 0:
+            result["status"] = "undefined"
+        return result
+
+    # Keep the lower endpoint conservative when converting the quotient to float.
+    q = Fraction(lower) / Fraction(b if lower >= 0 else a)
+    require(q >= -sys.float_info.max, "nonfinite capture bound")
+    bound = float(q)
+    if bound > q:
+        bound = math.nextafter(bound, -math.inf)
+    band = interval(max(1-d/a, bound), 1-c/b)
+    result.update(status="resolved", paired_lower=bound, intersection=band)
+    return result
+
+
 def infer(data, n=18432):
     allocation()
     require(data["n"] == n and n%4 == 0, "root count")
@@ -197,6 +222,7 @@ def infer(data, n=18432):
                 limits = bounded("M/"+prefix, 2*B, True)
                 record["group24"] = limits
                 record.update(capture(om_band, limits["band"], (ideal["net4"], ideal["second4"], [0., 0.])[j]))
+                record["post_hoc_full_capture"] = post_hoc_capture(om_band, limits["band"], bound)
             else:
                 pair = score("gap/"+prefix, 2*B, 120000, True)
                 for k in ("mean", "raw"):

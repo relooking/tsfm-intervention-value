@@ -2,7 +2,7 @@
 import json
 import unittest
 from copy import deepcopy
-from math import fsum
+from math import fsum, inf, nan, nextafter
 
 from experiments.history_choice import limits as l, report
 
@@ -67,6 +67,48 @@ class DecisionTables(unittest.TestCase):
                 else:
                     counts[2] += len(h[step]["folds"])
         self.assertEqual(counts, [60, 30, 30])
+
+    def test_signed_lower_bound(self):
+        for gain, expected in ((.5, .25), (0., 0.), (-.5, -.5)):
+            result = l.post_hoc_capture([1, 2], [0, 2], gain)
+            self.assertEqual(result["paired_lower"], expected)
+            self.assertEqual(result["intersection"], [expected, 1.])
+        self.assertEqual(l.post_hoc_capture([1, 2], [.25, .5], .25)["intersection"], [.5, .875])
+        self.assertEqual(l.post_hoc_capture([1, 2], [1, 2], 1)["intersection"], [.5, .5])
+
+    def test_unresolved_opportunity(self):
+        for omega, status in (([0, 0], "undefined"), ([0, 1], "unresolved"), ([-1, 1], "unresolved")):
+            result = l.post_hoc_capture(omega, [0, 1], 0)
+            self.assertEqual(result["status"], status)
+            self.assertIsNone(result["intersection"])
+            self.assertIsNone(result["paired_lower"])
+
+    def test_reject_inconsistent_bounds(self):
+        for args in (([1, 2], [1, 2], nextafter(1., inf)), ([1, 2], [0, 1], nan),
+                     ([1, inf], [0, 1], 0), ([2, 1], [0, 1], 0), ([1, 2], [2, 1], 0),
+                     ([1, 2], [-1, 1], 0), ([0, 0], [0, 1], 1)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                l.post_hoc_capture(*args)
+
+    def test_outward_percentages(self):
+        below, above = nextafter(.125, 0.), nextafter(.125, inf)
+        for x, down, up in ((below, "12.49%", "12.50%"), (.125, "12.50%", "12.50%"),
+                            (above, "12.50%", "12.51%"), (-above, "−12.51%", "−12.50%"),
+                            (-below, "−12.50%", "−12.49%")):
+            self.assertEqual(report.outward_pct(x), down)
+            self.assertEqual(report.outward_pct(x, upper=True), up)
+
+    def test_post_hoc_scope(self):
+        a, b = self.result["oracle"]["band"]
+        for t, rules in self.result["selectors"].items():
+            self.assertEqual([m for m in rules if "post_hoc_full_capture" in rules[m]], ["primary"])
+            primary = rules["primary"]
+            extra = primary["post_hoc_full_capture"]
+            lo, hi = primary["capture_band"]
+            self.assertEqual(extra["units"], "fraction")
+            self.assertEqual(extra["intersection"], [max(lo, extra["paired_lower"]), hi])
+            self.assertAlmostEqual(extra["paired_lower"], primary["lower"]/(a if primary["lower"] < 0 else b))
+            self.assertEqual(extra["intersection"][0] > 0, primary["positive"])
 
     def test_reject_broken_pairing(self):
         for fault in ("count", "product", "transition"):

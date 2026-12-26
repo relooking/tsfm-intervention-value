@@ -1,6 +1,8 @@
 """Rebuild the decision tables from paired fold summaries with the standard library."""
 import argparse
 import json
+import math
+from fractions import Fraction
 from pathlib import Path
 
 from .limits import ACTIONS, METHODS, STEPS, WINDOWS, close, infer, require
@@ -34,6 +36,22 @@ def band(limits, fmt=number):
     if limits is None:
         return "unresolved"
     return "[" + ", ".join(map(fmt, limits)) + "]"
+
+
+def outward_pct(x, upper=False):
+    """Round the exact binary endpoint outwards to a hundredth of a percent."""
+    units = (math.ceil if upper else math.floor)(Fraction(x)*10000)
+    whole, part = divmod(abs(units), 100)
+    return f"{'−' if units < 0 else ''}{whole}.{part:02d}%"
+
+
+def post_hoc_row(t, rule):
+    extra = rule["post_hoc_full_capture"]
+    if extra["intersection"] is None:
+        return [t, pct(rule["fraction"]), extra["status"], extra["status"]]
+    lo, hi = extra["intersection"]
+    return [t, pct(rule["fraction"]), outward_pct(extra["paired_lower"]),
+            f"[{outward_pct(lo)}, {outward_pct(hi, upper=True)}]"]
 
 
 def table(headers, rows):
@@ -104,6 +122,15 @@ def render(data):
         ((w, band(v["capture_band"], pct), band(v["group24"]["band"]), band(v["same_opportunity"]),
           band(v["same_error"]), band(v["same_fraction"], pct))
          for w in WINDOWS for v in [rules[w]["primary"]]))
+    sections += ["## Post hoc bound on full-history capture",
+                 "For paired ridge only, intersect the original capture interval above with the "
+                 "lower limit implied by the paired gain over the best constant. Both hold on the "
+                 "same simultaneous 95% event. The original table and point estimates round to nearest. In this panel "
+                 "lower limits round down and upper limits round up to 0.01 percentage point. "
+                 "The upper endpoint is unchanged before rounding. "
+                 "[Derivation and scope](decision-methods.md#post-hoc-bound-on-full-history-capture)"]
+    add(["Rows", "Captured", "Paired lower limit", "Combined interval"],
+        (post_hoc_row(t, rules[t]["primary"]) for t in WINDOWS))
     sections += ["## Paired gains within each rule",
                  "Each cell reports the bounded gain, its simultaneous lower limit and the raw gain, in that order. "
                  "Positive values favor the longer history. The direct gain is the sum of the adjacent gains on "

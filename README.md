@@ -74,7 +74,7 @@ N led without ties on both scales. Its raw loss was 0.28699366. The table gives 
 | 1,024 | 0.28687863 | +0.00011503 | +0.00014319 | +0.00005723 | 5.16% [−12.18%, 20.17%] |
 | 2,048 | 0.28688858 | +0.00010507 | +0.00013570 | +0.00005100 | 4.89% [−12.48%, 19.93%] |
 
-A perfect choice on each display could save **0.00277526** [0.00263172, 0.00292190] on the bounded scale. Remaining regret was 0.00277821, 0.00263207 and 0.00263956 in row order. The simultaneous 95% limits for percentages are wider than the direct paired tests. At 1,024 rows the raw improvement was about **0.04%** of native loss.
+A perfect choice on each display could save **0.00277526** [0.00263172, 0.00292190] on the bounded scale. Remaining regret was 0.00277821, 0.00263207 and 0.00263956 in row order. A [post hoc calculation](docs/decision-results.md#post-hoc-bound-on-full-history-capture) tightens the original 95% intervals above and puts the lower limits at **1.95%** and **1.74%** for the two longer histories. At 1,024 rows the raw improvement was about **0.04%** of native loss.
 
 **Comparing rules.** Going directly from 512 to 2,048 gained **0.00013865** (paired lower limit 0.00005130). This sums the two changes on the same roots, +0.00014614 and −0.00000749. The evidence supports the first step. Neither stepwise nor net improvement was established across all six rules.
 

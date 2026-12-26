@@ -40,9 +40,21 @@ An oracle knowing each display’s conditional losses would save **0.00277526** 
 | 1,024 | 5.16% [−12.18%, 20.17%] | 0.00263207 | 0.00312890 |
 | 2,048 | 4.89% [−12.48%, 19.93%] | 0.00263956 | 0.00313886 |
 
-The percentage intervals combine separate limits on regret and opportunity. They include zero even when the direct paired lower limit on the gain is positive. At the two shorter windows, some loss may be unavoidable given the visible rows. Their [visible opportunity](decision-tables.md#opportunity-at-each-visibility) has a zero lower bound, leaving capture relative to equal visibility unresolved. At 2,048 the remaining regret is selector error.
+The percentage intervals above round to nearest and combine separate limits on regret and opportunity. They include zero even when the direct paired lower limit on the gain is positive. At the two shorter windows, some loss may be unavoidable given the visible rows. Their [visible opportunity](decision-tables.md#opportunity-at-each-visibility) has a zero lower bound, leaving capture relative to equal visibility unresolved. At 2,048 the remaining regret is selector error.
 
 The ideal gain from seeing 1,024 instead of 512 rows lies in [0, 0.00243685]. A fitted rule can improve even when the first ideal gain is unresolved. From 1,024 to 2,048 the ideal interval is [0.00042954, 0.00277790]. Directly from 512 to 2,048 it is [0.00113061, 0.00291748]. In the two-action comparison the refined lower bound on remaining ideal value after 1,024 rows is 0.00031139. See [all three menus](decision-tables.md#the-23-numbered-statements).
+
+### Post hoc bound on full-history capture
+
+The original intervals allow a small opportunity and a large regret to occur together. The paired comparisons rule out that combination for both longer windows. [Combining the two bounds](decision-methods.md#post-hoc-bound-on-full-history-capture) gives these simultaneous 95% intervals for the fraction of the full-history opportunity captured by paired ridge.
+
+| Visible rows | Estimated capture | Combined interval |
+| ---: | ---: | ---: |
+| 512 | −0.11% | [−0.85%, 15.42%] |
+| 1,024 | 5.16% | [1.95%, 20.17%] |
+| 2,048 | 4.89% | [1.74%, 19.93%] |
+
+The [new limits](decision-tables.md#post-hoc-bound-on-full-history-capture) round outward to 0.01 percentage point. Only the lower endpoints change before rounding. The two longer rules capture a positive but imprecisely estimated share. At 512 rows harm remains possible. The original decisions stand. These percentages do not establish which window is best or give a guarantee for raw loss.
 
 ## Can another method do better?
 

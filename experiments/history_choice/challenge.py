@@ -227,6 +227,23 @@ class Challenge(unittest.TestCase):
         actions[0,2,0,0]=1
         self.assertRaises(ValueError,run,risk,actions)
 
+    def test_tied_constants_unequal_folds(self):
+        # The two folds favor opposite edits. Neither can be chosen after seeing the fold.
+        ids = np.arange(512)
+        fold = ids % 2
+        risk = np.full((len(ids), 3, 4), .25)
+        risk[ids, :, 1+fold] -= 1/128
+        stats = m.aggregate(risk, np.zeros((len(ids),8,3,3), int), np.ones((len(ids),3), bool),
+                            fold, ids//2 % 2, ids < 0)
+        e = l.infer(stats, len(ids))
+        self.assertEqual(e["oracle"]["bounded_leaders"], ["G", "C3"])
+        p = e["selectors"]["512"]["primary"]
+        pairs = [v["folds"] for v in p["fixed"].values()]
+        self.assertEqual(p["lower"], min(sum(x)/2 for x in pairs))
+        self.assertGreater(p["lower"], sum(map(min, zip(*pairs)))/2)
+        self.assertEqual(p["fraction"], -1.)
+        self.assertLess(p["post_hoc_full_capture"]["paired_lower"], 0)
+
     def test_opportunity(self):
         pay=np.array([[0,1,0,0],[0,0,1,0]]*2)
         best=pay.mean(0).max()

@@ -43,10 +43,11 @@ Start with **Figure 1** on page 2. Its arrows connect five questions across diff
 **Sections 5.1–5.2 (pp. 12–13) and Appendix G (pp. 33–41).** The [three-window study](decision-results.md) uses 18,432 independent roots. Read the [design](decision-methods.md), [paired tables](decision-tables.md) and [reproduction guide](decision-reproduction.md). The forecasts use all 2,048 rows in every comparison. The chooser sees 512, 1,024 or 2,048. Paired ridge is called the primary rule in the tables. Boosting+ uses the enriched features.
 
 - **G.1–G.4.** Check [the 23 statements](decision-tables.md#the-23-numbered-statements), the [inference rules](decision-methods.md#which-uncertainty-statements-hold-together) and the [fold calculations](../experiments/history_choice/limits.py).
+- **G.3.** Check the [post hoc capture limits](decision-tables.md#post-hoc-bound-on-full-history-capture) and the [sign of the paired numerator](decision-methods.md#post-hoc-bound-on-full-history-capture). Both use the same four-action opportunity at all windows.
 - **G.5–G.6.** Compare [action use](decision-tables.md#action-use) and [opportunity given the visible rows](decision-tables.md#opportunity-at-each-visibility).
 - **G.7–G.9.** Inspect [all five alternatives](decision-tables.md#learning-to-choose), [paired history changes](decision-tables.md#paired-gains-within-each-rule) and [the three transition matrices](decision-tables.md#primary-action-transitions).
 
-The paper gives changes in millionths. Multiply a value in the detailed tables by 1,000 to convert thousandths to millionths. The paper rounds limits outward. The tables round to the nearest displayed unit. Use the [unrounded calculations](decision-reproduction.md#1-check-the-summaries-offline) for decisions.
+The paper gives changes in millionths. Multiply a value in the detailed tables by 1,000 to convert thousandths to millionths. The paper rounds limits outward. The original repository tables round to nearest (−17.99% at 512 rows becomes −18.00% when rounded outward from full precision). The post hoc panel rounds limits outward as in the paper. Use the [unrounded calculations](decision-reproduction.md#1-check-the-summaries-offline) for decisions.
 
 ## 5 · Which forecast wins after adjustment?
 
