@@ -4,7 +4,7 @@
 
 C3 scales the entire cross-series attention output at the same coefficient total as G. **C3 beat G in O by 0.0001795 single-pinball units**, just 0.062% of the original forecast’s loss. The marginal interval excludes zero. The unmodified forecast still beat both alternatives at each length. A fourth forecast (W) doubles the companion odds and keeps the total weight at one.
 
-[Run the experiment](fresh.md) · [Study design](studies.md) · [Historical evidence](controls.md)
+[Paper and evidence map](paper-map.md) · [Run the experiment](fresh.md) · [Study design](studies.md) · [Historical evidence](controls.md)
 
 <picture>
   <source media="(max-width: 760px)" srcset="figures/matched-effects-mobile.png">
@@ -41,9 +41,26 @@ In L the switch from N to W hurt while the switch from C3 to G helped. In O both
 
 [Additional paired chart of A, B and I in thousandths](figures/fresh.svg) · [Phone layout](figures/fresh-mobile.svg)
 
+## Where do the forecasts fall between the two oracles?
+
+The continuous Gaussian reference has optimal expected single-pinball loss **R₀* = 0.30865923** with the target alone and **R₁* = 0.25452692** with both companions. Their difference **Vpred = 0.05413231** is common to both tasks. R₀* is the target-only optimum. No target-only Chronos-2 run enters this calculation. The model risks use a plug-in score on rounded histories.
+
+For forecast f, define η(f) = (R₀* − R(f)) / Vpred = 1 − (R(f) − R₁*) / Vpred. The target-only optimum sets zero and the full optimum sets one. This descriptive comparison can fall outside [0, 1]. It measures relative position in loss units and cannot measure the fraction of information used or identify a causal pathway.
+
+| Task | Native 100η(N) | Amplified 100η(G) | Change in percentage points | Saving relative to N |
+| --- | ---: | ---: | ---: | ---: |
+| L · no recurrence | 25.59% | 40.55% | +14.95 | +2.75% |
+| O · recurrence | 31.68% | 21.84% | −9.84 | −1.83% |
+
+Both native risks lie below R₀*. Native performance on this scale is stronger with recurrence, where amplification hurts. These are averages across histories and two equally weighted lengths. A native risk by itself says nothing about the direction of the forecast change or its cost on a new history.
+
+**Three denominators.** Write S = R(N) − R(G). The change above is 100 S / Vpred, computed before rounding the two levels. Native-relative saving is 100 S / R(N). The initial study’s percentage of the remaining gap closed uses 100 S / (R(N) − R₁*). Each answers a different question.
+
+Run `python comparisons.py` from the repository root. The [calculation](../comparisons.py) reads the [risk levels above](#four-risks-on-the-same-histories) at seven decimal places. Each can differ from its unrounded value by up to 0.00000005, or less than 0.0001 percentage points on this scale. The change uses the mean of the two length-specific S estimates in [the paired summary](threeway.json). Their average must agree with the difference of the printed risks within 0.0000001, allowing for floating-point arithmetic. The table gives descriptive points only.
+
 ## Why the context length matters
 
-The planned comparison was B in O, averaged equally across the nested lengths. The shorter context is the suffix of the longer one. The two estimates come from the same histories. They describe the average without adding tests to the original eight.
+The prespecified secondary comparison was B in O, averaged equally across the nested lengths. The shorter context is the suffix of the longer one. The two estimates come from the same histories. They describe the average without adding tests to the original eight.
 
 | Context and contrast | L | O |
 | --- | ---: | ---: |
@@ -84,6 +101,12 @@ C3 lost more ground against the original forecast in O than in L. Its signed con
 The O minus L gap in B narrowed from −0.00183869 to −0.00038265. Subtracting these gaps gives J_B. **Averaging** them gives the previously reported ΔB of −0.00111067. The within-law comparison I and the ratio ΔC/ΔS below address separate questions. The sign reversal in O comes from the separate estimates at the two lengths. J_B alone cannot establish a reversal, useful memory, extra predictive information or a mechanism.
 
 [Inspect all 23 estimates and the covariance matrices](threeway.json) · [Check the arithmetic or rerun on a sealed bank](fresh.md#paired-context-interaction-on-cpu)
+
+### What if long contexts are more frequent?
+
+For a fixed share w of long contexts under recurrence, the average advantage of G over C3 is B(w) = (1 − w) B(O, 512) + w B(O, 2048). The equal mixture gives **−0.00017954**, favoring C3. Setting this line to zero gives w* = −B(O, 512) / (B(O, 2048) − B(O, 512)) = 0.55897. The break-even share is about **55.9%**. Larger shares favor G in this point comparison.
+
+This exploratory calculation mixes only the two observed lengths in externally fixed proportions. It provides no threshold for an intermediate length, adaptive selection rule or new test. N has lower estimated loss at both endpoints and throughout the mixture.
 
 ## What carried over from the historical experiment?
 
@@ -135,7 +158,7 @@ W has lower absolute risk in O than in L, yet loses to the unmodified model with
 
 ## Eight planned comparisons with multiplicity control
 
-P1–P3 test ΔS, P4–P6 test ΔM, P7 tests S in O and P8 tests M in O. The original thresholds and the two-sided family of eight are fixed. The displayed intervals use Bonferroni tails of 0.05/16. Each estimate is below its specified null in both streams. All eight inclusive two-sided probabilities reach the simulation floor, 2/10,001 or 2/100,001. Holm-adjusted values are 0.00159984 and 0.00016000, respectively.
+The eight tests concern **four contrasts**. Each difference across tasks has three nulls, zero and two signed margins. Each recurrent saving has a single zero null. P1–P3 test ΔS, P4–P6 test ΔM, P7 tests S in O and P8 tests M in O. The original thresholds and the two-sided family of eight are fixed. Multiple thresholds and extra resampling draws provide no independent replications. The displayed intervals use Bonferroni tails of 0.05/16. Each estimate is below its specified null in both streams. All eight inclusive two-sided probabilities reach the simulation floor, 2/10,001 or 2/100,001. Holm-adjusted values are 0.00159984 and 0.00016000, respectively.
 
 | Test | Null | Estimate | Protected · 10,000 | Protected · 100,000 |
 | --- | ---: | ---: | ---: | ---: |

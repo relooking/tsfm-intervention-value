@@ -1,6 +1,6 @@
 # Reading the evidence
 
-[Project overview](../README.md) · [Study designs](studies.md) · [Inputs and rights](../DATA_LICENSE.md)
+[Project overview](../README.md) · [Current paper and evidence map](paper-map.md) · [Study designs](studies.md) · [Inputs and rights](../DATA_LICENSE.md)
 
 ## Where to find each result
 
@@ -12,7 +12,7 @@ A model can benefit from seeing another series yet lose accuracy when that serie
 - **Same opportunity, different outcome.** Derive the [optimal gain in the two Gaussian tasks](studies.md#matched-tasks-and-the-counterexample) and check `oracle/gain`. The model sees rounded observations. The ideal calculation uses continuous histories.
 - **Which part of attention changed?** The [four operations](controls.md#four-ways-to-compute-the-same-heads-output) separate a change in relative weight from a change in total weight. The [model and intervention details](studies.md#chronos-2-and-the-controls) explain where the change occurs and how doubling was chosen.
 - **Did the result repeat?** Compare the [initial 512 pairs](controls.md#paired-risks) with [18,432 new pairs](fresh-results.md#four-risks-on-the-same-histories). Use the [paired output keys](#matched-comparisons) for the controls, the scale ratio and the eight planned tests.
-- **Did a longer history change the ranking?** Read the [exploratory interaction](fresh-results.md#how-does-recurrence-change-the-context-effect) alongside the [paired estimates and covariance](threeway.json). Both lengths belong to the same draw. The [CPU calculation](fresh.md#paired-context-interaction-on-cpu) needs the linked losses.
+- **Did a longer history change the ranking?** Read the [exploratory interaction](fresh-results.md#how-does-recurrence-change-the-context-effect) alongside the [paired estimates and covariance](threeway.json). Both lengths belong to the same draw. Rebuild point comparisons and the paired SE from summaries. Replaying [bootstrap uncertainty](fresh.md#paired-context-interaction-on-cpu) needs linked losses.
 
 ### What else could explain the result?
 
@@ -32,9 +32,12 @@ From the repository root, follow the [offline quick start](../README.md#run-offl
 ```sh
 python reproduce.py --all
 python reproduce.py --verify
+python comparisons.py
 python diagnostics.py
 python weather_summary.py
 ```
+
+Read the [oracle scale and three denominators](fresh-results.md#where-do-the-forecasts-fall-between-the-two-oracles) alongside the separate console output from `comparisons.py`. The [mixture calculation](fresh-results.md#what-if-long-contexts-are-more-frequent) uses the recurrent estimates at the two observed lengths.
 
 Open `studies.csv` for the synthetic and US studies, `german.csv` for the German evaluation, or `diagnostics-v1.csv` for additional paired contrasts and observed minima. Filter by `id`. For example, after the build, run this in Python to compare the two references for the same adjusted German forecast.
 

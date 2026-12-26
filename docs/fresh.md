@@ -161,6 +161,8 @@ PY
 
 ### Paired context interaction on CPU
 
+Run `python comparisons.py` to print the [oracle-relative positions](fresh-results.md#where-do-the-forecasts-fall-between-the-two-oracles), paired interactions, SE and [mixture result](fresh-results.md#what-if-long-contexts-are-more-frequent). The calculation uses the covariance of the means directly, with rows and columns selected by `cov_order`. It leaves the eight historical outputs unchanged.
+
 For the post hoc law × context × arm comparison, start with the [reported aggregates](threeway.json). With standard Python alone the following check reconstructs the three interactions from the task and length means and checks standard errors and the covariance identity.
 
 ```sh
@@ -190,7 +192,7 @@ Missing keys, changed source hashes, failed parity or a device mismatch invalida
 
 ## Frozen choices
 
-- Take the unsigned big-endian first 128 SHA-256 bits of UTF-8 `TSFM-B/AV1-11/chronos2/public/18432/v1`, giving 285463845532787703177420026136744167610. Use NumPy PCG64 with SeedSequence spawn key (zero-based root, component). Components 0–3 draw X, Z, e in standard units and the eight stationary predecessor normals. Components 4–7 dither L, O, X, Z. The technical domains are `TSFM-B/technical/check/v1` and `TSFM-B/technical/timing/v1`.
+- Take the unsigned big-endian first 128 SHA-256 bits of UTF-8 `TSFM-B/AV1-11/chronos2/public/18432/v1`, giving `285463845532787703177420026136744167610`. Use NumPy PCG64 with SeedSequence spawn key (zero-based root, component). Components 0–3 draw X, Z, e in standard units and the eight stationary predecessor normals. Components 4–7 dither L, O, X, Z. The technical domains are `TSFM-B/technical/check/v1` and `TSFM-B/technical/timing/v1`.
 - Generate 2,048 times with 16 presample source ticks. L is .4 X at lag 8 plus .4 Z at lag 16 plus √.68 e. O adds .6 times its own lag 8, initialized with independent normals of SD 1.25. Round to the adjacent upper tick with probability equal to the fractional tick, on a 2⁻¹⁶ grid. Both laws share displayed sources. Slice the last 512 rows directly. This construction follows the historical coupling with a new stream and no irrelevant channels.
 - Each group has target, X, Z in that order. Use FP32 eager evaluation with gradients, autocast and TF32 disabled. All past entries are observed. Preserve per-row normalization, asinh, time positions, the registration token and two future patches. In blocks 0–10 only, change the target row after group softmax and before projection at every head and token. See the [four operations](controls.md). The last group block is untouched. W adds log 2 to the two eligible logits. Check against the algebraic formula. Later blocks evolve separately.
 - Restore all 32 leads through the upstream inverse. Select trained deciles 0.1 through 0.9 and sort within each lead. Use only leads 1–8. Plug the last eight displayed target and X values and Z at positions −16 through −9 into the corresponding law. With u = (q − μ)/σ evaluate σφ(u) + (q − μ)(Φ(u) − τ). Average equally over the 72 coordinates and both lengths within root.
